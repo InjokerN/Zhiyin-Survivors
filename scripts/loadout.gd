@@ -872,22 +872,22 @@ func _accessory_total_text(id: int, count: int) -> String:
 			return "当前总生效: 商店刷出 Ⅱ 级武器概率 +%d%% (上限 55%%)" % mini(55, 15 * count)
 		Item.LOCK_SAFE:
 			return "当前总生效: 带入下关的锁定商品额外 −%d%% 折扣 (上限 60%%)" % mini(60, 20 * count)
-	if count > 0 and ITEM_INFO.has(id):
+	if count > 0 and id >= 0 and id < ITEM_INFO.size():
 		var raw_info := String(ITEM_INFO[id])
 		var rx := RegEx.new()
 		rx.compile("([+−-])(\\d+(?:\\.\\d+)?)(%?)")
-		var is_dodge: bool = Catalog.DODGE_ACCESSORIES.has(id)
 		var matches := rx.search_all(raw_info)
 		if not matches.is_empty():
 			var scaled_text := ""
 			var cursor := 0
 			for m in matches:
+				var prefix_ctx := raw_info.substr(maxi(0, m.get_start() - 6), m.get_start() - maxi(0, m.get_start() - 6))
 				scaled_text += raw_info.substr(cursor, m.get_start() - cursor)
 				var sign_str := m.get_string(1)
 				var num_str := m.get_string(2)
 				var pct_str := m.get_string(3)
 				var val := float(num_str) * count
-				if is_dodge and pct_str == "%":
+				if Catalog.DODGE_ACCESSORIES.has(id) and pct_str == "%" and prefix_ctx.contains("闪避"):
 					val = float(mini(Catalog.DODGE_LIMIT, roundi(val)))
 				var fmt := ("%.1f" % val) if num_str.contains(".") else str(roundi(val))
 				scaled_text += sign_str + fmt + pct_str
