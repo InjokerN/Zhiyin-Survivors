@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: 3 schedules, inventory limits, sale value, healing, fractional bonus, 1350 card rolls, XP, drops, stage sweep, deflection, bounce

@@ -28,7 +28,6 @@ var inspect_shop := false
 enum Mode { TITLE, PLAY, PAUSE, TALENT, SHOP, WON, LOST, LOCKER, RELIC }
 var mode := Mode.TITLE
 var game: MatchSim
-var sound := Sound.new()
 var clock := 0.0
 var dash_queued := false
 var sparks: Array[Dictionary] = []
@@ -135,6 +134,8 @@ func _danger_zone(p:Vector2, r:float, remaining:float) -> void:
 	draw_arc(p,r*f,0,TAU,48,Color(1,0.37,0.17,0.8),2,true)
 
 func _foe_marks(e:MatchSim.Chick,t:float) -> void:
+	if e.kind >= K.WEAVER and e.rush > 0 and not e.converted:
+		MatchSim.TourFoes.warning(self, e)
 	if e.boosted:
 		for i in 2:
 			var at := e.pos + Vector2(-19+7*i,18)
@@ -220,9 +221,14 @@ func _guard_art(t:float) -> void:
 			var ray:=Vector2.from_angle(a)*Vector2(side,1)
 			flat_line(p+ray*50,p+ray*(68+sin(t*20)*7),4,GOLD)
 
+func _health_line(a:Vector2,b:Vector2,width:float,tint:Color) -> void:
+	flat_line(a,b,width,tint)
+
+func _blackout(t:float) -> void:
+	BossArt.blackout(self,game.guard,t)
+
 func _arena(t:float) -> void:
 	var p := game.player
-	WorldArt.theme(self, game.stage)
 	var boss_blackout := game.guard and not game.boss_defeated and game.guard.kind == &"paparazzi" and game.guard.attack == &"blackout" and game.guard.phase == Phase.DASH
 	if game.events.active == &"blackout" and not boss_blackout: WorldArt.dim_stage(self)
 	WorldArt.props(self, game.props, t)
@@ -230,7 +236,6 @@ func _arena(t:float) -> void:
 	_ground_effects(t)
 	var spot_r: float = game.spotlight_radius()
 	var h := game.hype
-	spot_dim = move_toward(spot_dim, 1.0 if h.in_spotlight else 0.0, get_process_delta_time() * 4.2)
 	if h.has_spot and not boss_blackout:
 		_spotlight_atmosphere(h.spot_pos,spot_r,t)
 	if fx_enabled and h.flash_left>0:
@@ -372,13 +377,13 @@ func _arena(t:float) -> void:
 		var ratio:=float(e.life)/e.max_life
 		if elite:
 			var at:=e.pos-Vector2(0,size*0.54)
-			flat_line(at-Vector2(24,0),at+Vector2(24,0),9,INK)
-			flat_line(at-Vector2(24,0),at+Vector2(48*ratio-24,0),5,col)
+			_health_line(at-Vector2(24,0),at+Vector2(24,0),9,INK)
+			_health_line(at-Vector2(24,0),at+Vector2(48*ratio-24,0),5,col)
 			word(Foes.AFFIX_NAMES[e.affix],at-Vector2(0,16),15,col,4)
 		elif e.cloak<=0 and (e.life < e.max_life or e.kind==2):
 			var a:=e.pos+Vector2(-15,-size*0.48)
-			flat_line(a,a+Vector2(30,0),6,INK)
-			flat_line(a,a+Vector2(30*ratio,0),3,RED if ratio<0.35 else MINT)
+			_health_line(a,a+Vector2(30,0),6,INK)
+			_health_line(a,a+Vector2(30*ratio,0),3,RED if ratio<0.35 else MINT)
 	if game.guard:
 		if not game.boss_defeated:
 			if game.guard.kind == &"guard": _guard_art(t)
@@ -458,7 +463,7 @@ func _arena(t:float) -> void:
 	_extra_effects(t)
 	_effects()
 	if boss_blackout:
-		BossArt.blackout(self, game.guard, t)
+		_blackout(t)
 		WorldArt.alert_over_blackout(self, game.props)
 	SpecialArt.flight(self,game)
 	if game.special.performing: SpecialArt.performance(self,game)
@@ -744,6 +749,24 @@ func _extra_effects(t:float) -> void:
 			word("-%d" % roundi(fx.r), pos, 23, Color(fx.color, 1.0 - u * 0.7), 5, true)
 		elif fx.kind=="steal":
 			item(8,fx.p.lerp(fx.end,u),24,u*TAU)
+		elif fx.kind=="shears":
+			var center: Vector2 = (fx.p+fx.end)*0.5
+			var edge: Vector2 = (fx.end-center)*minf(1.0,0.55+u*2.8)
+			# Keep the middle of the cross clear so the character stays visible.
+			var axis := edge.normalized()
+			var normal := axis.orthogonal()
+			var width := 15.0*(1-u)
+			for side in [-1,1]:
+				var tip: Vector2 = center+edge*side
+				var base: Vector2 = center+axis*side*minf(39,edge.length()*0.48)
+				var mid := base.lerp(tip,0.55)
+				var points := PackedVector2Array([base,mid+normal*width,tip,mid-normal*width*0.45])
+				draw_colored_polygon(points,shade)
+				flat_line(base,tip,3.5*(1-u),Color(Color.WHITE,1-u))
+				glint(tip,11*(1-u),shade,PI*u)
+				for j in [-1,1]:
+					var petal: Vector2 = mid+normal*j*(width+u*37)+axis*j*17
+					draw_circle(petal,5*(1-u),shade,true,-1,true)
 		elif fx.kind=="bolt":
 			var last:Vector2=fx.p
 			for j in range(1,7):

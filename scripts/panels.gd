@@ -28,10 +28,17 @@ const ACC_PREV := Rect2(692,491,32,20)
 const ACC_NEXT := Rect2(764,491,32,20)
 var shop_acc_page := 0
 const SHELVES := ["基础装备","武器精选","武器与饰品","饰品精选","特殊饰品","扩展装备","扩展武库","BD 饰品","巅峰武库","终极饰品","超级武库","高阶饰品","秘宝饰品","防御饰品 I","防御饰品 II","商铺奇珍","狂欢武库 I","狂欢武库 II","狂欢武库 III","权衡饰品 I","权衡饰品 II","权衡饰品 III","权衡饰品 IV"]
+var sound := Sound.new()
 var profile := Profile.new()
 
 func wears_crown() -> bool:
 	return profile.equipped_skin == 1 and 1 in profile.unlocked_skins
+
+func rounded(rect: Rect2, radius: int, tint: Color, line := 0, edge: Color = INK) -> void:
+	if profile.pixel_mode and radius > 0:
+		super.rounded(rect, mini(radius, 4), tint, line, edge)
+	else:
+		super.rounded(rect, radius, tint, line, edge)
 
 func achievement_rect(i:int) -> Rect2:
 	return Rect2(167+(i%2)*481,194+((i%10)/2)*81,465,71)
@@ -55,7 +62,35 @@ func settings_audio_plus_rect(row: int) -> Rect2:
 	return Rect2(948, 232 + row * 72, 48, 42)
 
 func settings_display_rect(i: int) -> Rect2:
-	return Rect2(242 + (i % 2) * 412, 412 + (i / 2) * 76, 384, 54)
+	return Rect2(242 + i * 202, 405, 190, 46)
+
+const STYLE_ACTIONS := ["style_original","style_pixel","style_color","style_fine","style_standard","style_retro"]
+
+func style_rect(i:int) -> Rect2:
+	if i==2: return Rect2(824,477,196,44)
+	if i<2: return Rect2(416+i*197,477,185,44)
+	return Rect2(416+(i-3)*205,546,194,44)
+
+func _style_settings() -> void:
+	rounded(Rect2(242,463,796,144),16,Color("faebcd"),2)
+	word("画面风格",Vector2(313,499),20)
+	rounded(Rect2(365,486,36,26),6,INK)
+	word("F6",Vector2(383,499),15,PAPER)
+	word("像素颗粒",Vector2(313,568),20)
+	var titles := ["原版","像素","复古调色 · "+("开" if profile.retro_color else "关"),"细腻","标准","复古"]
+	for i in STYLE_ACTIONS.size():
+		var r := style_rect(i)
+		var active:bool = [not profile.pixel_mode,profile.pixel_mode,profile.retro_color][i] if i<3 else (profile.pixel_mode and profile.pixel_size==i-3)
+		var hot:bool = hover==STYLE_ACTIONS[i]
+		rounded(r,12,GOLD if hot else (MINT if active else IVORY),2)
+		var at := r.get_center()
+		if i>=3:
+			var unit := i-1
+			var start := (at-Vector2(45+2.5*unit,2.5*unit)).round()
+			for k in [1,3,5,6,7,8,9,10,11,12,13,14,16,17,18,22]:
+				draw_rect(Rect2(start+Vector2(k%5,k/5)*unit,Vector2.ONE*unit),INK)
+			at.x+=12
+		word(titles[i],at,18,INK)
 
 func codex_tab_rect(i: int) -> Rect2:
 	return Rect2(167+i*276,126,257,50)
@@ -333,7 +368,8 @@ func _hud() -> void:
 	rounded(Rect2(117,62,140*fill,15),7,Color("17a585"))
 	word("%d / %d"%[game.xp-low,top-low],Vector2(187,69),13,PAPER,3,true)
 	rounded(Rect2(461,13,358,60),26,INK,3,PAPER)
-	word("%d/%d  %s"%[game.stage+1,game.StageCfg.stage_count(),game.StageCfg.stage_name(game.stage)],Vector2(566,42),19,PAPER)
+	word(Farm.Venues.NAMES[game.hero_id],Vector2(566,29),18,Color(Farm.Venues.COLORS[game.hero_id]))
+	word("%d/%d  %s"%[game.stage+1,game.StageCfg.stage_count(),game.StageCfg.stage_name(game.stage)],Vector2(566,54),16,PAPER)
 	var dur: float = game.StageCfg.stage_duration(game.stage)
 	var sec:=maxi(0,ceili(dur-game.elapsed))
 	word("%02d:%02d"%[sec/60,sec%60],Vector2(738,41),32,GOLD if sec>10 else Color("ff8474"),0,true)
@@ -496,9 +532,7 @@ func _talent_shelf() -> void:
 		var sold := id in game.shop.purchased
 		var hot := hover=="talent"+str(i) and not sold
 		rounded(rect,14,Color("e5d4bf") if sold else (Color("fff4bc") if hot else MILK),3,GOLD if hot else INK)
-		draw_circle(p+Vector2(34,33),24,INK)
-		draw_circle(p+Vector2(34,33),22,tint)
-		item(GEAR.trait_icon(id),p+Vector2(34,33),34)
+		item(GEAR.trait_icon(id),p+Vector2(34,33),42)
 		word(info[0],p+Vector2(121,19),17)
 		rounded(Rect2(p+Vector2(183,8),Vector2(116,22)),9,tint)
 		word("%s  %d/%d"%[game.RARITY[info[3]],game.ranks[id],info[2]],p+Vector2(241,19),13)
@@ -727,9 +761,11 @@ func _shop() -> void:
 		var ar := owned_acc_rect(k - start_idx)
 		var is_confirm: bool = (sell_pending == id)
 		var is_unique: bool = id in GEAR.UNIQUE_ACCESSORIES
-		var a_bd: Color = RED if is_confirm else (Color("56b4ff") if is_unique else INK)
-		rounded(ar, 9, Color("ffe2a8") if is_confirm else PAPER, 2, a_bd)
-		item(id, ar.get_center(), 34)
+		var center := ar.get_center()
+		if is_confirm or ar.has_point(mouse):
+			draw_line(ar.position+Vector2(6,43),ar.end-Vector2(6,1),RED if is_confirm else GOLD,3,true)
+		_panel_icon(id,center,37.4)
+		if is_unique: glint(ar.position+Vector2(4,5),4,Color("7ddaff"))
 		if game.gear[id] > 1:
 			_stack_badge(ar.end-Vector2(2,2), ar.size.x-4, game.gear[id])
 		if ar.has_point(mouse):
@@ -767,7 +803,7 @@ var trait_page := 0
 var result_details := false
 
 func preference_rect(i:int) -> Rect2:
-	return Rect2(176+314*i,540,300,41)
+	return Rect2(176+235*i,540,223,41)
 
 func _trait_ids() -> Array[int]:
 	var ids: Array[int] = []
@@ -781,6 +817,14 @@ func _trait_pages() -> int:
 func _secondary(r: Rect2, action: String, label: String, size := 18) -> void:
 	rounded(r,14, GOLD if hover==action else IVORY,2)
 	word(label,r.get_center(),size)
+
+# Follow the transparent outline so dark details remain legible without a tile.
+func _panel_icon(id:int, center:Vector2, size:float) -> void:
+	var clip := "golden_ball" if id==0 and game.golden_ball else ("ball" if id==0 else "item"+str(id))
+	var rim := Color(9,8,7,0.66)
+	for shift in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+		pose(clip,0,center+shift*1.15,size,false,0,rim)
+	item(id,center,size)
 
 func _talent_list() -> void:
 	var ids := _trait_ids()
@@ -799,7 +843,6 @@ func _talent_list() -> void:
 		for i in 3:
 			var c := Vector2(912+(i-1)*85,298+abs(i-1)*10)
 			draw_circle(c,36,CARD_COLORS[i])
-			draw_circle(c,32,PLUM)
 			_emblem(i,c,1.0)
 		word("尚未学习天赋",Vector2(912,383),23,MILK)
 	var first := trait_page*PER_PAGE
@@ -808,8 +851,7 @@ func _talent_list() -> void:
 		var y := 229+(i-first)*59
 		var tint: Color = CARD_COLORS[game.TRAITS[id][3]]
 		rounded(Rect2(650,y-26,524,53),13,Color("493052"))
-		draw_circle(Vector2(680,y),21,tint)
-		item(GEAR.trait_icon(id),Vector2(680,y),33)
+		_panel_icon(GEAR.trait_icon(id),Vector2(680,y),39)
 		word(game.TRAITS[id][0],Vector2(765,y),17,MILK)
 		rounded(Rect2(827,y-13,44,26),9,tint)
 		word("×%d"%game.ranks[id],Vector2(849,y),15,INK)
@@ -924,6 +966,9 @@ func _summary() -> void:
 			var r := preference_rect(i)
 			rounded(r,14,GOLD if hover=="pref"+str(i) else (MINT if values[i] else IVORY),2)
 			word("%s · %s"%[["屏幕震动","伤害数字","战斗特效"][i],"开" if values[i] else "关"],r.get_center(),18)
+		var style := preference_rect(3)
+		rounded(style,14,GOLD if hover=="style_toggle" else (MINT if profile.pixel_mode else IVORY),2)
+		word("画风 · %s   F6"%("像素" if profile.pixel_mode else "原版"),style.get_center(),18)
 	elif not inspect_shop:
 		_ticket(DETAILS,"details","返回战绩",5,Color("a8ede1"),19)
 		word("暴击 %d / %d 次   ·   精英击退 %d   ·   历史最高 %d"%[game.crit_count,game.hit_count,game.elite_kills,best],Vector2(365,547),17,MILK,4)
@@ -1106,6 +1151,7 @@ func _settings() -> void:
 			var r := settings_display_rect(i)
 			rounded(r, 14, GOLD if hover=="settings_disp"+str(i) else (MINT if disp_values[i] else IVORY), 2)
 			word("%s · %s" % [disp_labels[i], "开" if disp_values[i] else "关"], r.get_center(), 19, INK)
+		_style_settings()
 	else:
 		var controls := [
 			["移动", "WASD / 方向键 — 全向自由走位"],
@@ -1113,11 +1159,11 @@ func _settings() -> void:
 			["摆 Pose", "E / 鼠标右键 — 霸体清弹反杀，聚光灯内必暴击"],
 			["自动攻击", "所有武器自动索敌并按冷却攻击"],
 			["属性与圣物", "点击卡片，或按数字键 1、2、3 选择"],
-			["更衣室选角", "点选、WASD / 方向键或数字 1–9 选人，回车确认"],
+			["更衣室选角", "点选、WASD / 方向键或数字 0–9 选人，回车确认"],
 			["商店操作", "装备和天赋同步刷新，同名同级武器自动两件合成"],
 			["暂停与返回", "Esc 或 P 暂停比赛与关闭面板"],
 			["静音与全屏", "M 键静音，F11 切换全屏"],
-			["快捷反馈", "F1 屏幕震动、F2 伤害数字、F3 战斗特效"],
+			["快捷反馈", "F1 震动、F2 伤害数字、F3 战斗特效、F6 切换画风"],
 		]
 		for i in controls.size():
 			var col := i / 5

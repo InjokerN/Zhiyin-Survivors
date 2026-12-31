@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+critical ranks=0 glasses=0 expected=0.05 measured=0.05141 hits=100000 critical hits=5141 mismatches=0
+critical ranks=1 glasses=0 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=0 glasses=1 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=3 glasses=1 expected=0.65 measured=0.65186 hits=100000 critical hits=65186 mismatches=0
+racket 0 0 12 12 cos=0.5
+racket 1 0 12 12 cos=0.25881904510252
+racket 2 0 12 0 cos=0.0
+double shots basketball and shuttle over 10000 each [2899, 2996]
+Live cadence 36 configurations, maximum deviation in frames 1.0
+rush 189.999389648438
+red 0.34333333333333 moved 5.20928955078125
+stage 1 heals 0 shopping false
+AUDIT checks=2598 failures=0

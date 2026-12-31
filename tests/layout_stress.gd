@@ -2,11 +2,12 @@ extends SceneTree
 const Game := preload("res://scripts/match.gd")
 
 func _initialize() -> void:
-	var g := Game.new(0)
+	var hero := Game.Heroes.Id.ROSE if "--rose" in OS.get_cmdline_user_args() else 0
+	var g := Game.new(0,hero)
 	var s := g.special
 	var seeds := {}
 	for i in 32:
-		var random_game := Game.new()
+		var random_game := Game.new(-1,hero)
 		seeds[random_game.props.items[0].pos] = true
 	print("Unseeded opening layouts /32: ",seeds.size())
 	var sizes := {}
@@ -45,6 +46,6 @@ func _initialize() -> void:
 			trucks+=vehicles
 			layouts+=1
 	print("Layouts=",layouts,"  counts=",sizes,"  trucks=",trucks,"  types=",kinds.size(),"  on spawn=",fallback)
-	assert(sizes.keys().min()>=9 and layouts==25000 and kinds.size()==7 and seeds.size()>=30 and fallback==0)
+	assert(sizes.keys().min()>=9 and layouts==25000 and kinds.size()==9 and seeds.size()>=30 and fallback==0)
 	print("PASS: layout_stress")
 	quit()

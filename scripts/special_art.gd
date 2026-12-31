@@ -114,6 +114,15 @@ static func _station(c,g,q: Vector2,u: float) -> void:
 				c.draw_circle(q+Vector2(dx,-32),9,GOLD)
 			c.rounded(Rect2(q+Vector2(-45,-19),Vector2(90,29)),5,GOLD,4,INK)
 			for dx in [-32,-12,8,28]: c.flat_line(q+Vector2(dx,-13),q+Vector2(dx+7,3),6,INK)
+		9:
+			c.rounded(Rect2(q+Vector2(-45,5),Vector2(90,13)),6,PAPER,3,INK)
+			c.draw_arc(q+Vector2(27,-15),14,0,TAU,24,INK,10,true)
+			c.draw_arc(q+Vector2(27,-15),14,0,TAU,24,GOLD,4,true)
+			c.rounded(Rect2(q-Vector2(31,32),Vector2(62,41)),15,PAPER,4,INK)
+			c.rounded(Rect2(q-Vector2(29,34),Vector2(58,12)),6,Color("bc5637"),3,INK)
+			for k in 5:
+				c.draw_circle(q+Vector2(0,-9)+Vector2.from_angle(k*TAU/5+u*TAU)*6,5,PINK)
+			c.draw_circle(q-Vector2(0,9),4,GOLD)
 		8:
 			c.draw_circle(q,37,INK)
 			c.draw_circle(q,32,BLUE)
@@ -129,7 +138,7 @@ static func performance(c,g) -> void:
 	var q := p+Vector2(94*sign_x,-40)
 	var h := p+Vector2(-76*sign_x,34)
 	var hero: int = g.hero_id
-	var tone: Color = [GOLD,RED,PINK,AQUA,GOLD,PINK,AQUA,GOLD,BLUE][hero]
+	var tone: Color = [GOLD,RED,PINK,AQUA,GOLD,PINK,AQUA,GOLD,BLUE,PINK,RED,PINK,AQUA][hero]
 	c.draw_rect(Rect2(c.cam_pos-Vector2(10,10),Vector2(1300,740)),Color("221738ad"))
 	c.draw_colored_polygon(PackedVector2Array([p+Vector2(-50,-800),p+Vector2(50,-800),p+Vector2(195,82),p+Vector2(-195,82)]),Color(tone,0.15))
 	c.xform(p+Vector2(0,80),0,Vector2(1,0.22))
@@ -171,6 +180,12 @@ static func performance(c,g) -> void:
 					c.flat_line(corner,corner-Vector2(dx*20,0),4,PAPER)
 					c.flat_line(corner,corner-Vector2(0,dy*20),4,PAPER)
 			c.draw_circle(q,90,Color(1,1,1,maxf(0,1-absf(u-0.56)*10)))
+		9:
+			for j in 9:
+				var angle := j*TAU/9+u*TAU
+				var point := at.lerp(q,k)+Vector2.from_angle(angle)*Vector2(80,57)*sin(PI*u)
+				c.draw_circle(point,6,PINK,true,-1,true)
+				c.glint(point+Vector2(3,-4),5,PAPER,angle)
 		8:
 			var plane := at.lerp(q,k)+Vector2(0,-sin(PI*k)*53)
 			c.item(g.Heroes.STARTERS[hero],plane,60,-0.5+k)

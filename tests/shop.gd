@@ -131,7 +131,7 @@ func _initialize() -> void:
 		for tier in ([1,2,3] if id in Catalog.WEAPON_IDS else [1]):
 			var run := MatchSim.new(720+id)
 			run.shopping = true
-			run.money = 40 if id == Item.NECKLACE else 199
+			run.money = 44 if id == Item.NECKLACE else 199
 			if id != Item.NECKLACE and id != Item.BASKETBALL:
 				run.gear[Item.NECKLACE] = 2
 				run.gear[Item.WALLET] = 1

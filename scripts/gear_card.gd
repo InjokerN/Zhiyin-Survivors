@@ -28,7 +28,8 @@ static func badges(c, tags: PackedStringArray, at: Vector2) -> void:
 		var text := tags[i]
 		var w := ceilf(width(c,text,size)+pad)
 		var r := Rect2(at,Vector2(w,22))
-		c.rounded(r,7,Color("8cf8e9") if text=="闪避" else TAG_COLORS[mini(i,3)])
+		var tag_r := 3 if c.profile.pixel_mode else 7
+		c.rounded(r,tag_r,Color("8cf8e9") if text=="闪避" else TAG_COLORS[mini(i,3)])
 		c.word(text,r.get_center(),size,c.INK)
 		at.x += w+5
 
@@ -111,15 +112,18 @@ static func draw(c, anchor: Rect2, loadout, id: int, footer := "", preview := fa
 	if not footer.is_empty(): h += 33
 	var r := bounds(anchor,h)
 	var p := r.position
-	c._plate(r,Color("241727"),16,3)
-	c.rounded(r.grow(-1),15,Color.TRANSPARENT,2,c.GOLD)
+	var px: bool = c.profile.pixel_mode
+	c._plate(r,Color("241727"),4 if px else 16,3)
+	c.rounded(r.grow(-1),3 if px else 15,Color.TRANSPARENT,2,c.GOLD)
 	var color: Color = c.TIER_COLORS[tier] if weapon else Color("a2f1de")
-	c.rounded(Rect2(p+Vector2(16,14),Vector2(56,56)),12,color,2)
+	var icon_rect := Rect2(p+Vector2(16,14),Vector2(56,56))
+	c.rounded(icon_rect,4 if px else 12,color,3 if px else 2)
+	if px: c.rounded(icon_rect.grow(-2),3,Color.TRANSPARENT,1,c.INK)
 	if evolved: c.evolved_icon(id,p+Vector2(44,42),48)
 	else: c.item(id,p+Vector2(44,42),48)
 	label(c,loadout.display_name(id),p+Vector2(84,28),21,c.GOLD,false,207)
 	var badge := Rect2(p+Vector2(W-98,16),Vector2(80,24))
-	c.rounded(badge,8,color)
+	c.rounded(badge,3 if px else 8,color)
 	c.word(level,badge.get_center(),14,c.INK)
 	badges(c,tags,p+Vector2(84,47))
 	c.flat_line(p+Vector2(16,81),p+Vector2(W-16,81),1.5,RULE)

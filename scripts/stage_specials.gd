@@ -2,7 +2,7 @@ extends RefCounted
 
 enum Supply { MAGNET, HEART, HEAT }
 const NAMES := ["全场磁铁", "急救包", "热搜火花"]
-const ACTS := ["三分投篮","铁山碎桩","吉他独奏","应援领喊","冲榜连击","真爱投递","定格快拍","铁盾守门","纸翼穿环"]
+const ACTS := ["三分投篮","铁山碎桩","吉他独奏","应援领喊","冲榜连击","真爱投递","定格快拍","铁盾守门","纸翼穿环","花茶圆舞","红油颠勺","天台打碟","全堂肃静"]
 const RADIUS := 94.0
 const HOLD := 2.0
 const DURATION := 1.4

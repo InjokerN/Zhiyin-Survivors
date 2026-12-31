@@ -44,10 +44,10 @@ static func attack(sim, dt: float) -> void:
 static func _attack_orbit(sim, id: int) -> void:
 	var radius: float = sim.reach(id)
 	# Burning enemies can remove several neighbours during one hit.
-	var targets: Array = sim.enemies.duplicate()
+	var targets: Array = sim.weapon_targets()
 	targets.reverse()
 	for e in targets:
-		if e.life <= 0 or not sim.enemies.has(e): continue
+		if e.life <= 0 or (e.obstacle_radius==0 and not sim.enemies.has(e)): continue
 		if e.undercover_revealed or e.converted or (sim.guard and sim.guard.is_airborne(e)): continue
 		if e.ring <= 0 and sim.player.distance_to(e.pos) <= radius + e.radius():
 			e.ring = sim.interval(id)
@@ -67,6 +67,7 @@ static func _attack_paddle(sim) -> void:
 		if e.cloak <= 0 and d <= dist + e.radius() and d < shortest:
 			shortest = d
 			target = e
+	if not target: target = sim.weapon_target(sim.player,dist)
 	var closest = null
 	if sim.gear[Item.PADDLE] == sim.max_tier(Item.PADDLE) and not sim.evolved.has(Item.PADDLE):
 		for b in sim.shots:
@@ -79,10 +80,10 @@ static func _attack_paddle(sim) -> void:
 	if sim.swing_dir.is_zero_approx(): sim.swing_dir = sim.heading
 	sim.swing = 0.23
 	var edge: float = cos(sim.arc_angle()) - 0.000001 # Include the boundary despite float rounding.
-	var targets: Array = sim.enemies.duplicate()
+	var targets: Array = sim.weapon_targets()
 	targets.reverse()
 	for e in targets:
-		if e.life <= 0 or not sim.enemies.has(e): continue
+		if e.life <= 0 or (e.obstacle_radius==0 and not sim.enemies.has(e)): continue
 		if e.converted or e.undercover_revealed or (sim.guard and sim.guard.is_airborne(e)): continue
 		if e.pos.distance_to(sim.player) <= dist + e.radius() and sim.player.direction_to(e.pos).dot(sim.swing_dir) >= edge:
 			sim._damage(e, Item.PADDLE, 85)
@@ -98,23 +99,28 @@ static func _attack_paddle(sim) -> void:
 	if sim.graphics: sim.thrown.emit(Item.PADDLE)
 
 static func _attack_ranged_core(sim, id: int) -> void:
-	var target = sim._nearest(sim.player, sim.reach(id), id == Item.SHUTTLECOCK)
+	var target = sim.weapon_target(sim.player, sim.reach(id), id == Item.SHUTTLECOCK)
 	if not target: return
 	sim.note_weapon_attack()
 	var dir: Vector2 = sim.player.direction_to(target.pos)
 	if dir.is_zero_approx(): dir = sim.heading
 	fire(sim, id, sim.player, dir)
 	if sim.ranks[Talent.EXTRA_SHOT] and sim.rng.randf() < 0.3:
-		var second = sim._nearest(sim.player, sim.reach(id), false, [target])
+		var second = sim.weapon_target(sim.player, sim.reach(id), false, [target])
 		fire(sim, id, sim.player, sim.player.direction_to(second.pos) if second else dir.rotated(0.045))
 	sim.cds[id] = sim.interval(id)
 	sim.attack_scale = 1.0
 	sim.passive.attack(sim)
 	if sim.graphics: sim.thrown.emit(id)
 
+const TourWeapons = preload("res://scripts/tour_weapons.gd")
+const EncoreWeapons = preload("res://scripts/encore_weapons.gd")
+
 static func _attack_extended(sim, id: int) -> bool:
+	if id >= Item.HOTPOT_LADLE: return EncoreWeapons.cast(sim, id)
+	if id >= Item.BATON: return TourWeapons.cast(sim,id)
 	var radius: float = sim.reach(id)
-	var target = sim._nearest(sim.player, radius, id == Item.REPORT)
+	var target = sim.weapon_target(sim.player, radius, id == Item.REPORT)
 	if id not in [Item.SAUCE, Item.STATEMENT, Item.FAN_TURRET, Item.ORBIT_MIC, Item.MINI_STAGE] and not target and not (id == Item.MIC and sim.evolved.has(id) and not sim.enemies.is_empty()):
 		return false
 	var dir: Vector2 = sim.player.direction_to(target.pos) if target else sim.heading
@@ -149,27 +155,27 @@ static func _attack_extended(sim, id: int) -> bool:
 			var evo: bool = sim.evolved.has(id)
 			var r_eff: float = radius * (1.28 if evo else 1.0)
 			sim._fx("ring", sim.player, sim.player, r_eff, "c77dff" if evo else "ed82e6", 0.28)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > r_eff + e.radius(): continue
 				if evo and e != sim.boss: sim.apply_stun(e, 0.70)
 				sim._damage(e, id, 65.0 if evo else 42.0, 1.35 if evo else 1.0)
 		Item.HOT_WOK:
 			var evo: bool = sim.evolved.has(id)
 			sim._fx("ring" if evo else "arc", sim.player, sim.player + dir, radius, "ff6137", 0.26)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				if not evo and dir.dot(sim.player.direction_to(e.pos)) < 0.0: continue
 				e.burn = maxf(e.burn, sim.burn_duration_base())
 				e.burn_source = id
 				sim._damage(e, id, 45.0, 1.25 if evo else 1.0)
-				if e.life <= 0 and (evo or sim.rng.randf() < 0.22):
+				if e.obstacle_radius==0 and e.life <= 0 and (evo or sim.rng.randf() < 0.22):
 					sim.income(1, false)
 		Item.GAVEL_SLAM:
 			var evo: bool = sim.evolved.has(id)
 			var center: Vector2 = target.pos
 			var br := 125.0 if evo else 92.0
 			burst(sim, center, br, id, 1.35 if evo else 1.0, "ffcf37", 40.0)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(center) > br * sim.area_scale() + e.radius(): continue
 				if e != sim.boss: sim.apply_stun(e, 1.1 if evo else 0.70)
 				if e == sim.boss or e.affix != sim.Affix.NONE:
@@ -184,7 +190,7 @@ static func _attack_extended(sim, id: int) -> bool:
 				var ang: float = sim.elapsed * 2.1 + k * TAU / rays
 				var end: Vector2 = (center + Vector2.from_angle(ang) * radius * 0.72).clamp(sim.PLAY_MIN, sim.PLAY_MAX)
 				sim._fx("bolt", center, end, 0.0, "c77dff" if k % 2 == 0 else "60d8ff", 0.26)
-				for e in sim.enemies.duplicate():
+				for e in sim.weapon_targets():
 					if e.converted or e.undercover_revealed or e.life <= 0: continue
 					if int(hit_counts.get(e, 0)) >= ray_cap: continue
 					if Geometry2D.get_closest_point_to_segment(e.pos, center, end).distance_to(e.pos) <= 22.0 + e.radius():
@@ -206,7 +212,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			sim._fx("bolt", sim.player, end, 0.0, "ffcf37", 0.28)
 			if evo: sim.hype.add_heat(8.0, sim)
 			var mult := 1.40 if sim.hype.in_spotlight else 1.0
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.life <= 0: continue
 				if Geometry2D.get_closest_point_to_segment(e.pos, sim.player, end).distance_to(e.pos) <= half_w + e.radius():
 					sim._damage(e, id, 16.0, mult * (1.35 if evo else 1.0), true, sim.player, evo)
@@ -214,7 +220,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			var evo: bool = sim.evolved.has(id)
 			var r_eff: float = radius * (1.30 if evo else 1.0)
 			sim._fx("arc", sim.player, sim.player + dir, r_eff, "5ae5a5", 0.28)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > r_eff + e.radius(): continue
 				if dir.dot(sim.player.direction_to(e.pos)) < (0.15 if evo else 0.45): continue
 				sim._damage(e, id, 70.0, 1.25 if evo else 1.0)
@@ -250,7 +256,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			for side in [-1.0, 1.0]:
 				var sdir := dir.rotated(0.45 * side)
 				sim._fx("arc", sim.player, sim.player + sdir, radius, "5ae5a5", 0.22)
-				for e in sim.enemies.duplicate():
+				for e in sim.weapon_targets():
 					if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 					if sdir.dot(sim.player.direction_to(e.pos)) >= 0.45:
 						var fan_mult := 0.50 if hit_once.has(e) else 1.0
@@ -259,7 +265,7 @@ static func _attack_extended(sim, id: int) -> bool:
 		Item.TAPE_WHIP:
 			var end: Vector2 = sim.player + dir * radius
 			sim._fx("bolt", sim.player, end, 0.0, "ff5260", 0.24)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.life <= 0: continue
 				if Geometry2D.get_closest_point_to_segment(e.pos, sim.player, end).distance_to(e.pos) <= 28.0 + e.radius():
 					e.slow = maxf(e.slow, 1.6)
@@ -269,7 +275,7 @@ static func _attack_extended(sim, id: int) -> bool:
 				burst(sim, end, 64.0, id, 0.75, "ffcf37", 18.0)
 		Item.PEPPER_SPRAY:
 			sim._fx("arc", sim.player, sim.player + dir, radius, "ff7533", 0.26)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				if dir.dot(sim.player.direction_to(e.pos)) < 0.35: continue
 				e.burn = maxf(e.burn, sim.burn_duration_base())
@@ -286,7 +292,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			var r_eff: float = radius * (1.28 if evo else 1.0)
 			sim._fx("arc", sim.player, sim.player + dir, r_eff, "ffcf37" if evo else "60d8ff", 0.26)
 			var hit_any := false
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > r_eff + e.radius(): continue
 				if e.pos != sim.player and dir.dot(sim.player.direction_to(e.pos)) < (0.0 if evo else 0.30): continue
 				hit_any = true
@@ -304,7 +310,7 @@ static func _attack_extended(sim, id: int) -> bool:
 		Item.AXE_GUITAR:
 			var evo: bool = sim.evolved.has(id)
 			sim._fx("ring" if evo else "arc", sim.player, sim.player + dir, radius, "ff5260" if evo else "ff943d", 0.25)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				if not evo and dir.dot(sim.player.direction_to(e.pos)) < -0.5: continue
 				var mult := 1.5 if e.life * 4 >= e.max_life * 3 else 1.0
@@ -332,7 +338,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			var dirs := 8 if evo else 4
 			sim._fx("ring", sim.player, sim.player, radius, "ff6137", 0.28)
 			var hit_any := false
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				hit_any = true
 				e.burn = maxf(e.burn, sim.burn_duration_base())
@@ -348,7 +354,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			var end: Vector2 = sim.player + dir * radius
 			var half_w := 44.0 if evo else 24.0
 			sim._fx("bolt", sim.player, end, 0.0, "ffcf37" if evo else "ff943d", 0.24)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.life <= 0: continue
 				var near := Geometry2D.get_closest_point_to_segment(e.pos, sim.player, end)
 				if near.distance_to(e.pos) <= half_w + e.radius():
@@ -378,7 +384,7 @@ static func _attack_extended(sim, id: int) -> bool:
 					cleared += 1
 			if cleared > 0: sim.hype.on_deflect(sim)
 			var hit_any := cleared > 0
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				hit_any = true
 				sim._damage(e, id, 26.0, 1.25 if evo else 1.0)
@@ -397,7 +403,7 @@ static func _attack_extended(sim, id: int) -> bool:
 				patch(sim, spot, id, (96.0 if evo else 74.0) * sim.area_scale())
 		Item.VAMP_CHORD:
 			sim._fx("ring", sim.player, sim.player, radius, "9264e9", 0.26)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				sim._damage(e, id, 20.0)
 				sim.vamp_hits += 1
@@ -415,7 +421,7 @@ static func _attack_extended(sim, id: int) -> bool:
 				var bdir := dir.rotated(ang)
 				var end: Vector2 = sim.player + bdir * radius
 				sim._fx("bolt", sim.player, end, 0.0, "6effd8" if sim.evolved.has(id) else "74f6ff", 0.24)
-				for e in sim.enemies.duplicate():
+				for e in sim.weapon_targets():
 					if e.converted or e.undercover_revealed or e.life <= 0: continue
 					var near := Geometry2D.get_closest_point_to_segment(e.pos, sim.player, end)
 					if near.distance_to(e.pos) <= 26.0 + e.radius():
@@ -430,7 +436,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			var evo: bool = sim.evolved.has(id)
 			var r_eff: float = radius * (1.25 if evo else 1.0)
 			sim._fx("ring", sim.player, sim.player, r_eff, "b9fffc" if evo else "77ecff", 0.26)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > r_eff + e.radius(): continue
 				var bonus := (2.05 if evo else 1.45) if (e.slow > 0.0 or e.frozen > 0.0) else 1.0
 				e.slow = maxf(e.slow, 2.2 if evo else 1.6)
@@ -446,16 +452,16 @@ static func _attack_extended(sim, id: int) -> bool:
 		Item.ROPE:
 			var mult := 1.25 if sim.moving else 1.0
 			sim._fx("ring", sim.player, sim.player, radius, "ffd84d", 0.22)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				sim._damage(e, id, 16.0, mult)
 		Item.DUNK_HOOP:
 			var center: Vector2 = target.pos
 			var pull_r: float = 95.0 * sim.area_scale()
 			sim._fx("ring", center, center, pull_r, "ff943d", 0.34)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(center) > pull_r + e.radius(): continue
-				if e != sim.boss:
+				if e != sim.boss and e.obstacle_radius==0:
 					e.pos = e.pos.move_toward(center, 36.0).clamp(sim.PLAY_MIN, sim.PLAY_MAX)
 					e.frozen = maxf(e.frozen, 0.75)
 				sim._damage(e, id, 0.0, 1.0, true, center)
@@ -469,7 +475,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			if cleared > 0: sim.hype.on_deflect(sim)
 			if cleared == 0 and not target: return false
 			sim._fx("ring", sim.player, sim.player, radius, "b9fffc", 0.32)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				sim._damage(e, id, 55.0)
 		Item.MIC:
@@ -481,7 +487,7 @@ static func _attack_extended(sim, id: int) -> bool:
 		Item.GLOW, Item.FLASH, Item.COLA, Item.CHUCK:
 			var color: String = {14:"93ff86", 15:"fffacd", 17:"77ecff", 19:"ffbd61"}[id]
 			sim._fx("ring" if id == Item.FLASH else "arc", sim.player, sim.player + dir, radius, color)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if e.converted or e.pos.distance_to(sim.player) > radius + e.radius(): continue
 				if id == Item.COLA and dir.dot(sim.player.direction_to(e.pos)) < 0.63: continue
 				if id == Item.GLOW and sim.rng.randf() < 0.3: e.frozen = maxf(e.frozen,0.45)
@@ -497,7 +503,7 @@ static func _attack_extended(sim, id: int) -> bool:
 			if id == Item.CHUCK and sim.evolved.has(id):
 				sim._fx("ring", sim.player, sim.player, 125.0 * sim.area_scale(), "ffcf37", 0.28)
 				burst(sim, sim.player, 125.0, id, 0.75, "ffcf37", 75.0)
-				for foe in sim.enemies.duplicate():
+				for foe in sim.weapon_targets():
 					if not foe.converted and foe != sim.boss and foe.pos.distance_to(sim.player) <= 125.0 * sim.area_scale() + foe.radius():
 						sim.apply_stun(foe, 0.6)
 		Item.BUCKET: toss(sim, sim.player, target.pos)
@@ -505,7 +511,7 @@ static func _attack_extended(sim, id: int) -> bool:
 		Item.DRONE:
 			for index in drone_count(sim):
 				var origin := drone_position(sim, index)
-				var aim = sim._nearest(origin, radius + 70)
+				var aim = sim.weapon_target(origin, radius + 70)
 				if aim:
 					fire(sim, id, origin, origin.direction_to(aim.pos))
 					sim.shots.back().bounce_target = aim
@@ -545,7 +551,7 @@ static func step_projectiles(sim, dt: float) -> void:
 				continue
 		elif b.homing:
 			if not b.bounce_target or b.bounce_target.life <= 0 or b.bounce_target in b.hit:
-				b.bounce_target = sim._nearest(b.pos, 1200.0, true, b.hit)
+				b.bounce_target = sim.weapon_target(b.pos, 1200.0, true, b.hit)
 			if b.bounce_target:
 				b.velocity = b.pos.direction_to(b.bounce_target.pos) * float(Catalog.PROJECTILE_SPEED[b.id])
 			b.pos += b.velocity * dt
@@ -575,7 +581,7 @@ static func _advance_golden_bounce(sim, b, dt: float) -> bool:
 	if b.bounce_left <= 0.000001:
 		return false
 	if not b.bounce_target or b.bounce_target.life <= 0:
-		b.bounce_target = sim._nearest(b.pos, sim.bounce_reach(), false, b.hit)
+		b.bounce_target = sim.weapon_target(b.pos, sim.bounce_reach(), false, b.hit)
 	if not b.bounce_target:
 		return false
 	var speed: float = Catalog.PROJECTILE_SPEED[b.id]
@@ -586,7 +592,7 @@ static func _advance_golden_bounce(sim, b, dt: float) -> bool:
 static func _step_enemy_pea(sim, i: int, b) -> void:
 	if sim.evolved.has(Item.PADDLE) and b.pos.distance_to(sim.player) <= sim.reach(Item.PADDLE):
 		sim.shots.remove_at(i)
-		var foe = sim._nearest(b.pos, 1400)
+		var foe = sim.weapon_target(b.pos, 1400)
 		if foe:
 			sim._fx("bolt", b.pos, foe.pos, 0, "b9fffc")
 			sim._damage(foe, Item.PADDLE, 45)
@@ -596,13 +602,38 @@ static func _step_enemy_pea(sim, i: int, b) -> void:
 		if sim.synergy.try_block_fatal_shot(sim, b.pos, b.dmg): return
 		sim._hurt(b.dmg)
 
+# Solid scenery stops the shot, but explosive ammunition still detonates on contact.
+static func hit_solid(sim, b, target) -> void:
+	var id: int = b.id
+	var evo: bool = sim.evolved.has(id)
+	var mult := 1.0
+	var splash := 0.0
+	var tint := "ffcf37"
+	match id:
+		Item.DRONE_SWARM:
+			splash = 96.0 if evo else 68.0
+			tint = "6effd8"
+		Item.LAW_CANNON:
+			splash = 148.0 if evo else 112.0
+			if evo: mult = 1.35
+			tint = "ff5260"
+		Item.CORN_MORTAR:
+			splash = 136.0 if evo else 104.0
+			if evo: mult = 1.25
+		Item.VIRAL_ROCKET:
+			mult = 1.0 + 0.5 * sim.hype.heat / 100.0
+			splash = 96.0 * mult
+			tint = "ff6137"
+	sim._damage(target,id,0.0,0.30*mult if splash>0 else mult)
+	if splash>0: burst(sim,b.pos,splash,id,0.70*mult,tint)
+
 static func _step_special_projectile(sim, b) -> bool:
 	var id: int = b.id
 	# Other planes in the volley can defeat or convert our target before impact.
 	if id == Item.FAN_GLIDER and b.bounce_target and (b.bounce_target.life <= 0 or b.bounce_target.converted or b.bounce_target.undercover_revealed):
-		b.bounce_target = sim._nearest(b.pos, 320.0, false, b.hit)
+		b.bounce_target = sim.weapon_target(b.pos, 320.0, false, b.hit)
 	if id == Item.MIRROR_SHARD and b.split and sim.evolved.has(id) and b.bounce_target and (b.bounce_target.life <= 0 or b.bounce_target.converted or b.bounce_target.undercover_revealed):
-		b.bounce_target = sim._nearest(b.pos, 320.0, false, b.hit)
+		b.bounce_target = sim.weapon_target(b.pos, 320.0, false, b.hit)
 	if (id in [Item.DRONE, Item.FAN_TURRET, Item.DRONE_SWARM, Item.FAN_GLIDER, Item.VIRAL_ROCKET] or (id in [Item.MIRROR_SHARD, Item.REPORT] and sim.evolved.has(id))) and b.bounce_target and b.bounce_target.life > 0:
 		var spd := float(Catalog.PROJECTILE_SPEED[id]) * (1.25 if (id == Item.REPORT and sim.evolved.has(id)) else 1.0)
 		b.velocity = b.pos.direction_to(b.bounce_target.pos) * spd
@@ -621,7 +652,7 @@ static func _step_special_projectile(sim, b) -> bool:
 			b.hit.clear()
 			if b.bounces > sim.gear[id] + 1: return true
 			if sim.evolved.has(id) and not b.split:
-				var aim = sim._nearest(wall, 1350)
+				var aim = sim.weapon_target(wall, 1350)
 				if aim:
 					fire(sim, id, wall, wall.direction_to(aim.pos))
 					sim.shots.back().split = true
@@ -657,7 +688,7 @@ static func _step_special_projectile(sim, b) -> bool:
 				sim.apply_stun(e, 1.2 if evo_r else 0.55)
 		if id == Item.MIRROR_SHARD and not b.split:
 			for side in [-1, 1]:
-				var nxt = sim._nearest(e.pos, 320.0, false, b.hit)
+				var nxt = sim.weapon_target(e.pos, 320.0, false, b.hit)
 				var sdir: Vector2 = e.pos.direction_to(nxt.pos) if nxt else b.velocity.normalized().rotated(0.45 * side)
 				fire(sim, id, e.pos, sdir)
 				var shard = sim.shots.back()
@@ -672,13 +703,13 @@ static func _step_special_projectile(sim, b) -> bool:
 		if id == Item.STAR_DISC:
 			var max_b: int = (7 if sim.evolved.has(id) else 3) + int(sim.extra_pierce())
 			if sim.evolved.has(id) and not b.split:
-				var extra = sim._nearest(e.pos, 260.0, false, b.hit)
+				var extra = sim.weapon_target(e.pos, 260.0, false, b.hit)
 				if extra:
 					fire(sim, Item.MIRROR_SHARD, e.pos, e.pos.direction_to(extra.pos))
 					sim.shots.back().split = true
 					sim.shots.back().hit.append(e)
 			if b.hit.size() >= max_b: return true
-			var nxt = sim._nearest(b.pos, 320.0, false, b.hit)
+			var nxt = sim.weapon_target(b.pos, 320.0, false, b.hit)
 			if nxt:
 				b.velocity = b.pos.direction_to(nxt.pos) * Catalog.PROJECTILE_SPEED[id]
 				return false
@@ -693,7 +724,7 @@ static func _step_special_projectile(sim, b) -> bool:
 			var evo: bool = sim.evolved.has(id)
 			burst(sim, b.pos, 96.0 if evo else 68.0, id, 0.70, "6effd8", 22.0)
 			if evo:
-				for foe in sim.enemies.duplicate():
+				for foe in sim.weapon_targets():
 					if foe.pos.distance_to(b.pos) <= 105.0 and sim.can_convert(foe) and sim.convert_rng.randf() < 0.30 + sim.convert_bonus():
 						sim._convert_enemy(foe)
 			return true
@@ -722,7 +753,7 @@ static func _step_special_projectile(sim, b) -> bool:
 			var evo: bool = sim.evolved.has(id)
 			sim.hype.add_heat(2.0 if evo else 1.0, sim)
 			if b.hit.size() >= 2 + sim.extra_pierce(): return true
-			b.bounce_target = sim._nearest(b.pos, 320.0, false, b.hit)
+			b.bounce_target = sim.weapon_target(b.pos, 320.0, false, b.hit)
 			continue
 		if id == Item.CORN_MORTAR:
 			var evo: bool = sim.evolved.has(id)
@@ -737,7 +768,7 @@ static func _step_special_projectile(sim, b) -> bool:
 			if evo: burst(sim, e.pos, 76.0, id, 0.55, "77ecff", 10.0)
 			var max_b: int = (6 if evo else 3) + int(sim.extra_pierce())
 			if b.hit.size() >= max_b: return true
-			var nxt = sim._nearest(b.pos, 320.0, false, b.hit)
+			var nxt = sim.weapon_target(b.pos, 320.0, false, b.hit)
 			if nxt:
 				b.velocity = b.pos.direction_to(nxt.pos) * Catalog.PROJECTILE_SPEED[id]
 				return false
@@ -792,7 +823,7 @@ static func _step_standard_projectile(sim, i: int, b) -> void:
 			var bonus := minf(b.hit.size() * Catalog.EVOLUTION.bonus_per_jump, Catalog.EVOLUTION.bonus_cap)
 			b.hit.append(e)
 			sim._damage(e, b.id, 0.0, 1.0 + bonus, true, e.pos - b.velocity)
-			b.bounce_target = sim._nearest(b.pos, sim.bounce_reach(), false, b.hit)
+			b.bounce_target = sim.weapon_target(b.pos, sim.bounce_reach(), false, b.hit)
 			if not b.bounce_target:
 				sim.shots.remove_at(i)
 			break
@@ -802,7 +833,7 @@ static func _step_standard_projectile(sim, i: int, b) -> void:
 		if b.hit.size() > maxi(2 if b.homing else int(b.event_ball),sim.gear[b.id]) + (sim.bounce_bonus() if b.id == Item.BASKETBALL else 0) + sim.extra_pierce():
 			sim.shots.remove_at(i)
 		elif b.id == Item.BASKETBALL:
-			var next = sim._nearest(b.pos, sim.bounce_reach(), false, b.hit)
+			var next = sim.weapon_target(b.pos, sim.bounce_reach(), false, b.hit)
 			if next:
 				b.velocity = b.pos.direction_to(next.pos) * Catalog.PROJECTILE_SPEED[b.id]
 			else:
@@ -814,9 +845,9 @@ static func burst(sim, p: Vector2, r: float, id: int, strength: float, color: St
 	r *= sim.area_scale() * exp_mult
 	sim._fx("ring", p, p, r, color)
 	var hit_any := false
-	for e in sim.enemies.duplicate():
+	for e in sim.weapon_targets():
 		if not e.converted and e.pos.distance_to(p) <= r + e.radius():
-			hit_any = true
+			if e.obstacle_radius==0: hit_any = true
 			sim._damage(e, id, force, strength, true, p)
 	if hit_any and id >= 0 and Catalog.has_tag(id, Catalog.Tag.EXPLOSIVE) and sim.gear[Item.POPCORN_BUCKET] > 0 and sim.rng.randf() < minf(0.45, 0.15 * sim.gear[Item.POPCORN_BUCKET]):
 		sim.income(1, false)
@@ -825,7 +856,7 @@ static func chain(sim, first) -> void:
 	var at: Vector2 = first.pos
 	var visited := [first]
 	for i in 3:
-		var next = sim._nearest(at, 176 * sim.scale_factor(), false, visited)
+		var next = sim.weapon_target(at, 176 * sim.scale_factor(), false, visited)
 		if not next: break
 		sim._fx("bolt", at, next.pos, 0, "65edff", 0.22)
 		visited.append(next)
@@ -846,7 +877,7 @@ static func _fire_drum_beat(sim, beat: int, base_r: float) -> void:
 	var strength := 1.5 if beat == 2 else 1.0
 	var force := 55.0 if evo else 24.0
 	sim._fx("ring", sim.player, sim.player, r, "ff7533" if evo else "ff8cf0", 0.28)
-	for e in sim.enemies.duplicate():
+	for e in sim.weapon_targets():
 		if e.converted or e.undercover_revealed or e.pos.distance_to(sim.player) > r + e.radius(): continue
 		if beat == 2 and e != sim.boss:
 			e.frozen = maxf(e.frozen, 0.45)
@@ -907,7 +938,7 @@ static func step_passives(sim, dt: float, ended_dash: bool) -> void:
 				sim._fx("ring", p.p, p.p, p.r, "5ae5a5", 0.24)
 				if sim.evolved.has(Item.MINI_STAGE) and sim.player.distance_to(p.p) <= p.r + 36.0:
 					sim.hp = mini(sim.max_hp(), sim.hp + 2)
-			for e in sim.enemies.duplicate():
+			for e in sim.weapon_targets():
 				if not e.converted and e.pos.distance_to(p.p) <= p.r + e.radius():
 					if p.id == Item.FROST_BEAM:
 						e.slow = maxf(e.slow, 1.5)
@@ -923,7 +954,7 @@ static func step_passives(sim, dt: float, ended_dash: bool) -> void:
 		if p.life <= 0:
 			if p.id == Item.SYNTH_DECK and sim.evolved.has(Item.SYNTH_DECK):
 				sim.hype.add_heat(6.0, sim)
-				for e in sim.enemies.duplicate():
+				for e in sim.weapon_targets():
 					if not e.converted and e != sim.boss and e.pos.distance_to(p.p) <= p.r + e.radius():
 						sim.apply_stun(e, 0.9)
 			sim.patches.remove_at(i)
@@ -940,7 +971,7 @@ static func step_passives(sim, dt: float, ended_dash: bool) -> void:
 		tr.life -= dt
 		tr.cd -= dt
 		if tr.cd <= 0.0 and (tr.get("gift", false) or sim.gear[Item.FAN_TURRET] > 0):
-			var aim = sim._nearest(tr.pos, sim.reach(Item.FAN_TURRET))
+			var aim = sim.weapon_target(tr.pos, sim.reach(Item.FAN_TURRET))
 			if aim:
 				sim.attack_scale = tr.get("scale", 1.0)
 				if sim.evolved.has(Item.FAN_TURRET):
@@ -948,7 +979,7 @@ static func step_passives(sim, dt: float, ended_dash: bool) -> void:
 					var bend: Vector2 = tr.pos + bdir * sim.reach(Item.FAN_TURRET)
 					sim._fx("bolt", tr.pos, bend, 0.0, "6effd8", 0.22)
 					sim._fx("ring", tr.pos, tr.pos, 72.0, "ffcf37", 0.22)
-					for foe in sim.enemies.duplicate():
+					for foe in sim.weapon_targets():
 						if foe.converted or foe.undercover_revealed or foe.life <= 0: continue
 						if Geometry2D.get_closest_point_to_segment(foe.pos, tr.pos, bend).distance_to(foe.pos) <= 24.0 + foe.radius():
 							sim._damage(foe, Item.FAN_TURRET, 12.0, 1.2)
@@ -960,9 +991,15 @@ static func step_passives(sim, dt: float, ended_dash: bool) -> void:
 			sim.turrets.remove_at(i)
 	sim.attack_scale = 1.0
 	for e in sim.enemies.duplicate():
-		if not e.converted and e.burn > 0:
+		if e.life <= 0 or e.obstacle_radius > 0 or e.converted or e.undercover or not sim.enemies.has(e): continue
+		if e.burn > 0:
 			e.burn -= dt
 			e.burn_tick -= dt
 			if e.burn_tick <= 0:
 				e.burn_tick = 0.45
+				if e.burn_source == -1:
+					var raw_b: float = 7.0 * sim.power() * sim.burn_mult() * (1.20 if e.fragile > 0.0 else 1.0)
+					var bdmg: int = sim.mitigate(raw_b, float(e.defense))
+					sim._apply_damage(e, -1, bdmg, false, 0.0, false)
+					continue
 				sim._damage(e, e.burn_source, 0.0, (0.28 + 0.1 * sim.gear[Item.CHILI]) * sim.burn_mult(), false)

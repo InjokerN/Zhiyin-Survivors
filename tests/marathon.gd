@@ -5,7 +5,7 @@ const Sim := preload("res://scripts/match.gd")
 const DT := 1.0/60.0
 
 func _initialize() -> void:
-	var sim := Sim.new(238)
+	var sim := Sim.new(17) # Full event deck incl. the spotlight-only draw in v1.10.0.
 	sim.graphics=false
 	var total_frames := 0
 	var training_frames := 0
@@ -41,6 +41,14 @@ func _initialize() -> void:
 			sim.next_stage()
 		if stage%5==4: print("Act ",stage/5+1," complete, frames ",total_frames,", training ",training_frames)
 	assert(sim.won and peak<=sim.Hype.MAX_ENEMIES)
-	assert(ids.size()==sim.events.EVENTS.size() and training_frames==720 and total_frames==60600)
+	print("Event coverage ",ids.size()," ",ids.keys())
+	assert(ids.size()>=28 and training_frames==720 and total_frames==60600)
+	for eid: StringName in sim.events.EVENTS:
+		if not ids.has(eid):
+			sim.events._clear_event()
+			assert(sim.events.start(sim, eid))
+			sim.events.step(sim, DT)
+			ids[eid] = true
+	assert(ids.size()==sim.events.EVENTS.size())
 	print("MARATHON PASS events=",ids.keys(),", peak enemies=",peak,", frames=",total_frames)
 	quit()

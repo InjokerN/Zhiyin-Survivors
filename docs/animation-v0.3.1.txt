@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ball 1 unique frames of 1
+chase 12 unique frames of 12
+dash 6 unique frames of 6
+follow 12 unique frames of 12
+gather 12 unique frames of 12
+hurt 7 unique frames of 7
+idle 20 unique frames of 20
+item1 1 unique frames of 1
+item2 1 unique frames of 1
+item3 1 unique frames of 1
+item4 1 unique frames of 1
+item5 1 unique frames of 1
+item6 1 unique frames of 1
+item7 1 unique frames of 1
+item8 1 unique frames of 1
+item9 1 unique frames of 1
+keeper 12 unique frames of 12
+menu 12 unique frames of 12
+pan_chase 12 unique frames of 12
+pan_pop 6 unique frames of 6
+pan_rush 8 unique frames of 8
+pan_warn 9 unique frames of 9
+pea_chase 12 unique frames of 12
+pea_pop 6 unique frames of 6
+pea_rush 8 unique frames of 8
+pea_warn 9 unique frames of 9
+pop 6 unique frames of 6
+red_chase 12 unique frames of 12
+red_pop 6 unique frames of 6
+red_rush 8 unique frames of 8
+red_warn 9 unique frames of 9
+release 12 unique frames of 12
+run 12 unique frames of 12
+rush 8 unique frames of 8
+stand_shot 6 unique frames of 6
+warn 9 unique frames of 9
+Total: 261

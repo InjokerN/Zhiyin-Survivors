@@ -1,10 +1,7 @@
 .godot/
 .mcp-trash/
-.workbuddy/
 build/*
 !build/.gdignore
+tools/*
+!tools/.gdignore
 *.tmp
-*.exe
-*.pck
-*.log
-.env*

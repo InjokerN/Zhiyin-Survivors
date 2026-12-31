@@ -140,10 +140,10 @@ func synergy_tier(s: int) -> int:
 	return 6 if c >= 6 else (4 if c >= 4 else (2 if c >= 2 else 0))
 
 func knockback_scale() -> float:
-	return 1.0 + 0.5 * gear[Item.GLOVE] + 0.35 * gear[Item.HEAVY_IRON_BALL] + 0.55 * gear[Item.VELVET_ROPE] + 0.30 * ranks[Talent.KNOCK_UP] + 0.20 * ranks[Talent.BRAWLER_SPEC] + 0.25 * ranks[Talent.TITAN_BLOW] + (0.25 if synergy_tier(Catalog.Synergy.ANTI_BLACK) >= 2 else 0.0)
+	return 1.0 + 0.5 * gear[Item.GLOVE] + 0.28 * gear[Item.CHAIN_LOCK] + 0.3 * gear[Item.TRAINER] + 0.28 * gear[Item.CHALK_BAG] + 0.30 * gear[Item.BRASS_RESONATOR] + 0.35 * gear[Item.HEAVY_IRON_BALL] + 0.55 * gear[Item.VELVET_ROPE] + 0.30 * ranks[Talent.KNOCK_UP] + 0.20 * ranks[Talent.BRAWLER_SPEC] + 0.25 * ranks[Talent.TITAN_BLOW] + 0.12 * ranks[Talent.BERSERK_SWING] + (0.25 if synergy_tier(Catalog.Synergy.ANTI_BLACK) >= 2 else 0.0)
 
 func elite_boss_damage_scale() -> float:
-	return (1.15 if synergy_tier(Catalog.Synergy.ANTI_BLACK) >= 2 else 1.0) + 0.18 * ranks[Talent.ELITE_SLAY] + 0.22 * ranks[Talent.ELITE_BREAKER] + 0.12 * gear[Item.BRIEFCASE] + 0.20 * gear[Item.IRON_WILL] + (0.35 if has_relic(Relics.Id.ANTI_HAMMER) else 0.0)
+	return (1.15 if synergy_tier(Catalog.Synergy.ANTI_BLACK) >= 2 else 1.0) + 0.18 * ranks[Talent.ELITE_SLAY] + 0.14 * gear[Item.CHAIN_LOCK] + 0.15 * gear[Item.HOLO_BADGE] + 0.14 * gear[Item.INK_PAD] + 0.16 * gear[Item.CASE_FOLDER] + 0.16 * gear[Item.ROD] + 0.14 * gear[Item.EXEC_GAVEL_PIN] + 0.22 * ranks[Talent.ELITE_BREAKER] + 0.10 * ranks[Talent.EXEC_EDGE] + 0.12 * gear[Item.BRIEFCASE] + 0.20 * gear[Item.IRON_WILL] + (0.35 if has_relic(Relics.Id.ANTI_HAMMER) else 0.0) + (0.25 if hero_id == Heroes.Id.MARSHAL else 0.0)
 
 func hype_cap_stacks() -> int:
 	var t := synergy_tier(Catalog.Synergy.HYPE_CAP)
@@ -154,78 +154,78 @@ func ikun_duration_scale() -> float:
 	return (1.15 if synergy_tier(Catalog.Synergy.IKUN) >= 2 else 1.0) + 0.10 * gear[Item.LIGHTBOARD] + 0.40 * gear[Item.REMOTE_CONCERT] + 0.30 * ranks[Talent.TURRET_LIFE]
 
 func spotlight_radius() -> float:
-	return StatHype.SPOT_RADIUS * ((1.2 if synergy_tier(Catalog.Synergy.IKUN) >= 2 else 1.0) + 0.15 * ranks[Talent.SPOT_WIDE] + 0.12 * ranks[Talent.SPOT_MONARCH] + 0.10 * gear[Item.LIGHTBOARD] + (0.35 if has_relic(Relics.Id.SPOT_CORE) else 0.0))
+	return StatHype.SPOT_RADIUS * ((1.2 if synergy_tier(Catalog.Synergy.IKUN) >= 2 else 1.0) + 0.15 * ranks[Talent.SPOT_WIDE] + 0.12 * ranks[Talent.SPOT_MONARCH] + 0.14 * ranks[Talent.SPOT_BOOST] + 0.10 * gear[Item.LIGHTBOARD] + 0.15 * gear[Item.SPOTLIGHT_PRISM] + (0.35 if has_relic(Relics.Id.SPOT_CORE) else 0.0))
 
 func convert_bonus() -> float:
-	return 0.10 * ranks[Talent.CONVERT_UP] + 0.12 * ranks[Talent.CONVERT_PRO] + 0.08 * gear[Item.LIGHTBOARD] + 0.18 * gear[Item.STAGE_DIRECTOR] + (0.18 if has_relic(Relics.Id.TRUE_FAN_AMP) else 0.0)
+	return 0.10 * ranks[Talent.CONVERT_UP] + 0.09 * gear[Item.SEAL] + 0.08 * gear[Item.FAN_BOOK] + 0.08 * gear[Item.GLITTER_TAPE] + 0.09 * gear[Item.FAN_MEGAPHONE] + 0.12 * ranks[Talent.CONVERT_PRO] + 0.06 * ranks[Talent.FAN_CHORUS] + 0.08 * gear[Item.LIGHTBOARD] + 0.18 * gear[Item.STAGE_DIRECTOR] + (0.18 if has_relic(Relics.Id.TRUE_FAN_AMP) else 0.0) + (0.16 if has_relic(Relics.Id.ETERNAL_FANLIGHT) else 0.0)
 
 func heat_gain_scale() -> float:
-	return 1.0 + 0.25 * ranks[Talent.HEAT_GAIN] + 0.25 * gear[Item.HYPE_BODY] + 0.45 * gear[Item.SPOTLIGHT_EGO] + 0.20 * ranks[Talent.STAR_AURA] + 0.30 * ranks[Talent.SPOT_MONARCH]
+	return 1.0 + 0.25 * ranks[Talent.HEAT_GAIN] + 0.18 * gear[Item.SEAL] + 0.3 * gear[Item.LIGHTBOX] + 0.16 * gear[Item.CROWN] + 0.24 * gear[Item.TRANSFORMER_BOX] + 0.40 * gear[Item.HYPE_CONTRACT] + 0.25 * gear[Item.HYPE_BODY] + 0.45 * gear[Item.SPOTLIGHT_EGO] + 0.20 * ranks[Talent.STAR_AURA] + 0.30 * ranks[Talent.SPOT_MONARCH] + 0.18 * ranks[Talent.HYPE_SURGE]
 
 func heat_decay_scale() -> float:
 	var syn_mult := 0.7 if synergy_tier(Catalog.Synergy.HYPE_CAP) >= 2 else 1.0
-	return maxf(0.25, syn_mult * (1.0 - 0.20 * ranks[Talent.HEAT_HOLD]))
+	return maxf(0.25, syn_mult * (1.0 - 0.20 * ranks[Talent.HEAT_HOLD] - 0.10 * ranks[Talent.HYPE_SURGE]))
 
 func pose_cooldown() -> float:
-	return StatHype.POSE_CD * maxf(0.30, 1.0 - 0.18 * (ranks[Talent.POSE_CD] + gear[Item.HOURGLASS]) - 0.20 * ranks[Talent.POSE_SUPREME])
+	return StatHype.POSE_CD * maxf(0.30, 1.0 - 0.18 * (ranks[Talent.POSE_CD] + gear[Item.HOURGLASS]) - 0.14 * gear[Item.SILK] - 0.12 * gear[Item.ENCORE_TICKET] - 0.20 * ranks[Talent.POSE_SUPREME] - 0.12 * ranks[Talent.POSE_FLUX])
 
 func pose_crit_duration() -> float:
-	return StatHype.POSE_CRIT_DUR + 1.5 * ranks[Talent.POSE_CRIT] + 1.0 * gear[Item.POSE_MIRROR] + 2.0 * gear[Item.SPOTLIGHT_EGO] + 1.0 * ranks[Talent.STAR_AURA] + 1.0 * ranks[Talent.POSE_SUPREME]
+	return StatHype.POSE_CRIT_DUR + 1.5 * ranks[Talent.POSE_CRIT] + 1.0 * gear[Item.POSE_MIRROR] + 1.2 * gear[Item.SPOTLIGHT_PRISM] + 2.0 * gear[Item.SPOTLIGHT_EGO] + 1.0 * ranks[Talent.STAR_AURA] + 1.0 * ranks[Talent.POSE_SUPREME] + 0.8 * ranks[Talent.POSE_FLUX]
 
 func capture_speed_scale() -> float:
-	return 1.0 + 0.25 * ranks[Talent.SPOT_FAST] + (0.60 if has_relic(Relics.Id.SPOT_CORE) else 0.0)
+	return 1.0 + 0.25 * ranks[Talent.SPOT_FAST] + 0.12 * ranks[Talent.SPOT_BOOST] + (0.60 if has_relic(Relics.Id.SPOT_CORE) else 0.0)
 
 func dash_distance_scale() -> float:
-	return 1.0 + 0.15 * gear[Item.SNEAKERS] + 0.20 * gear[Item.CAFFEINE_SHOT] + 0.20 * ranks[Talent.DASH_DIST]
+	return 1.0 + 0.15 * gear[Item.SNEAKERS] + 0.20 * gear[Item.CAFFEINE_SHOT] + 0.16 * gear[Item.SPRINT_ANKLET] + 0.20 * ranks[Talent.DASH_DIST] + 0.14 * ranks[Talent.AGILE_STRIDE]
 
 func xp_scale() -> float:
-	return 1.0 + 0.25 * ranks[Talent.XP_UP] + 0.30 * gear[Item.BLOOD_OVERTIME]
+	return 1.0 + 0.25 * ranks[Talent.XP_UP] + 0.12 * gear[Item.STUB] + 0.1 * gear[Item.COMPASS] + 0.30 * gear[Item.BLOOD_OVERTIME]
 
 func convert_blast_scale() -> float:
-	return 1.0 + 0.35 * ranks[Talent.CONVERT_BOOM] + 0.25 * ranks[Talent.CONVERT_PRO] + 0.30 * gear[Item.FAN_BANNER] + 0.35 * gear[Item.MEGAPHONE_OVERLOAD]
+	return 1.0 + 0.35 * ranks[Talent.CONVERT_BOOM] + 0.25 * ranks[Talent.CONVERT_PRO] + 0.18 * ranks[Talent.FAN_CHORUS] + 0.30 * gear[Item.FAN_BANNER] + 0.35 * gear[Item.MEGAPHONE_OVERLOAD] + 0.28 * gear[Item.FAN_MEGAPHONE]
 
 func echo_chance() -> float:
-	return minf(0.75, 0.22 * gear[Item.ECHO_STONE] + 0.15 * gear[Item.STAGE_EARPIECE] + 0.12 * ranks[Talent.ECHO_MASTER])
+	return minf(0.75, 0.22 * gear[Item.ECHO_STONE] + 0.13 * gear[Item.WHISTLE] + 0.12 * gear[Item.SUBWOOFER_COIL] + 0.14 * gear[Item.ENCORE_TICKET] + 0.15 * gear[Item.STAGE_EARPIECE] + 0.12 * ranks[Talent.ECHO_MASTER] + 0.08 * ranks[Talent.ENCORE_BEAT])
 
 func frost_bonus_scale() -> float:
-	return 1.0 + 0.35 * gear[Item.FROST_CORE] + 0.45 * gear[Item.CRYOGENIC_GEL] + 0.22 * ranks[Talent.STUN_EXEC] + 0.30 * ranks[Talent.FROST_LORD]
+	return 1.0 + 0.35 * gear[Item.FROST_CORE] + 0.25 * gear[Item.SODA] + 0.22 * gear[Item.SKI] + 0.24 * gear[Item.JADE_PENDANT] + 0.20 * gear[Item.TAPIOCA_SCOOP] + 0.42 * gear[Item.FROST_PRISM] + 0.45 * gear[Item.CRYOGENIC_GEL] + 0.22 * ranks[Talent.STUN_EXEC] + 0.30 * ranks[Talent.FROST_LORD] + 0.22 * ranks[Talent.SHATTER_ICE] + 0.12 * ranks[Talent.FROST_SHARD] + (0.55 if has_relic(Relics.Id.ZERO_PRISM) else 0.0)
 
 func burn_mult() -> float:
-	return 1.0 + 0.5 * gear[Item.BURN_OIL] + 0.45 * gear[Item.SPICY_HOTPOT] + 0.35 * ranks[Talent.BURN_SPREAD]
+	return 1.0 + 0.5 * gear[Item.BURN_OIL] + 0.45 * gear[Item.SPICY_HOTPOT] + 0.28 * gear[Item.WICK] + 0.32 * gear[Item.OIL] + 0.24 * gear[Item.TALLOW_BRICK] + 0.26 * gear[Item.CUMIN_JAR] + 0.24 * gear[Item.MAGNESIUM_WIRE] + 0.48 * gear[Item.CHILI_ESSENCE] + 0.20 * gear[Item.ICE_FIRE_FLASK] + 0.35 * ranks[Talent.BURN_SPREAD] + 0.25 * ranks[Talent.SCORCH_PRO] + (0.60 if has_relic(Relics.Id.RED_OIL_CAULDRON) else 0.0) + (0.35 if hero_id == Heroes.Id.ALCHEMIST else 0.0)
 
 func burn_duration_base() -> float:
 	return 1.3 * (1.0 + 0.5 * gear[Item.BURN_OIL] + 0.25 * gear[Item.SPICY_HOTPOT]) + 0.8 * ranks[Talent.BURN_SPREAD]
 
 func extra_pierce() -> int:
-	return gear[Item.GLASS_PRISM] + gear[Item.LASER_SIGHT] + ranks[Talent.PIERCE_UP] + ranks[Talent.PIERCE_MASTER]
+	return gear[Item.GLASS_PRISM] + gear[Item.LASER_SIGHT] + gear[Item.FROST_PRISM] + ranks[Talent.PIERCE_UP] + ranks[Talent.PIERCE_MASTER] + ranks[Talent.FROST_SHARD] + (2 if has_relic(Relics.Id.ZERO_PRISM) else 0)
 
 func bounce_damage_scale() -> float:
 	return 1.0 + 0.15 * gear[Item.GLASS_PRISM] + 0.15 * ranks[Talent.PIERCE_MASTER]
 
 func clear_bonus_scale() -> float:
-	return 1.0 + 0.35 * gear[Item.LUCKY_CORN] + 0.45 * gear[Item.GOLDEN_PIGGY] + 0.25 * ranks[Talent.CORN_COMPOUND] + 0.15 * ranks[Talent.GOLD_RUSH]
+	return 1.0 + 0.35 * gear[Item.LUCKY_CORN] + 0.22 * gear[Item.STUB] + 0.18 * gear[Item.LIGHTBOX] + 0.20 * gear[Item.GOLDEN_TOKEN] + 0.18 * gear[Item.COUPON_CLIPPER] + 0.45 * gear[Item.GOLDEN_PIGGY] + 0.25 * ranks[Talent.CORN_COMPOUND] + 0.15 * ranks[Talent.GOLD_RUSH] + 0.10 * ranks[Talent.CORN_SAVVY] + (0.50 if has_relic(Relics.Id.STAR_CORNUCOPIA) else 0.0)
 
 func max_shield_charges() -> int:
-	return mini(7, 1 + int(hero_id == Heroes.Id.STAGEHAND) + gear[Item.KEVLAR_VEST] + gear[Item.TEMPERED_GLASS] + gear[Item.LAW_BOOKS] + gear[Item.SHIELD_GENERATOR] + ranks[Talent.SHIELD_MASTER])
+	return mini(9, 1 + int(hero_id == Heroes.Id.STAGEHAND) + gear[Item.KEVLAR_VEST] + gear[Item.TEMPERED_GLASS] + gear[Item.LAW_BOOKS] + gear[Item.SHIELD_GENERATOR] + gear[Item.AEGIS_BUCKLE] + ranks[Talent.SHIELD_MASTER] + ranks[Talent.BULWARK_PIN] + (2 if has_relic(Relics.Id.HOLO_AEGIS) else 0))
 
 func starting_shields() -> int:
 	var charges := int(hero_id == Heroes.Id.STAGEHAND) + int(ranks[Talent.SHIELD_WALL] > 0)
-	return mini(max_shield_charges(), charges + gear[Item.KEVLAR_VEST] + gear[Item.TEMPERED_GLASS] + gear[Item.SHIELD_GENERATOR])
+	return mini(max_shield_charges(), charges + gear[Item.KEVLAR_VEST] + gear[Item.TEMPERED_GLASS] + gear[Item.SHIELD_GENERATOR] + gear[Item.AEGIS_BUCKLE] + (2 if has_relic(Relics.Id.HOLO_AEGIS) else 0))
 
 func bounty_reward_scale() -> float:
-	return 1.0 + 0.50 * ranks[Talent.BOUNTY_BOOST] + 0.60 * gear[Item.BOUNTY_MEDAL]
+	return 1.0 + 0.50 * ranks[Talent.BOUNTY_BOOST] + 0.35 * gear[Item.RESERVE] + 0.60 * gear[Item.BOUNTY_MEDAL]
 
 func execute_scale() -> float:
-	return minf(2.20, 1.0 + 0.28 * gear[Item.EXEC_LENS] + 0.18 * ranks[Talent.EXEC_INSTINCT])
+	return minf(2.20, 1.0 + 0.28 * gear[Item.EXEC_LENS] + 0.24 * gear[Item.EXEC_GAVEL_PIN] + 0.18 * ranks[Talent.EXEC_INSTINCT] + 0.16 * ranks[Talent.EXEC_EDGE])
 
 func ice_fire_scale() -> float:
-	return minf(2.60, 1.0 + 0.55 * gear[Item.ICE_FIRE_CUP] + 0.30 * ranks[Talent.ICE_FIRE_SYN])
+	return minf(2.80, 1.0 + 0.55 * gear[Item.ICE_FIRE_CUP] + 0.45 * gear[Item.ICE_FIRE_FLASK] + 0.30 * ranks[Talent.ICE_FIRE_SYN] + 0.25 * ranks[Talent.DUAL_FLASK])
 
 func explosive_area_scale() -> float:
-	return minf(2.20, 1.0 + 0.25 * gear[Item.POPCORN_BUCKET] + 0.35 * gear[Item.DEMOLITION_BELT] + 0.15 * ranks[Talent.PYRO_MANIAC])
+	return minf(2.40, 1.0 + 0.25 * gear[Item.POPCORN_BUCKET] + 0.18 * gear[Item.WICK] + 0.18 * gear[Item.SUBWOOFER_COIL] + 0.16 * gear[Item.TAPIOCA_SCOOP] + 0.16 * gear[Item.TRANSFORMER_BOX] + 0.35 * gear[Item.DEMOLITION_BELT] + 0.15 * ranks[Talent.PYRO_MANIAC])
 
 func summon_damage_scale() -> float:
-	return (1.35 if has_relic(Relics.Id.IKUN_COMMAND) else 1.0) + 0.55 * gear[Item.FAN_CONTRACT] + 0.35 * gear[Item.STAGE_DIRECTOR] + 0.25 * ranks[Talent.SUMMON_LEGION]
+	return (1.35 if has_relic(Relics.Id.IKUN_COMMAND) else 1.0) + (0.30 if has_relic(Relics.Id.ETERNAL_FANLIGHT) else 0.0) + 0.25 * gear[Item.SPOOL] + 0.18 * gear[Item.OIL] + 0.24 * gear[Item.FAN_BOOK] + 0.22 * gear[Item.HOLO_BADGE] + 0.22 * gear[Item.GIMBAL_GYRO] + 0.22 * gear[Item.ORIGAMI_FOIL] + 0.18 * gear[Item.CASE_FOLDER] + 0.55 * gear[Item.FAN_CONTRACT] + 0.35 * gear[Item.STAGE_DIRECTOR] + 0.25 * ranks[Talent.SUMMON_LEGION] + 0.15 * ranks[Talent.SWARM_NODE]
 
 func summon_crit_bonus() -> float:
 	return minf(0.60, 0.20 * gear[Item.CHEER_BATON])
@@ -235,27 +235,29 @@ func summon_crit_mult_bonus() -> float:
 
 func beat_fourth_mult() -> float:
 	var base := 2.0 if gear[Item.METRONOME] > 0 else 1.0
-	return base + 0.25 * ranks[Talent.BEAT_MASTER] + 0.35 * gear[Item.RHYTHM_DRUMSTICK]
+	return base + 0.25 * ranks[Talent.BEAT_MASTER] + 0.18 * ranks[Talent.ENCORE_BEAT] + 0.28 * gear[Item.SHEET] + 0.22 * gear[Item.WHISTLE] + 0.26 * gear[Item.GOLD_STYLUS] + 0.35 * gear[Item.RHYTHM_DRUMSTICK] + 0.32 * gear[Item.RHYTHM_GLOVE] + (0.65 if has_relic(Relics.Id.DJ_CORE) else 0.0) + (0.35 if hero_id == Heroes.Id.DJ else 0.0)
 
 func hurt_heat_loss() -> float:
 	var base := maxf(5.0, 20.0 - 8.0 * ranks[Talent.FAN_SHIELD] - 5.0 * gear[Item.HYPE_BODY] + 8.0 * gear[Item.SPOTLIGHT_EGO])
 	if gear[Item.THICK_MASK] > 0:
 		base *= maxf(0.2, 1.0 - 0.40 * gear[Item.THICK_MASK])
-	return base + (10.0 if hero_id == Heroes.Id.PILOT else 0.0)
+	return base + (10.0 if hero_id == Heroes.Id.PILOT else 0.0) + (8.0 if hero_id == Heroes.Id.DJ else 0.0)
 
 func hurt_invincible_time() -> float:
 	return 1.2 + 0.6 * ranks[Talent.FAN_SHIELD] + 0.4 * gear[Item.TURTLE_SHELL] + (0.5 if has_relic(Relics.Id.IRON_FORTRESS) else 0.0)
 
 func thorns_damage() -> int:
-	var base := 0
+	var base := 32 * gear[Item.SPIKE] + 38 * gear[Item.SPIKED_PAULDRON]
 	if gear[Item.THORNS_BADGE] > 0:
 		base += (40 + 4 * maxi(0, defense())) * gear[Item.THORNS_BADGE]
 	if ranks[Talent.THORNS_ARMOR] > 0:
 		base += 30 * ranks[Talent.THORNS_ARMOR]
+	if ranks[Talent.AEGIS_THORN] > 0:
+		base += 24 * ranks[Talent.AEGIS_THORN]
 	return base
 
 func summon_cap_bonus() -> int:
-	return gear[Item.TURRET_CHIP] + gear[Item.REMOTE_CONCERT] + ranks[Talent.SUMMON_CAP]
+	return gear[Item.TURRET_CHIP] + gear[Item.REMOTE_CONCERT] + gear[Item.DRONE_DOCK] + ranks[Talent.SUMMON_CAP] + ranks[Talent.SWARM_NODE] + (1 if has_relic(Relics.Id.ETERNAL_FANLIGHT) else 0)
 
 func synergy_tooltip(s: int) -> Dictionary:
 	if s <= 0 or s >= Catalog.SYNERGY_NAMES.size(): return {}
@@ -284,7 +286,7 @@ static func mitigate(raw_damage: float, def: float) -> int:
 func defense() -> int:
 	var fan_bonus := mini(6, synergy_count(Catalog.Synergy.IKUN)) if gear[Item.FAN_WALL_BADGE] > 0 else 0
 	var empire_def := mini(15, money / 50) if has_relic(Relics.Id.CORN_EMPIRE) else 0
-	return maxi(-15, Heroes.BASE_DEF[hero_id] + growth[Stat.DEFENSE] \
+	return maxi(-15, Heroes.BASE_DEF[hero_id] + growth[Stat.DEFENSE] + 3 * gear[Item.SKI] + 3 * gear[Item.MUFF] + 3 * gear[Item.SPIKE] + 3 * gear[Item.JADE_PENDANT] + 3 * gear[Item.TITAN_RIVET] + 3 * gear[Item.REFLECTIVE_TAPE] \
 		+ 3 * ranks[Talent.IRON_SKIN] \
 		+ 4 * ranks[Talent.FORTRESS_SKIN] \
 		+ 2 * ranks[Talent.STEEL_OVERALLS] \
@@ -292,9 +294,13 @@ func defense() -> int:
 		+ 3 * ranks[Talent.THORNS_ARMOR] \
 		+ 2 * ranks[Talent.ELITE_BREAKER] \
 		+ 2 * ranks[Talent.SHIELD_MASTER] \
+		+ 2 * ranks[Talent.AEGIS_THORN] \
+		+ 2 * ranks[Talent.BULWARK_PIN] \
+		+ 2 * ranks[Talent.IRON_DODGE] \
 		+ ranks[Talent.RELIC_AFFINITY] * relics.size() \
 		- 2 * ranks[Talent.BERSERK_HEART] \
-		+ (12 if has_relic(Relics.Id.IRON_FORTRESS) else 0) + empire_def \
+		+ (12 if has_relic(Relics.Id.IRON_FORTRESS) else 0) + (6 if has_relic(Relics.Id.HOLO_AEGIS) else 0) + empire_def \
+		+ 4 * gear[Item.SPIKED_PAULDRON] + 3 * gear[Item.AEGIS_BUCKLE] - 3 * gear[Item.CHILI_ESSENCE] - 3 * gear[Item.FEATHER_CLOAK] \
 		+ 4 * gear[Item.KEVLAR_VEST] \
 		+ 3 * gear[Item.SHIN_GUARD] \
 		+ 4 * gear[Item.BRIEFCASE] \
@@ -326,6 +332,7 @@ func hp_loss_of(id: int) -> int:
 		Item.GOLDEN_PIGGY: return 20
 		Item.CAFFEINE_SHOT: return 25
 		Item.BLOOD_OVERTIME: return 30
+		Item.HYPE_CONTRACT: return 20
 	return 0
 
 func can_afford_hp(id: int) -> bool:
@@ -345,19 +352,19 @@ func defense_reduction_pct() -> int:
 	return -roundi((-d / 20.0) * 100.0)
 
 func max_hp() -> int:
-	return maxi(20, Heroes.BASE_HP[hero_id] + growth[Stat.HEALTH] \
-		+ 25 * ranks[Talent.HEART] + 15 * ranks[Talent.IRON_SKIN] + 30 * ranks[Talent.STEEL_OVERALLS] + 20 * ranks[Talent.MOUNTAIN_STANCE] \
+	return maxi(20, Heroes.BASE_HP[hero_id] + growth[Stat.HEALTH] + 22 * gear[Item.CUSHION] + 16 * gear[Item.WRAP] + 18 * gear[Item.ORIGAMI_FOIL] + 25 * gear[Item.BRAWLER_BELT] \
+		+ 25 * ranks[Talent.HEART] + 15 * ranks[Talent.IRON_SKIN] + 30 * ranks[Talent.STEEL_OVERALLS] + 20 * ranks[Talent.MOUNTAIN_STANCE] + 15 * ranks[Talent.TITAN_GRIP] \
 		+ (60 if has_relic(Relics.Id.IRON_FORTRESS) else 0) \
 		+ 30 * gear[Item.KEVLAR_VEST] + 15 * gear[Item.SHIN_GUARD] + 25 * gear[Item.PADDED_OVERALLS] + 35 * gear[Item.GOLDEN_BELL] + 45 * gear[Item.HEAVY_ARMOR_VEST] \
-		- 35 * gear[Item.CONTRACT] - 20 * gear[Item.FRAGILE_FINGERS] - 20 * gear[Item.GOLDEN_PIGGY] - 25 * gear[Item.CAFFEINE_SHOT] - 30 * gear[Item.BLOOD_OVERTIME])
+		- 35 * gear[Item.CONTRACT] - 20 * gear[Item.FRAGILE_FINGERS] - 20 * gear[Item.GOLDEN_PIGGY] - 25 * gear[Item.CAFFEINE_SHOT] - 30 * gear[Item.BLOOD_OVERTIME] - 20 * gear[Item.HYPE_CONTRACT])
 
 func speed() -> float:
 	var pose_spd := 0.30 if pose_speed_left > 0.0 else 0.0
 	var penalty := 0.04 * gear[Item.PADDED_OVERALLS] + 0.10 * gear[Item.REMOTE_CONCERT] + 0.08 * gear[Item.SPICY_HOTPOT] \
 		+ 0.10 * gear[Item.IRON_WILL] + 0.12 * gear[Item.HEAVY_ARMOR_VEST] + 0.06 * gear[Item.VELVET_ROPE] \
-		+ 0.08 * gear[Item.WRIST_WEIGHT] + 0.05 * ranks[Talent.MOUNTAIN_STANCE]
+		+ 0.08 * gear[Item.WRIST_WEIGHT] + 0.08 * gear[Item.DRONE_DOCK] + 0.05 * ranks[Talent.MOUNTAIN_STANCE]
 	var heavy_mult := maxf(0.55, 1.0 - penalty)
-	var bonus := 1.0 + growth[Stat.SPEED]*0.01 + 0.12 * ranks[Talent.SPEED] + 0.10 * ranks[Talent.SONIC_SPEED] + 0.15 * ranks[Talent.LIGHT_FEET] \
+	var bonus := 1.0 + growth[Stat.SPEED]*0.01 + 0.06 * gear[Item.SODA] + 0.08 * gear[Item.SPRINT] + 0.09 * gear[Item.SILK] + 0.07 * gear[Item.RUSH_PASS] + 0.10 * gear[Item.FEATHER_CLOAK] + 0.12 * ranks[Talent.SPEED] + 0.10 * ranks[Talent.SONIC_SPEED] + 0.15 * ranks[Talent.LIGHT_FEET] + 0.06 * ranks[Talent.PHANTOM_STEP] \
 		+ 0.15 * gear[Item.SNEAKERS] + 0.05 * gear[Item.BADGE] + 0.12 * gear[Item.SPEED_SKATES] \
 		+ 0.22 * gear[Item.BLAZE_SHOES] + 0.18 * gear[Item.CAFFEINE_SHOT] + pose_spd \
 		+ (0.10 if synergy_tier(Catalog.Synergy.SPORT) >= 2 else 0.0)
@@ -365,7 +372,7 @@ func speed() -> float:
 
 func cooldown() -> float:
 	var slow_mult := 1.0 + 0.08 * gear[Item.GOLDEN_BELL] + 0.12 * gear[Item.LAW_BOOKS]
-	return 2.4 * slow_mult * maxf(0.4, 1.0 - 0.15 * ranks[Talent.DASH] - 0.10 * ranks[Talent.SONIC_SPEED] - 0.12 * ranks[Talent.LIGHT_FEET] - 0.20 * gear[Item.SNEAKERS] - 0.10 * gear[Item.DASH_SPARK] - 0.20 * gear[Item.BLAZE_SHOES] - (0.15 if synergy_tier(Catalog.Synergy.SPORT) >= 2 else 0.0))
+	return 2.4 * slow_mult * maxf(0.4, 1.0 - 0.15 * ranks[Talent.DASH] - 0.12 * gear[Item.SPRINT] - 0.11 * gear[Item.SPRINT_ANKLET] - 0.09 * gear[Item.CUSHION] - 0.1 * gear[Item.TIMER] - 0.10 * ranks[Talent.SONIC_SPEED] - 0.12 * ranks[Talent.LIGHT_FEET] - 0.08 * ranks[Talent.AGILE_STRIDE] - 0.20 * gear[Item.SNEAKERS] - 0.10 * gear[Item.DASH_SPARK] - 0.20 * gear[Item.BLAZE_SHOES] - (0.15 if synergy_tier(Catalog.Synergy.SPORT) >= 2 else 0.0))
 
 func _active_stat_hype() -> StatHype:
 	return null
@@ -375,7 +382,7 @@ func crit_rate() -> float:
 	if active and active.pose_crit_left > 0.0: return 1.0
 	var skate_crit := maxf(0.0, (speed() - 260.0) * 0.002 * gear[Item.SPEED_SKATES])
 	var sport_c := 0.25 if sport_crit_left > 0.0 else 0.0
-	var raw := 0.05 + growth[Stat.CRIT]*0.01 + 0.15 * (ranks[Talent.CRIT] + gear[Item.SUNGLASSES]) + 0.08 * ranks[Talent.FROST_LORD] + 0.12 * ranks[Talent.CRIT_FRENZY] \
+	var raw := 0.05 + growth[Stat.CRIT]*0.01 + 0.06 * gear[Item.LACE_CUFF] + 0.06 * gear[Item.RHYTHM_GLOVE] + 0.07 * gear[Item.CRYSTAL_PICK] + 0.05 * gear[Item.PALM] + 0.08 * gear[Item.FILTER] + 0.06 * gear[Item.ROD] + 0.15 * (ranks[Talent.CRIT] + gear[Item.SUNGLASSES]) + 0.08 * ranks[Talent.FROST_LORD] + 0.12 * ranks[Talent.CRIT_FRENZY] + 0.05 * ranks[Talent.SNIPER_DRILL] \
 		+ 0.10 * gear[Item.CRIT_RING] + 0.06 * gear[Item.PR_ROD] + 0.20 * gear[Item.GLASS_CANNON_MIC] + 0.18 * gear[Item.LASER_SIGHT] + 0.10 * gear[Item.CRIT_VAMP] \
 		+ (0.25 if has_relic(Relics.Id.CRIT_STORM) else 0.0) + 0.03 * hype_cap_stacks() + skate_crit + sport_c \
 		- 0.10 * gear[Item.STAGE_EARPIECE] - 0.15 * gear[Item.FAN_CONTRACT] - 0.10 * gear[Item.HEAVY_ARMOR_VEST]
@@ -383,8 +390,8 @@ func crit_rate() -> float:
 	return clampf(base + active.crit_bonus(), 0.0, 0.90) if active and active.tier == 2 else base
 
 func crit_multiplier() -> float:
-	return 2.0 + growth[Stat.CRIT_DAMAGE]*0.01 + 0.5 * gear[Item.SUNGLASSES] + 1.5 * gear[Item.GLASS] + 0.65 * gear[Item.GLASS_CANNON_MIC] + 0.50 * gear[Item.GREED_LEDGER] \
-		+ 0.35 * ranks[Talent.CRIT_DMG] + 0.25 * ranks[Talent.CRIT_FRENZY] + 0.45 * ranks[Talent.TITAN_BLOW] + (0.80 if has_relic(Relics.Id.CRIT_STORM) else 0.0)
+	return 2.0 + growth[Stat.CRIT_DAMAGE]*0.01 + 0.32 * gear[Item.FILTER] + 0.5 * gear[Item.SUNGLASSES] + 1.5 * gear[Item.GLASS] + 0.65 * gear[Item.GLASS_CANNON_MIC] + 0.50 * gear[Item.GREED_LEDGER] + 0.40 * gear[Item.HAWKEYE_VISOR] \
+		+ 0.35 * ranks[Talent.CRIT_DMG] + 0.25 * ranks[Talent.CRIT_FRENZY] + 0.45 * ranks[Talent.TITAN_BLOW] + 0.20 * ranks[Talent.SNIPER_DRILL] + (0.80 if has_relic(Relics.Id.CRIT_STORM) else 0.0)
 
 func hit_damage(id:int, critical:bool, multiplier := 1.0) -> int:
 	var base:float = DAMAGE[id][maxi(1,gear[id])-1] * power()
@@ -392,23 +399,25 @@ func hit_damage(id:int, critical:bool, multiplier := 1.0) -> int:
 		var def_mult := 6.0 if evolved.has(id) else 3.0
 		base += float(maxi(0, defense())) * def_mult * power()
 	if Catalog.has_tag(id, Catalog.Tag.MELEE):
-		var m_mult := maxf(0.35, 1.0 + 0.30 * gear[Item.BAND] + 0.45 * gear[Item.HEAVY_IRON_BALL] + 0.35 * gear[Item.WRIST_WEIGHT] + 0.25 * gear[Item.BOXING_WRAP] + 0.20 * ranks[Talent.MELEE_UP] + 0.28 * ranks[Talent.BRAWLER_SPEC] - 0.30 * gear[Item.SNIPER_MONO] - 0.25 * gear[Item.STAGE_DIRECTOR])
+		var m_mult := maxf(0.35, 1.0 + 0.30 * gear[Item.BAND] + 0.15 * gear[Item.LACE_CUFF] + 0.18 * gear[Item.PALM] + 0.22 * gear[Item.TRAINER] + 0.20 * gear[Item.CHALK_BAG] + 0.16 * gear[Item.BEARING_OIL] + 0.16 * gear[Item.TITAN_RIVET] + 0.18 * gear[Item.BRASS_RESONATOR] + 0.40 * gear[Item.BRAWLER_BELT] + 0.45 * gear[Item.HEAVY_IRON_BALL] + 0.35 * gear[Item.WRIST_WEIGHT] + 0.25 * gear[Item.BOXING_WRAP] + 0.20 * ranks[Talent.MELEE_UP] + 0.28 * ranks[Talent.BRAWLER_SPEC] + 0.22 * ranks[Talent.BERSERK_SWING] + 0.18 * ranks[Talent.TITAN_GRIP] - 0.30 * gear[Item.SNIPER_MONO] - 0.25 * gear[Item.STAGE_DIRECTOR] - 0.25 * gear[Item.HAWKEYE_VISOR])
 		base *= m_mult
 		if hero_id==Heroes.Id.FIGHTER: base *= 1.35
+		if hero_id==Heroes.Id.MARSHAL: base *= 0.85
 	if Catalog.has_tag(id, Catalog.Tag.RANGED):
-		var r_mult := maxf(0.35, 1.0 + 0.20 * ranks[Talent.RANGED_UP] + 0.25 * ranks[Talent.SNIPER_SPEC] + 0.42 * gear[Item.SNIPER_MONO] - 0.25 * gear[Item.BOXING_WRAP])
+		var r_mult := maxf(0.35, 1.0 + 0.20 * ranks[Talent.RANGED_UP] + 0.20 * ranks[Talent.EAGLE_EYE] + 0.12 * gear[Item.ZOOM] + 0.22 * gear[Item.AMMO] + 0.18 * gear[Item.RED_TASSEL] + 0.14 * gear[Item.CUMIN_JAR] + 0.36 * gear[Item.HAWKEYE_VISOR] + 0.25 * ranks[Talent.SNIPER_SPEC] + 0.42 * gear[Item.SNIPER_MONO] - 0.25 * gear[Item.BOXING_WRAP])
 		base *= r_mult
 	if Catalog.has_any_tag(id, Catalog.Tag.EXPLOSIVE | Catalog.Tag.FIRE):
-		var f_mult := 1.0 + 0.35 * gear[Item.CHILI] + 0.50 * gear[Item.SPICY_HOTPOT] + 0.25 * ranks[Talent.FIRE_UP] + 0.25 * ranks[Talent.PYRO_MANIAC]
+		var f_mult := 1.0 + 0.35 * gear[Item.CHILI] + 0.50 * gear[Item.SPICY_HOTPOT] + 0.25 * gear[Item.CHILI_ESSENCE] + 0.25 * ranks[Talent.FIRE_UP] + 0.25 * ranks[Talent.PYRO_MANIAC] + 0.18 * ranks[Talent.FLAME_CORE]
 		if Catalog.has_tag(id, Catalog.Tag.FIRE): f_mult += 0.25 * gear[Item.BLAZE_SHOES]
 		if Catalog.has_tag(id, Catalog.Tag.EXPLOSIVE): f_mult += 0.40 * gear[Item.DEMOLITION_BELT]
+		if hero_id==Heroes.Id.ALCHEMIST: f_mult *= 1.35
 		base *= f_mult
 	if id == Item.ABACUS: base *= 1.0 + 0.06 * mini(10, money / 10)
 	if id == Item.GOLD_ABACUS: base *= 1.0 + 0.08 * mini(10, money / 15)
 	return maxi(1, roundi(base * multiplier * (crit_multiplier() if critical else 1.0)))
 
 func pickup_radius() -> float:
-	return maxf(45.0, 100.0 + 100.0 * gear[Item.MAGNET] + 80.0 * gear[Item.MAGNET_FAN] + 90.0 * gear[Item.VELVET_ROPE] + 80.0 * ranks[Talent.PICKUP] - 30.0 * gear[Item.DEMOLITION_BELT])
+	return maxf(45.0, 100.0 + 100.0 * gear[Item.MAGNET] + 55 * gear[Item.BROOM] + 70 * gear[Item.COMPASS] + 75 * gear[Item.MAGNETIC_BADGE] + 80.0 * gear[Item.MAGNET_FAN] + 90.0 * gear[Item.VELVET_ROPE] + 80.0 * ranks[Talent.PICKUP] - 30.0 * gear[Item.DEMOLITION_BELT])
 
 func projectile_radius(id:int) -> float:
 	return float(Catalog.PROJECTILE_RADIUS[id])*scale_factor()
@@ -425,8 +434,8 @@ func power() -> float:
 	var combo_b := minf(0.40, 0.04 * (combo / 10)) if has_relic(Relics.Id.COMBO_TROPHY) else 0.0
 	var empire_b := minf(0.90, 0.06 * (money / 50)) if has_relic(Relics.Id.CORN_EMPIRE) else 0.0
 	var relic_aff := 0.08 * ranks[Talent.RELIC_AFFINITY] * relics.size()
-	var base := 1.00 + growth[Stat.POWER]*0.01 + 0.6 * gear[Item.CONTRACT] + 0.10 * gear[Item.BADGE] + 0.38 * gear[Item.BLOOD_OVERTIME] - 0.10 * gear[Item.TAX_AUDITOR] \
-		+ 0.15 * ranks[Talent.POWER] + 0.28 * ranks[Talent.BERSERK_HEART] \
+	var base := 1.00 + growth[Stat.POWER]*0.01 + 0.12 * gear[Item.CROWN] + 0.6 * gear[Item.CONTRACT] + 0.10 * gear[Item.BADGE] + 0.26 * gear[Item.HYPE_CONTRACT] + 0.38 * gear[Item.BLOOD_OVERTIME] - 0.10 * gear[Item.TAX_AUDITOR] \
+		+ 0.15 * ranks[Talent.POWER] + 0.28 * ranks[Talent.BERSERK_HEART] + 0.12 * ranks[Talent.GRAND_FINALE] \
 		+ 0.04 * mini(6, money / 10) * gear[Item.NECKLACE] + 0.04 * hype_cap_stacks() + greed + blood + combo_b + empire_b + relic_aff \
 		+ (0.35 if has_relic(Relics.Id.TITAN_GLOVE) else 0.0) \
 		+ (0.5 * ranks[Talent.LAST_STAND] if hp * 100 <= max_hp() * 35 else 0.0) + bonus_power
@@ -438,10 +447,11 @@ func haste() -> float:
 	var gloves := gear[Item.RAGE_GLOVE] + int(evolved.has(Item.AXE_GUITAR))
 	var rage := minf(0.60, 0.02 * mini(15, rage_stacks) * gloves)
 	var hedge := minf(0.60, 0.06 * gear[Item.HEDGE_FUND] * mini(6, money / 30))
-	var base := 1.0 + growth[Stat.HASTE]*0.01 + 0.15 * ranks[Talent.HASTE] + 0.12 * ranks[Talent.QUICK_DRAW] \
+	var base := 1.0 + growth[Stat.HASTE]*0.01 + 0.07 * gear[Item.SHEET] + 0.08 * gear[Item.BELL] + 0.1 * gear[Item.TIMER] + 0.06 * gear[Item.AMMO] + 0.07 * gear[Item.RED_TASSEL] + 0.08 * gear[Item.BEARING_OIL] + 0.08 * gear[Item.MAGNESIUM_WIRE] + 0.15 * ranks[Talent.HASTE] + 0.12 * ranks[Talent.QUICK_DRAW] + 0.10 * ranks[Talent.GRAND_FINALE] \
 		+ 0.08 * gear[Item.SELFIE_POLE] + 0.06 * gear[Item.HOURGLASS] + 0.08 * gear[Item.BADGE] \
 		+ 0.32 * gear[Item.FRAGILE_FINGERS] + 0.22 * gear[Item.CAFFEINE_SHOT] + 0.18 * gear[Item.BOXING_WRAP] + 0.10 * gear[Item.RHYTHM_DRUMSTICK] \
-		- 0.12 * gear[Item.TURTLE_SHELL] - 0.10 * gear[Item.CRYOGENIC_GEL] - 0.08 * gear[Item.SECOND_HAND_BAG] \
+		- 0.12 * gear[Item.TURTLE_SHELL] - 0.10 * gear[Item.CRYOGENIC_GEL] - 0.08 * gear[Item.SECOND_HAND_BAG] - 0.08 * gear[Item.FROST_PRISM] \
+		+ (0.18 if has_relic(Relics.Id.DJ_CORE) else 0.0) \
 		+ blood + rage + hedge + (0.3 * ranks[Talent.LAST_STAND] if hp * 100 <= max_hp() * 35 else 0.0) + bonus_haste
 	var active := _active_stat_hype()
 	if hero_id==Heroes.Id.GRINDER: base += 0.03*mini(15,combo)
@@ -451,17 +461,18 @@ func scale_factor() -> float:
 	return 1.0+0.25*ranks[Talent.SCALE]
 
 func range_scale(id: int = -1) -> float:
-	var scale := 1.0 + growth[Stat.RANGE]*0.01 + 0.25 * ranks[Talent.LONG_ARMS] + 0.12 * ranks[Talent.QUICK_DRAW] + 0.25 * gear[Item.SELFIE_POLE] + (0.25 if has_relic(Relics.Id.TITAN_GLOVE) else 0.0)
+	var scale := 1.0 + growth[Stat.RANGE]*0.01 + 0.14 * gear[Item.ZOOM] + 0.1 * gear[Item.SPOOL] + 0.12 * gear[Item.GOLD_STYLUS] + 0.14 * gear[Item.INK_PAD] + 0.12 * gear[Item.GIMBAL_GYRO] + 0.12 * gear[Item.CRYSTAL_PICK] + 0.14 * gear[Item.REFLECTIVE_TAPE] + 0.25 * ranks[Talent.LONG_ARMS] + 0.12 * ranks[Talent.QUICK_DRAW] + 0.10 * ranks[Talent.EAGLE_EYE] + 0.25 * gear[Item.SELFIE_POLE] + (0.25 if has_relic(Relics.Id.TITAN_GLOVE) else 0.0)
 	if id >= 0 and Catalog.has_any_tag(id, Catalog.Tag.RANGED | Catalog.Tag.SUMMON):
-		scale += 0.40 * gear[Item.TELESCOPE] + 0.35 * gear[Item.SNIPER_MONO] + 0.15 * ranks[Talent.SNIPER_SPEC] - 0.25 * gear[Item.HEAVY_IRON_BALL]
+		scale += 0.40 * gear[Item.TELESCOPE] + 0.35 * gear[Item.SNIPER_MONO] + 0.15 * ranks[Talent.SNIPER_SPEC] - 0.25 * gear[Item.HEAVY_IRON_BALL] - 0.20 * gear[Item.BRAWLER_BELT]
 	if id >= 0 and Catalog.has_tag(id, Catalog.Tag.RANGED):
 		if hero_id == Heroes.Id.FIGHTER: scale *= 0.85
 		if hero_id == Heroes.Id.PHOTOGRAPHER: scale *= 1.20
+		if hero_id == Heroes.Id.ALCHEMIST: scale *= 0.88
 	return maxf(0.45, scale)
 
 func summon_attack_scale() -> float:
 	var ikun6 := 0.30 if synergy_tier(Catalog.Synergy.IKUN) >= 6 else 0.0
-	return ikun_duration_scale() + 0.20 * ranks[Talent.SUMMON_UP] + 0.15 * ranks[Talent.SUMMON_LEGION] + 0.25 * gear[Item.TURRET_CHIP] + 0.25 * gear[Item.FAN_CONTRACT] + ikun6
+	return ikun_duration_scale() + 0.20 * ranks[Talent.SUMMON_UP] + 0.15 * ranks[Talent.SUMMON_LEGION] + 0.20 * ranks[Talent.DRONE_TUNE] + 0.25 * gear[Item.TURRET_CHIP] + 0.25 * gear[Item.FAN_CONTRACT] + 0.28 * gear[Item.DRONE_DOCK] + ikun6
 
 func interval(id: int) -> float:
 	var bat := maxf(0.4, 1.0 - 0.2 * gear[Item.BATTERY]) if Catalog.has_any_tag(id, Catalog.Tag.RANGED | Catalog.Tag.SUMMON) else 1.0
@@ -476,7 +487,7 @@ func reach(id: int) -> float:
 	return REACH[id][maxi(1,gear[id])-1]*scale_factor()*range_scale(id)*(area_scale() if area else 1.0)
 
 func area_scale() -> float:
-	return maxf(0.50, 1.0 + 0.25 * gear[Item.AMP] + 0.35 * gear[Item.STAGE_EARPIECE] + 0.38 * gear[Item.MEGAPHONE_OVERLOAD] - 0.18 * gear[Item.LASER_SIGHT] + 0.18 * ranks[Talent.AREA_UP] + (0.18 if synergy_tier(Catalog.Synergy.IDOL) >= 2 else 0.0) + (0.25 if has_relic(Relics.Id.TITAN_GLOVE) else 0.0))
+	return maxf(0.50, 1.0 + 0.25 * gear[Item.AMP] + 0.12 * gear[Item.BROOM] + 0.13 * gear[Item.MUFF] + 0.35 * gear[Item.STAGE_EARPIECE] + 0.38 * gear[Item.MEGAPHONE_OVERLOAD] - 0.18 * gear[Item.LASER_SIGHT] + 0.18 * ranks[Talent.AREA_UP] + (0.18 if synergy_tier(Catalog.Synergy.IDOL) >= 2 else 0.0) + (0.25 if has_relic(Relics.Id.TITAN_GLOVE) else 0.0))
 
 func body_scale() -> float:
 	return Heroes.SIZE[hero_id] * scale_factor() * maxf(0.45, 1.0 - 0.2 * gear[Item.MINI])
@@ -493,10 +504,10 @@ func trait_description(id:int) -> String:
 	return TRAITS[id][1]
 
 func _gear_income_pct() -> int:
-	return maxi(-50, 30 * gear[Item.NECKLACE] + 80 * gear[Item.WALLET] + 20 * gear[Item.GOLD_MAGNET] \
+	return maxi(-50, 30 * gear[Item.NECKLACE] + 18 * gear[Item.BELL] + 16 * gear[Item.RESERVE] + 15 * gear[Item.MAGNETIC_BADGE] + 80 * gear[Item.WALLET] + 20 * gear[Item.GOLD_MAGNET] \
 		+ 25 * gear[Item.GOLDEN_PIGGY] + 65 * gear[Item.GREED_LEDGER] + 20 * gear[Item.BOUNTY_MEDAL] - 15 * gear[Item.UNDERGROUND_PASS] \
 		+ (20 if synergy_tier(Catalog.Synergy.HYPE_CAP) >= 2 else 0) + (60 if has_relic(Relics.Id.CORN_EMPIRE) else 0) \
-		+ 15 * ranks[Talent.CORN_UP] + 22 * ranks[Talent.GOLD_RUSH])
+		+ 15 * ranks[Talent.CORN_UP] + 22 * ranks[Talent.GOLD_RUSH] + 16 * ranks[Talent.CORN_SAVVY])
 
 func income(amount: int, bonus := true) -> int:
 	var factor := 10000
@@ -512,7 +523,7 @@ func income(amount: int, bonus := true) -> int:
 	return amount
 
 func dodge_pct() -> int:
-	var total := growth[Stat.DODGE]
+	var total := growth[Stat.DODGE] + 3 * ranks[Talent.PHANTOM_STEP] + 4 * ranks[Talent.IRON_DODGE]
 	for id in Catalog.DODGE_WEAPONS:
 		total += Catalog.dodge_bonus(id, gear[id])
 	for id in Catalog.DODGE_ACCESSORIES:
@@ -566,25 +577,25 @@ func max_tier(id: int) -> int:
 	return DAMAGE[id].size() if id in WEAPON_IDS else 1
 
 func price_factor() -> float:
-	var disc := 0.10 * float(ranks[Talent.SHOP_DISC]) + 0.08 * float(ranks[Talent.BARGAIN_PRO]) + 0.06 * float(ranks[Talent.SCOUT_EYE]) \
+	var disc := 0.10 * float(ranks[Talent.SHOP_DISC]) + 0.08 * float(ranks[Talent.BARGAIN_PRO]) + 0.06 * float(ranks[Talent.SCOUT_EYE]) + 0.05 * float(ranks[Talent.COUPON_MIND]) \
 		+ (0.20 if has_relic(Relics.Id.VIP_MALL) else 0.0) \
-		+ minf(0.45, 0.12 * float(gear[Item.BARGAIN_MIC])) + minf(0.36, 0.18 * float(gear[Item.TAX_AUDITOR])) + minf(0.30, 0.15 * float(gear[Item.SECOND_HAND_BAG]))
+		+ minf(0.45, 0.12 * float(gear[Item.BARGAIN_MIC])) + minf(0.36, 0.18 * float(gear[Item.TAX_AUDITOR])) + minf(0.30, 0.15 * float(gear[Item.SECOND_HAND_BAG])) + 0.10 * float(gear[Item.GOLD_ABACUS_RING])
 	var up := 0.30 * float(gear[Item.WALLET]) + 0.15 * float(gear[Item.MEGAPHONE_OVERLOAD])
 	return maxf(0.35, 1.0 + up - disc)
 
 func shop_cashback(cost: int) -> int:
-	var pct := minf(0.50, 0.15 * float(gear[Item.CASHBACK_BAG]) + 0.12 * float(gear[Item.TAX_AUDITOR]) + 0.10 * float(ranks[Talent.CASHBACK_PRO]))
+	var pct := minf(0.50, 0.15 * float(gear[Item.CASHBACK_BAG]) + 0.12 * float(gear[Item.TAX_AUDITOR]) + 0.10 * float(gear[Item.GOLD_ABACUS_RING]) + 0.10 * float(ranks[Talent.CASHBACK_PRO]) + 0.08 * float(ranks[Talent.LUCKY_DEAL]))
 	if cost <= 0 or pct <= 0.0: return 0
 	return floori(float(cost) * pct)
 
 func reroll_discount_pct() -> float:
-	return minf(0.75, 0.25 * float(gear[Item.COUPON_BOOK]) + 0.20 * float(gear[Item.UNDERGROUND_PASS]) + 0.15 * float(ranks[Talent.BARGAIN_PRO]))
+	return minf(0.75, 0.25 * float(gear[Item.COUPON_BOOK]) + 0.20 * float(gear[Item.UNDERGROUND_PASS]) + 0.20 * float(gear[Item.COUPON_CLIPPER]) + 0.15 * float(ranks[Talent.BARGAIN_PRO]) + 0.12 * float(ranks[Talent.COUPON_MIND]))
 
 func carried_lock_discount_pct() -> float:
-	return minf(0.60, 0.20 * float(gear[Item.LOCK_SAFE]) + 0.15 * float(gear[Item.SECOND_HAND_BAG]) + 0.15 * float(ranks[Talent.LOCK_EXPERT]))
+	return minf(0.60, 0.20 * float(gear[Item.LOCK_SAFE]) + 0.15 * float(gear[Item.SECOND_HAND_BAG]) + 0.15 * float(ranks[Talent.LOCK_EXPERT]) + 0.10 * float(ranks[Talent.LUCKY_DEAL]))
 
 func free_refresh_bonus() -> int:
-	return gear[Item.VIP_PASS] + gear[Item.UNDERGROUND_PASS] + ranks[Talent.VIP_SHOPPER] + (2 if has_relic(Relics.Id.VIP_MALL) else 0)
+	return gear[Item.VIP_PASS] + gear[Item.UNDERGROUND_PASS] + ranks[Talent.VIP_SHOPPER] + (2 if has_relic(Relics.Id.VIP_MALL) else 0) + (1 if has_relic(Relics.Id.STAR_CORNUCOPIA) else 0)
 
 func tier2_scout_bonus() -> float:
 	return minf(0.55, 0.15 * float(gear[Item.STAGE_SCOUT]) + 0.12 * float(ranks[Talent.SCOUT_EYE]))
@@ -861,6 +872,28 @@ func _accessory_total_text(id: int, count: int) -> String:
 			return "当前总生效: 商店刷出 Ⅱ 级武器概率 +%d%% (上限 55%%)" % mini(55, 15 * count)
 		Item.LOCK_SAFE:
 			return "当前总生效: 带入下关的锁定商品额外 −%d%% 折扣 (上限 60%%)" % mini(60, 20 * count)
+	if count > 0 and ITEM_INFO.has(id):
+		var raw_info := String(ITEM_INFO[id])
+		var rx := RegEx.new()
+		rx.compile("([+−-])(\\d+(?:\\.\\d+)?)(%?)")
+		var is_dodge: bool = Catalog.DODGE_ACCESSORIES.has(id)
+		var matches := rx.search_all(raw_info)
+		if not matches.is_empty():
+			var scaled_text := ""
+			var cursor := 0
+			for m in matches:
+				scaled_text += raw_info.substr(cursor, m.get_start() - cursor)
+				var sign_str := m.get_string(1)
+				var num_str := m.get_string(2)
+				var pct_str := m.get_string(3)
+				var val := float(num_str) * count
+				if is_dodge and pct_str == "%":
+					val = float(mini(Catalog.DODGE_LIMIT, roundi(val)))
+				var fmt := ("%.1f" % val) if num_str.contains(".") else str(roundi(val))
+				scaled_text += sign_str + fmt + pct_str
+				cursor = m.get_end()
+			scaled_text += raw_info.substr(cursor)
+			return "当前总生效: " + scaled_text
 	return "当前总生效: 已叠加 %d 层" % count
 
 func item_tooltip(id: int, dealt: float = 0.0) -> Dictionary:

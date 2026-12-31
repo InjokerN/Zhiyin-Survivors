@@ -2,7 +2,11 @@ extends Node2D
 
 
 const Motion = preload("res://scripts/motion.gd")
-var motion = Motion.new()
+# A second render surface can share the court's already rasterized animation bank.
+var motion:
+	get:
+		if motion == null: motion = Motion.new()
+		return motion
 const LOGO = preload("res://assets/logo.png")
 const INK := Color("462115")
 const PAPER := Color("fffae5")

@@ -7,7 +7,7 @@ const Card = preload("res://scripts/gear_card.gd")
 func _initialize() -> void:
 	var g := Game.new(183)
 	var seen := {}
-	assert(C.WEAPON_IDS.size()==60 and C.ACCESSORY_IDS.size()==102)
+	assert(C.WEAPON_IDS.size()==103 and C.ACCESSORY_IDS.size()==175)
 	for id in C.SHOP_IDS:
 		assert(not seen.has(id) and C.synergy_of(id)>0 and not C.labels(id).is_empty())
 		seen[id] = true
@@ -15,7 +15,7 @@ func _initialize() -> void:
 		g.gear[id] = 1
 		assert(g.item_tooltip(id).labels==C.labels(id))
 		g.gear[id] = 0
-	assert(seen.size()==162 and C.ACCESSORY_LABELS.size()==102)
+	assert(seen.size()==278 and C.ACCESSORY_LABELS.size()==175)
 	for x in [34,230,426,622,1100]:
 		var a := Rect2(x,516,160,44)
 		var r := Card.bounds(a,470)
@@ -89,5 +89,5 @@ func _initialize() -> void:
 		else: hit=true
 	assert(hit and avoided)
 	assert(g.bounty.stage_hits>1)
-	print("PASS: gear183 162 items, 7 dodge sources, 10000 shield checks")
+	print("PASS: gear183 213 items, 9 dodge sources, 10000 shield checks")
 	quit()

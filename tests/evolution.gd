@@ -15,7 +15,7 @@ func _initialize() -> void:
 
 func _shop_and_stage() -> void:
 	var game := Game.new(20)
-	game.money = 62
+	game.money = 76
 	assert(not game.can_evolve() and not game.evolve())
 	game.shopping = true
 	assert(not game.evolve())

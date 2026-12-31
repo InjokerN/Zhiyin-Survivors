@@ -14,6 +14,10 @@ const SMOKE := [
 ]
 
 const EXTRA_FULL := [
+	["pixel_style", ["--headless", "--script", "tests/pixel_style.gd", "--quit-after", "100"]],
+	["difficulty", ["--headless", "--script", "tests/difficulty.gd", "--quit-after", "20"]],
+	["rose", ["--headless", "--script", "tests/rose.gd", "--quit-after", "15"]],
+	["tour", ["--headless", "--script", "tests/tour.gd", "--quit-after", "15"]],
 	["gear183", ["--headless", "--script", "tests/gear183.gd", "--quit-after", "30"]],
 	["progression", ["--headless", "--script", "tests/progression.gd", "--quit-after", "20"]],
 	["stage_specials", ["--headless", "--script", "tests/stage_specials.gd", "--quit-after", "20"]],
@@ -21,6 +25,7 @@ const EXTRA_FULL := [
 	["backstage_combat", ["--headless", "--script", "tests/backstage_combat.gd", "--quit-after", "20"]],
 	["backstage_art", ["--headless", "--script", "tests/backstage_art.gd", "--quit-after", "20"]],
 	["audit_fixes", ["--headless", "--script", "tests/audit_fixes.gd", "--quit-after", "20"]],
+	["expansion_v114", ["--headless", "--script", "tests/expansion_v114.gd", "--quit-after", "30"]],
 	["expansion_v15", ["--headless", "--script", "tests/expansion_v15.gd", "--quit-after", "20"]],
 	["expansion_v13", ["--headless", "--script", "tests/expansion_v13.gd", "--quit-after", "20"]],
 	["expansion_v12", ["--headless", "--script", "tests/expansion_v12.gd", "--quit-after", "20"]],
@@ -45,13 +50,17 @@ const EXTRA_FULL := [
 	["evolution_run", ["--headless", "--script", "tests/evolution_run.gd", "--quit-after", "10"]],
 	["recipes", ["--headless", "--script", "tests/recipes.gd"]],
 	["art", ["--headless", "--script", "tests/art.gd"]],
-	["animation", ["--headless", "--script", "tests/animation.gd"]]
+	["animation", ["--headless", "--script", "tests/animation.gd", "--quit-after", "10"]]
 ]
 
 const ERROR_MARKERS := ["ERROR:", "Parse Error:", "Assertion failed", "FAIL:"]
 
 # A frame limit can terminate an unfinished SceneTree with exit code 0.
 const COMPLETION := {
+	"pixel_style":"PASS: pixel style",
+	"difficulty":"PASS: difficulty",
+	"rose":"PASS: rose",
+	"tour":"PASS: tour",
 	"gear183":"PASS: gear183",
 	"progression":"PASS: progression",
 	"stage_specials":"PASS: stage_specials",
@@ -59,6 +68,7 @@ const COMPLETION := {
 	"backstage_combat":"PASS: backstage_combat",
 	"backstage_art":"PASS: backstage_art",
 	"audit_fixes":"PASS: audit_fixes",
+	"expansion_v114":"PASS: expansion_v114",
 	"expansion_v15":"PASS: expansion_v15",
 	"expansion_v13":"PASS: expansion_v13",
 	"expansion_v12":"PASS: expansion_v12",

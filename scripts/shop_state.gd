@@ -6,7 +6,7 @@ const Item := Catalog.Item
 const SLOT_COUNT := 8
 const T := Catalog.Talent
 const Tag := Catalog.Tag
-const TALENT_PRICES := [18,28,42]
+const TALENT_PRICES := [36,56,84]
 var talents: Array[int] = []
 var purchased: Array[int] = []
 var talent_rng := RandomNumberGenerator.new()
@@ -79,19 +79,19 @@ func offer_price(sim, id: int, tier: int = 1, carried_lock := false) -> int:
 func _has_burn(sim) -> bool:
 	if sim.gear[Item.FIRE] > 0 or sim.has_relic(sim.Relics.Id.FLAME_SPOT):
 		return true
-	for id in [Item.HOT_WOK, Item.PEPPER_SPRAY, Item.FLAME_STEP, Item.VIRAL_ROCKET]:
+	for id in [Item.FIRECRACKER, Item.HOT_WOK, Item.PEPPER_SPRAY, Item.FLAME_STEP, Item.VIRAL_ROCKET, Item.HOTPOT_LADLE, Item.FLAME_YO_YO, Item.SPICY_SKEWER, Item.SPARKLER_WAND]:
 		if sim.gear[id] > 0: return true
-	for id in [Item.DRUM, Item.DISCO_ORB]:
+	for id in [Item.LANTERN, Item.DRUM, Item.DISCO_ORB]:
 		if sim.evolved.has(id): return true
 	return false
 
 func _has_ice(sim) -> bool:
 	if sim.has_relic(sim.Relics.Id.FROST_STAGE) or sim.ranks[T.CRIT_STUN] > 0:
 		return true
-	for id in [Item.ICE, Item.FROST_DISC, Item.FROST_BEAM, Item.COLA, Item.FLASH, Item.GLOW, Item.DRUM,
-			Item.ICE_SKATE, Item.TAPE_WHIP, Item.DUNK_HOOP, Item.GAVEL_SLAM, Item.REPORT, Item.CHAIN_WHIP]:
+	for id in [Item.SNOWGLOBE, Item.RAIL, Item.ICE, Item.FROST_DISC, Item.FROST_BEAM, Item.COLA, Item.FLASH, Item.GLOW, Item.DRUM,
+			Item.ICE_SKATE, Item.TAPE_WHIP, Item.DUNK_HOOP, Item.GAVEL_SLAM, Item.REPORT, Item.CHAIN_WHIP, Item.FROST_FAN, Item.BUBBLE_TEA_GUN]:
 		if sim.gear[id] > 0: return true
-	for id in [Item.MIC_FLAIL, Item.LAW_CANNON, Item.TRUTH_SCROLL, Item.SYNTH_DECK]:
+	for id in [Item.PRISM_LIGHT, Item.MIC_FLAIL, Item.LAW_CANNON, Item.TRUTH_SCROLL, Item.SYNTH_DECK]:
 		if sim.evolved.has(id): return true
 	return false
 

@@ -1,10 +1,10 @@
 extends RefCounted
 
 # Hand-drawn costume pieces in the same 256-unit coordinates as chick_art.
-enum Hero { TRAINEE, FIGHTER, ROCKER, LEADER, GRINDER, FAN, PHOTOGRAPHER, STAGEHAND, PILOT }
+enum Hero { TRAINEE, FIGHTER, ROCKER, LEADER, GRINDER, FAN, PHOTOGRAPHER, STAGEHAND, PILOT, ROSE, ALCHEMIST, DJ, MARSHAL }
 enum Look { NEAT, RUFFLED, CRITICAL, POLISHED }
-const NAMES := ["中分练习生","铁山功夫坤","鬼畜摇滚坤","大粉团长鸡","打榜肝帝鸡","真爱铁粉鸡","追光摄影鸡","铁盾场务鸡","纸翼导航鸡"]
-const COLORS := ["#ebe5f8","#52506b","#ef4f93","#42d7b2","#5576ad","#ffb8b5","#18c6ca","#ff9029","#79cfff"]
+const NAMES := ["中分练习生","铁山功夫坤","鬼畜摇滚坤","大粉团长鸡","打榜肝帝鸡","真爱铁粉鸡","追光摄影鸡","铁盾场务鸡","纸翼导航鸡","蔷薇女仆","火锅整活鸡","电音搓碟鸡","金牌巡场鸡"]
+const COLORS := ["#ebe5f8","#52506b","#ef4f93","#42d7b2","#5576ad","#ffb8b5","#18c6ca","#ff9029","#79cfff","#fa709e","#ff6b3d","#b565ff","#4cc9f0"]
 
 static func condition(hp: int, maximum: int, grooming: bool) -> int:
 	if grooming and hp > 0: return Look.POLISHED
@@ -44,6 +44,12 @@ static func _crew_mark(id: int) -> String:
 				<path d="M-21 3Q-23 -11 -14 -12H0L-16 8Z M-8 12L9 -12H16L0 13Z" stroke="none" fill="#92f5ff"/>
 				</g>""" % x)
 			return goggles
+		Hero.ALCHEMIST:
+			return _ink('<path d="M118 42Q128 28 138 42L128 56Z" fill="#ff5436" stroke-width="3"/>')
+		Hero.DJ:
+			return _ink('<rect x="108" y="34" width="40" height="16" rx="8" fill="#60f9f1" stroke-width="3"/>')
+		Hero.MARSHAL:
+			return _ink('<path d="M114 38L128 30 142 38 139 54Q128 60 117 54Z" fill="#ffda49" stroke-width="3"/>')
 	return ""
 
 static func hair(id: int) -> String:
@@ -120,6 +126,27 @@ static func hair(id: int) -> String:
 			<circle cx="64" cy="112" r="14" fill="#ffe059" stroke-width="4"/>
 			<circle cx="64" cy="112" r="6" fill="#bc593e" stroke="none"/>
 			""")+_crew_mark(id)
+		Hero.ALCHEMIST:
+			return _ink("""
+			<path d="M68 74Q56 44 88 38Q100 24 128 28Q156 24 168 38Q200 44 188 74Z" fill="#fff7e6"/>
+			<rect x="72" y="66" width="112" height="16" rx="6" fill="#ff6b3d"/>
+			<path d="M90 66V78 M128 66V78 M166 66V78" stroke="#ffd86e" stroke-width="4"/>
+			""")+_crew_mark(id)
+		Hero.DJ:
+			return _ink("""
+			<path d="M54 90Q64 28 128 30Q192 28 202 90" fill="none" stroke-width="12"/>
+			<path d="M54 90Q64 28 128 30Q192 28 202 90" fill="none" stroke="#b565ff" stroke-width="5"/>
+			<rect x="44" y="76" width="28" height="44" rx="11" fill="#2b1e48"/>
+			<rect x="184" y="76" width="28" height="44" rx="11" fill="#2b1e48"/>
+			<circle cx="58" cy="98" r="7" fill="#60f9f1" stroke="none"/>
+			<circle cx="198" cy="98" r="7" fill="#60f9f1" stroke="none"/>
+			""")+_crew_mark(id)
+		Hero.MARSHAL:
+			return _ink("""
+			<path d="M56 76Q64 34 128 32Q192 34 200 76Z" fill="#1e3a5f"/>
+			<path d="M48 76Q128 62 208 76L200 88Q128 76 56 88Z" fill="#0f233d"/>
+			<path d="M62 71Q128 60 194 71" fill="none" stroke="#ffda49" stroke-width="5"/>
+			""")+_crew_mark(id)
 	return ""
 
 static func face(id: int, glasses: bool, shut: float) -> String:
@@ -145,6 +172,12 @@ static func face(id: int, glasses: bool, shut: float) -> String:
 		return _ink('<path d="M61 106Q63 138 104 135" fill="none"/><rect x="97" y="129" width="22" height="12" rx="6" fill="#435561" stroke-width="3"/>')
 	if id==Hero.PILOT:
 		return _ink('<path d="M84 122L105 118 95 127 82 129Z" fill="#ed4756" stroke-width="2"/>')
+	if id==Hero.ALCHEMIST:
+		return _ink('<path d="M80 124Q92 116 100 124" fill="none" stroke="#ff6b3d" stroke-width="4"/>')
+	if id==Hero.DJ and not glasses:
+		return _ink('<rect x="86" y="96" width="84" height="18" rx="7" fill="#1e1538"/><path d="M94 105H122 M134 105H162" stroke="#60f9f1" stroke-width="4"/>')
+	if id==Hero.MARSHAL and not glasses:
+		return _ink('<path d="M86 98H124 M134 98H172" stroke="#4cc9f0" stroke-width="4"/>')
 	return ""
 
 static func jersey(id: int) -> String:
@@ -200,6 +233,24 @@ static func jersey(id: int) -> String:
 			<path d="M78 137Q49 134 20 109L35 137 21 141Q57 163 92 154L117 182Q163 169 188 144L164 132Z" fill="#e83949"/>
 			<path d="M33 126L66 143 M101 156L122 170 160 154" stroke="#ff9272" stroke-width="5" fill="none"/>
 			""")+_star(137,190,0.68,"#ffe957")
+		Hero.ALCHEMIST:
+			return _ink("""
+			<path d="M70 138L128 128 186 138 184 206H72Z" fill="#fff3e0"/>
+			<path d="M82 146H174V206H82Z" fill="#d9482b"/>
+			<path d="M100 184Q128 158 156 184Q128 204 100 184Z" fill="#ffcf46" stroke-width="3"/>
+			""")
+		Hero.DJ:
+			return _ink("""
+			<path d="M64 140L128 128 192 140 188 206H68Z" fill="#2b1e48"/>
+			<path d="M80 176L98 158 114 186 134 152 152 184 172 162" fill="none" stroke="#60f9f1" stroke-width="6"/>
+			<path d="M84 196H172" stroke="#b565ff" stroke-width="5"/>
+			""")
+		Hero.MARSHAL:
+			return _ink("""
+			<path d="M66 138L128 128 190 138 186 206H70Z" fill="#1e3a5f"/>
+			<path d="M110 142L128 164 146 142" fill="#4cc9f0" stroke-width="3"/>
+			<path d="M84 192H172" stroke="#ffda49" stroke-width="6"/>
+			""")
 	return ""
 
 static func badge(id: int, worn_chain: bool) -> String:
@@ -213,6 +264,9 @@ static func badge(id: int, worn_chain: bool) -> String:
 		Hero.PHOTOGRAPHER: return _ink('<circle cx="106" cy="182" r="14" fill="#11c9d3" stroke-width="3"/><circle cx="106" cy="182" r="7" fill="#143557" stroke-width="2"/>')
 		Hero.STAGEHAND: return _ink('<path d="M81 175L103 184 118 174 M154 175L166 182 180 172" fill="none" stroke="#ffe455" stroke-width="8"/>')
 		Hero.PILOT: return _ink('<path d="M97 154Q52 162 20 126L39 131 35 116 108 143Z" fill="#ef4348"/>')
+		Hero.ALCHEMIST: return _ink('<circle cx="128" cy="182" r="10" fill="#ff5436" stroke-width="3"/>')
+		Hero.DJ: return _star(128,180,0.65,"#60f9f1")
+		Hero.MARSHAL: return _ink('<path d="M114 170L128 162 142 170 139 188Q128 195 117 188Z" fill="#ffda49" stroke-width="3"/>')
 	return ""
 
 static func phones(worn_chain: bool) -> String:
@@ -269,10 +323,33 @@ static func prop(id: int, phase: float) -> String:
 			return _heart(48,162+sin(phase)*5,1.53,"#ff557a")+_heart(48,162+sin(phase)*5,0.72,"#ffedd4")
 		Hero.FIGHTER:
 			return _ink("""<path d="M65 143L57 179M76 147L69 180" stroke="#fffae5" stroke-width="6" fill="none"/>""")
+		Hero.ALCHEMIST:
+			return '<g transform="rotate(%.1f 58 166)">'%(sin(phase)*5)+_ink("""
+			<path d="M40 142L70 184" stroke="#b96d3c" stroke-width="8"/>
+			<ellipse cx="44" cy="148" rx="16" ry="12" fill="#ff5436"/>
+			""")+"</g>"
+		Hero.DJ:
+			return _ink("""
+			<circle cx="56" cy="168" r="24" fill="#181228"/>
+			<circle cx="56" cy="168" r="15" fill="none" stroke="#b565ff" stroke-width="3"/>
+			<circle cx="56" cy="168" r="7" fill="#60f9f1" stroke="none"/>
+			""")
+		Hero.MARSHAL:
+			return _ink("""
+			<rect x="36" y="144" width="40" height="30" rx="6" fill="#4cc9f0"/>
+			<path d="M44 159H68" stroke="#1e3a5f" stroke-width="5"/>
+			<path d="M56 174V194" stroke="#ffda49" stroke-width="6"/>
+			""")
 	return ""
 
 # Transparent, head-local accents. The clean silhouette underneath remains animated.
 static func accent(id: int, state: int) -> String:
+	if id==Hero.ROSE:
+		match state:
+			Look.RUFFLED: return _ink('<path d="M55 86Q28 58 42 48L57 64 53 43 79 58Z" fill="#6acbff"/><path d="M203 82Q221 105 206 106Q191 108 203 82Z" fill="#a9eeff"/>')
+			Look.CRITICAL: return _ink('<path d="M52 72L32 42 57 50 58 23 82 55ZM191 64L203 35 214 50 234 42 215 78Z" fill="#ff4777"/><path d="M85 109Q69 135 87 134Q102 133 85 109Z" fill="#6acbff"/>')
+			Look.POLISHED: return _star(51,37,0.78,"#ffdb61")+_star(211,51,0.92,"#fff3a6")
+		return ""
 	var tone: String = COLORS[id]
 	if state==Look.RUFFLED:
 		var loose := _ink("""

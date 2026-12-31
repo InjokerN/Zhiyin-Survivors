@@ -190,12 +190,13 @@ func run() -> void:
 	key(c,KEY_DOWN)
 	key(c,KEY_S)
 	assert(c.locker.selected==Id.TRAINEE)
+	var keys := [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_Z,KEY_X,KEY_C]
 	for i in Heroes.NAMES.size():
-		key(c,KEY_1+i)
+		key(c,keys[i])
 		assert(c.locker.selected==i)
 		for j in i: assert(not c.Locker.slot(i).intersects(c.Locker.slot(j)))
 		assert(c._button_at(c.Locker.POS[i]+Vector2(0,78))=="hero"+str(i))
-	for i in [1,2,3,4,5,6,7,8,0]:
+	for i in [1,2,3,4,5,6,7,8,Id.ROSE,Id.ALCHEMIST,Id.DJ,Id.MARSHAL,0]:
 		var p: Vector2 = c.Locker.slot(i).get_center()
 		c.locker.point(i,c.clock)
 		assert(c.locker.focused()==i)
@@ -245,5 +246,5 @@ func run() -> void:
 	assert(c.game.hero_id==5)
 	c.queue_free()
 	await process_frame
-	print("PASS: heroes (9 starters, keyboard, mouse targets, shop, pause, death, restart and change)")
+	print("PASS: heroes (10 starters, keyboard, mouse targets, shop, pause, death, restart and change)")
 	quit()

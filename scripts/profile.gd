@@ -43,6 +43,15 @@ const ACHIEVEMENTS := [
 	["tank_survivor", "血牛练习生", "单局最大生命达到 260 及以上"],
 	["kill_1000", "千黑斩", "单局击退至少 1000 名小黑子"],
 	["event_veteran", "热搜常客", "单局经历至少 12 次随机事件"],
+	["hotpot_chef", "火锅大厨", "灼烧倍率达到 2.0 以上"],
+	["evo_master", "超进化大师", "单局完成至少 4 把武器进化"],
+	["dodge_master", "闪避达人", "单局闪避率达到 30% 及以上"],
+	["relic_hoarder", "圣物大藏家", "单局收集至少 5 件 Boss 圣物"],
+	["frost_control", "极寒控场", "冰控增伤倍率达到 2.0 以上"],
+	["convert_frenzy", "黑转粉狂潮", "单局触发至少 10 次黑转粉自爆"],
+	["shield_captain", "满盾场务", "护盾上限达到 5 层及以上"],
+	["viral_star", "高热顶流", "单局热度获取倍率达到 1.8 以上"],
+	["all_round_idol", "全能练习生", "单局持有至少 45 件饰品"],
 ]
 
 var save_path := "user://save.json"
@@ -59,6 +68,9 @@ var sfx_muted := false
 var shake := true
 var numbers := true
 var effects := true
+var pixel_mode := false
+var pixel_size := 1
+var retro_color := true
 var feathers := 0
 var total_runs := 0
 var total_wins := 0
@@ -90,6 +102,9 @@ func reset_defaults() -> void:
 	shake = true
 	numbers = true
 	effects = true
+	pixel_mode = false
+	pixel_size = 1
+	retro_color = true
 	feathers = 0
 	total_runs = 0
 	total_wins = 0
@@ -174,10 +189,20 @@ func load_data(persist := true) -> void:
 			shake = bool(cfg.get_value("display", "shake", true))
 			numbers = bool(cfg.get_value("display", "numbers", true))
 			effects = bool(cfg.get_value("display", "effects", true))
+			_read_style({"pixel_mode":cfg.get_value("display","pixel_mode",false),
+				"pixel_size":cfg.get_value("display","pixel_size",1),
+				"retro_color":cfg.get_value("display","retro_color",true)})
 			migrated_legacy = true
 			save_data(true)
 
+# Cosmetic settings must never invalidate the rest of a player's progress.
+func _read_style(d:Dictionary) -> void:
+	if typeof(d.get("pixel_mode"))==TYPE_BOOL: pixel_mode = d.pixel_mode
+	if _valid_number(d.get("pixel_size")): pixel_size = clampi(int(d.pixel_size),0,2)
+	if typeof(d.get("retro_color"))==TYPE_BOOL: retro_color = d.retro_color
+
 func _apply_dict(d: Dictionary) -> void:
+	_read_style(d)
 	version = maxi(1, int(d.get("version", SAVE_VERSION)))
 	best = maxi(0, int(d.get("best", 0)))
 	muted = bool(d.get("muted", false))
@@ -219,6 +244,9 @@ func to_dict() -> Dictionary:
 		"shake": shake,
 		"numbers": numbers,
 		"effects": effects,
+		"pixel_mode": pixel_mode,
+		"pixel_size": pixel_size,
+		"retro_color": retro_color,
 		"feathers": feathers,
 		"total_runs": total_runs,
 		"total_wins": total_wins,
@@ -376,6 +404,15 @@ func evaluate_achievements(sim) -> Array[String]:
 	if sim.max_hp() >= 260: _grant_achievement("tank_survivor")
 	if sim.score >= 1000: _grant_achievement("kill_1000")
 	if sim.events.random_count >= 12: _grant_achievement("event_veteran")
+	if sim.burn_mult() >= 2.0: _grant_achievement("hotpot_chef")
+	if sim.evolved.size() >= 4: _grant_achievement("evo_master")
+	if sim.dodge_pct() >= 30: _grant_achievement("dodge_master")
+	if sim.relics.size() >= 5: _grant_achievement("relic_hoarder")
+	if sim.frost_bonus_scale() >= 2.0: _grant_achievement("frost_control")
+	if sim.converted_detonations >= 10: _grant_achievement("convert_frenzy")
+	if sim.max_shield_charges() >= 5: _grant_achievement("shield_captain")
+	if sim.heat_gain_scale() >= 1.8: _grant_achievement("viral_star")
+	if sim.total_accessories() >= 45: _grant_achievement("all_round_idol")
 	return last_new_achievements
 
 func settle_run(sim, persist := true) -> int:

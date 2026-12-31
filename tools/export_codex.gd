@@ -229,7 +229,7 @@ func _init() -> void:
 			"enum_name": hero_enum.get(i, ""),
 			"name": HeroStyle.NAMES[i],
 			"title": Heroes.TITLES[i],
-			"faction": HERO_FACTIONS[i],
+			"faction": HERO_FACTIONS[i] if i < HERO_FACTIONS.size() else "特邀阵容",
 			"unlock_cost": int(Profile.HERO_COSTS.get(i, 0)),
 			"color": HeroStyle.COLORS[i],
 			"base_hp": int(Heroes.BASE_HP[i]),
@@ -277,7 +277,7 @@ func _init() -> void:
 			"art_size": int(Foes.ART_SIZE[k]),
 			"first_stage": int(first_map.get(k, 1)),
 			"hp_samples": samples,
-			"ai_desc": ENEMY_AI_DESCS[k],
+			"ai_desc": (ENEMY_AI_DESCS[k] if k < ENEMY_AI_DESCS.size() else "返场巡演新机制小黑子。"),
 		})
 
 	# 4. Affixes (14)
@@ -326,7 +326,7 @@ func _init() -> void:
 		var per_sec := 1.24 + 0.06 * s_idx
 		var total := maxi(4, roundi(dur * per_sec))
 		if s_idx < 5:
-			total = roundi(total * 0.80)
+			total = roundi(total * 0.75)
 		var act := int(s_idx / 5) + 1
 		var bname := StageCfg.boss_name(s_idx) if StageCfg.is_boss_stage(s_idx) else ""
 		stages.append({

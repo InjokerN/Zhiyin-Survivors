@@ -1,0 +1,58 @@
+=== old-audit ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+critical ranks=0 glasses=0 expected=0.05 measured=0.05141 hits=100000 critical hits=5141 mismatches=0
+critical ranks=1 glasses=0 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=0 glasses=1 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=3 glasses=1 expected=0.65 measured=0.65186 hits=100000 critical hits=65186 mismatches=0
+Live cadence 36 configurations, maximum deviation in frames 1.0
+AUDIT checks=2598 failures=0
+=== old-rules ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS: 3 schedules, inventory limits, sale value, healing, fractional bonus, 1350 card rolls, XP, drops, stage sweep, deflection, bounce
+=== old-controls ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OK: controls, dash, pause, resume, defeat, restart, upgrade freeze, shop, sale, loadout, victory, mute, critical audio
+=== new-audit ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+critical ranks=0 glasses=0 expected=0.05 measured=0.05141 hits=100000 critical hits=5141 mismatches=0
+critical ranks=1 glasses=0 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=0 glasses=1 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=3 glasses=1 expected=0.65 measured=0.65186 hits=100000 critical hits=65186 mismatches=0
+Live cadence 36 configurations, maximum deviation in frames 1.0
+AUDIT checks=2598 failures=0
+=== new-rules ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS: 3 schedules, inventory limits, sale value, healing, fractional bonus, 1350 card rolls, XP, drops, stage sweep, deflection, bounce
+=== new-controls ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OK: controls, dash, pause, resume, defeat, restart, upgrade freeze, shop, sale, loadout, victory, mute, critical audio
+=== new-sim ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+idle n=3 hz=60 seeds=100 pass=[2, 0, 0] hp=[4.5, 0.0, 0.0] corn=[43.5, 0.0, 0.0] level=[5.0, 0.0, 0.0] kills=[101.5, 0.0, 0.0] damage=[4034, 38, 0, 0] hits=829 crits=205 ko=[355, 124, 20, 9] singles=[85, 124, 0, 3]
+random n=3 hz=60 seeds=100 pass=[3, 3, 2] hp=[5.7, 5.0, 4.0] corn=[43.0, 87.3, 131.0] level=[5.0, 8.0, 10.0] kills=[100.0, 240.3, 468.5] damage=[12049, 0, 5510, 696] hits=2970 crits=177 ko=[799, 339, 119, 83] singles=[55, 173, 0, 0]
+orbit n=3 hz=60 seeds=100 pass=[3, 3, 2] hp=[3.3, 4.0, 4.0] corn=[43.3, 90.0, 137.5] level=[5.0, 8.0, 10.0] kills=[101.0, 244.7, 481.5] damage=[12100, 1047, 4301, 0] hits=2485 crits=332 ko=[783, 328, 114, 85] singles=[94, 275, 0, 8]
+ranged n=3 hz=60 seeds=100 pass=[3, 2, 1] hp=[3.3, 3.5, 3.0] corn=[43.3, 92.0, 137.0] level=[5.0, 8.0, 10.0] kills=[101.7, 249.0, 486.0] damage=[9803, 0, 4807, 0] hits=2013 crits=572 ko=[696, 276, 98, 67] singles=[187, 215, 0, 18]
+melee n=3 hz=60 seeds=100 pass=[3, 2, 2] hp=[4.0, 5.0, 5.5] corn=[44.3, 89.5, 136.0] level=[5.0, 8.0, 10.0] kills=[103.7, 244.5, 476.5] damage=[7183, 4385, 0, 3446] hits=3310 crits=145 ko=[708, 287, 99, 67] singles=[16, 82, 0, 0]
+wealth n=3 hz=60 seeds=100 pass=[3, 1, 1] hp=[4.3, 5.0, 5.0] corn=[43.7, 112.0, 176.0] level=[5.0, 8.0, 10.0] kills=[101.3, 243.0, 479.0] damage=[8451, 0, 1739, 0] hits=1444 crits=442 ko=[572, 215, 65, 44] singles=[184, 205, 0, 16]
+dodge n=3 hz=60 seeds=100 pass=[3, 2, 2] hp=[4.3, 5.5, 3.5] corn=[44.0, 88.5, 136.5] level=[5.0, 8.0, 10.0] kills=[102.3, 245.0, 477.0] damage=[11615, 1710, 2072, 0] hits=2831 crits=125 ko=[729, 295, 100, 72] singles=[30, 126, 0, 3]
+=== new-animation ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Total: 262
+=== new-feedback ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (NVIDIA) - ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)
+1000 first hits normal KO=473 normal surviving=482 crit=45 missing labels=0
+PASS: signal text, normal/crit lethal and surviving, pickups, stacked damage, growth, gear, stats
+=== evo04 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS: evolution requirements, slot and gold accounting, sale lock, stage persistence, golden hit order, criticals, damage cap and deadline
+=== run04 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (NVIDIA) - ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)
+Shop 1 earned=45 balance=45 hp=5
+Shop 2 earned=118 balance=127 hp=5
+Result: shops=2 won=true stage=2 score=489 hp=5 golden hits=true
+PASS: natural income, shop, cancellation, fusion, bound necklace, golden combat, victory and restart
+=== smoke04 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: d39da9a2abc4) - Compatibility - Using Device: Google Inc. (NVIDIA) - ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)

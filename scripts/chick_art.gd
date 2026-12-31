@@ -2,6 +2,7 @@ extends RefCounted
 
 # Vector artwork in a 256-unit square. Positive X is the direction of travel.
 # Select the appearance when building a frame set, never in the draw loop.
+const Rose = preload("res://scripts/rose_art.gd")
 const Style = preload("res://scripts/hero_style.gd")
 const INK := "#341b24"
 const DEFS := """<defs>
@@ -158,6 +159,7 @@ func _tracksuit() -> String:
 	return jacket
 
 func hero(action: String, u: float, shot := 0) -> String:
+	if hero_id==Style.Hero.ROSE: return Rose.figure(self,action,u,shot)
 	var a := TAU*u*0.78 if action in ["hurt","dash"] else TAU*u
 	var run := float(action in ["run","menu"])
 	var flying := sin(PI*u) if action == "dash" else 0.0
@@ -250,6 +252,7 @@ func _crew_pose(ph: float) -> String:
 	return feet + _group(_pivot(body + near,124,166,lean),0,dy)
 
 func signature(u: float) -> String:
+	if hero_id==Style.Hero.ROSE: return Rose.figure(self,"signature",u)
 	var frame := clampi(int(floorf(u * 14.0 + 0.0001)), 0, 13)
 	var ph := float(frame) * TAU / 14.0
 	match hero_id:
@@ -531,8 +534,8 @@ func _special_enemy(kind:int, s:String, action:String, u:float) -> String:
 	var a := TAU*u
 	var bob := 3.0-10.0*absf(cos(a)) if action=="chase" else 0.0
 	var accent := ""
-	var base: String = [DENIM,"#ff9a57","#fff4ea","#ffbb8e","#444160","#70cfdb","#ffeab4","#89db9b",DOWN,DENIM,"#ff70a6","#6be075","#7f8cff","#c978ff","#64e8ff","#b83b5e","#6c757d","#4a586e","#a9d6ff","#ff7d47","#ffd166","#8be9fd","#6d4c9c","#3b314a","#ff9f1c","#3a86ff","#80ed99","#ff006e","#bdb2ff","#5c6b73","#72efdd","#f4a261","#e63946","#457b9d","#f72585","#90e0ef","#2b2d42"][kind-K.SHIELD]
-	var edge: String = ["#30659d","#dd483a","#ff98a5","#d96565","#272441","#277aac","#ec9035","#22847a","#f5a029","#30659d","#a92964","#22864b","#3a44a6","#6d2fb8","#207ea6","#631731","#343a40","#222b38","#4a78b5","#c24119","#c48d1b","#2b87a8","#3f2466","#1a1426","#c75c00","#1d4ed8","#2d936c","#9b0042","#6b5ca5","#2f3e46","#2ec4b6","#c45b18","#9d0208","#1d3557","#9d004f","#0077b6","#12131d"][kind-K.SHIELD]
+	var base: String = [DENIM,"#ff9a57","#fff4ea","#ffbb8e","#444160","#70cfdb","#ffeab4","#89db9b",DOWN,DENIM,"#ff70a6","#6be075","#7f8cff","#c978ff","#64e8ff","#b83b5e","#6c757d","#4a586e","#a9d6ff","#ff7d47","#ffd166","#8be9fd","#6d4c9c","#3b314a","#ff9f1c","#3a86ff","#80ed99","#ff006e","#bdb2ff","#5c6b73","#72efdd","#f4a261","#e63946","#457b9d","#f72585","#90e0ef","#2b2d42","#54d4bd","#fda751","#68cfea","#ff89a4","#f48bc9","#68dcb1","#f97845","#9888ef","#e8ca61","#7789a5","#90deff","#ffbe45"][kind-K.SHIELD]
+	var edge: String = ["#30659d","#dd483a","#ff98a5","#d96565","#272441","#277aac","#ec9035","#22847a","#f5a029","#30659d","#a92964","#22864b","#3a44a6","#6d2fb8","#207ea6","#631731","#343a40","#222b38","#4a78b5","#c24119","#c48d1b","#2b87a8","#3f2466","#1a1426","#c75c00","#1d4ed8","#2d936c","#9b0042","#6b5ca5","#2f3e46","#2ec4b6","#c45b18","#9d0208","#1d3557","#9d004f","#0077b6","#12131d","#247a88","#c54554","#45529b","#b34568","#834494","#267566","#a13344","#55439d","#9c6035","#374366","#2979be","#b54b36"][kind-K.SHIELD]
 	s = s.replace(PLUM,base).replace("#9954c0",edge).replace("#9753c4",edge).replace("#763299",INK).replace("#dc93ed",base)
 	match kind:
 		K.SHIELD:
@@ -686,6 +689,55 @@ func _special_enemy(kind:int, s:String, action:String, u:float) -> String:
 			accent = _path("M48 74 L74 20 L108 62 L128 14 L148 62 L182 20 L208 74 Z","#ffcf37",6)
 			accent += _path("M40 124 H216 V206 H40 Z","#1a1426",7)
 			accent += _oval(128,166,24,18,"#ff006e",5)
+		K.WEAVER:
+			accent = _path("M50 56L104 32L140 60L202 32L158 92L110 68L60 90Z","#54d4bd",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M26 160L93 165L64 180L98 195L16 189L44 175Z","#ffea58",5)
+		K.PINWHEEL:
+			accent = _path("M128 58L66 25L66 66L128 58L184 94L188 52L128 58L160 10L115 10Z","#fda751",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _oval(190,162,35,35,"#5d3348",6) + _pivot(_path("M190 162L164 148L182 133Z M190 162L204 136L218 155Z M190 162L217 176L198 190Z M190 162L176 189L162 170Z","#ffef8e",2),190,162,u*360)
+		K.PATCHER:
+			accent = _path("M58 80V26H194V80H152V55H106V80Z","#68cfea",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M26 130H100V200H26Z","#fff9cc",6) + _path("M53 142H73V155H86V175H73V188H53V175H40V155H53Z","#fa495f",2)
+		K.SKIPPER:
+			accent = _path("M54 78L180 60L76 46L172 28L90 12H144L196 30L124 46L202 64L60 94Z","#ff89a4",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M28 170L64 141L88 166L52 186L92 200L52 219","none",10).replace(INK,"#ffe468")
+		K.SCISSORS:
+			accent = _path("M48 12L128 46L208 12L174 56L202 94L128 66L50 94L84 56Z","#f48bc9",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M166 194L231 98L220 152L155 134L238 128L174 190Z","#ecf9ff",5)+_oval(173,179,15,15,"#fb5a9b",5)+_oval(201,182,15,15,"#fb5a9b",5)
+		K.FERRY:
+			accent = _path("M34 48H106V10H160V48H222L178 90H70Z","#68dcb1",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M46 222V91L106 111L46 138Z","#ff653e",7) + _path("M54 106L75 112L54 121Z","#fff1bb",2)
+		K.MINE:
+			accent = _path("M128 10L186 46L160 92H96L70 46Z","#f97845",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _oval(194,168,34,34,"#3c3441",6)+_path("M194 129L202 103L224 119 M194 147V172 M194 184V188","none",9).replace(INK,"#ffe860")
+		K.MAGNETAR:
+			accent = _path("M54 16H202V84H54ZM78 40V60H178V40Z","#9888ef",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M26 101H91V203H26Z","#312947",6)+_oval(58,169,24,24,"#b99cff",5)+_oval(58,169,10,10,"#5645a7",4)+_oval(58,123,12,12,"#ff708e",4)
+		K.SPLITSHOT:
+			accent = _path("M48 34H96L108 14H148L156 34H208V84H48Z","#e8ca61",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M125 142H224V201H125Z","#373041",6)+_oval(183,171,27,27,"#4690bd",6)+_oval(190,165,10,10,"#ddffff",3)
+		K.MARSHAL:
+			accent = _path("M48 80L70 26L128 50L188 26L208 80Z","#7789a5",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M63 90H193L185 123H142L128 103L113 123H77Z","#251c32",6)+_path("M25 127L61 112L97 127V175L61 209L25 175Z","#475479",6)+_path("M39 149L61 170L82 149","none",9).replace(INK,"#ffcd42")
+		K.FROST_RAIL:
+			accent = _path("M64 84L88 12L116 12L98 84ZM156 84L136 12H166L190 84Z","#90deff",6)
+			accent += _oval(128,56,14,14,"#fff0b0",5)
+			accent += _path("M158 176L181 115L191 158L227 119L216 177L180 211Z","#befdff",6)+_path("M162 182L196 166L214 179L182 202Z","#52b4ff",3)
+		K.GONG:
+			accent = _path("M36 80L56 18H200L220 80L190 78L180 44H76L66 78Z","#ffbe45",6)
+			accent += _oval(128,155,54,46,"#ffbf42",5)
+			accent += _oval(128,155,36,31,"#d77735",5)+_oval(128,155,20,18,"#ffeb78",4)+_pivot(_path("M212 203L171 145","none",10)+_oval(171,145,15,15,"#ff6565",5),212,203,16*sin(a))
+	if kind in [K.PINWHEEL, K.FERRY, K.MINE]: bob += 6.0
 	return s + _group(accent,0,bob,0)
 
 func guard_cap() -> String:

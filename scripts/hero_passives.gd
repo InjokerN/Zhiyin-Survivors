@@ -14,6 +14,7 @@ var flyers_left := 0.0
 var flyers_at := Vector2.ZERO
 var timer := 0.0
 var beats := 0
+var marshal_hits := 0
 var waves_pending := 0
 var bumped := {}
 
@@ -62,6 +63,15 @@ func on_shield_block(sim) -> void:
 	sim._fx("ring", sim.player, sim.player, PUSH_RADIUS, "ffcf37", 0.30)
 
 func on_dash(sim) -> void:
+	if sim.hero_id == Id.ROSE:
+		for id in sim.WEAPON_IDS:
+			if sim.gear[id] and Heroes.Gear.has_tag(id,Heroes.Gear.Tag.MELEE):
+				sim.cds[id] = 0.0
+		for e in sim.enemies:
+			if e.life>0 and not e.converted and not e.undercover and sim.player.distance_to(e.pos)<=225:
+				e.fragile = maxf(e.fragile,2.0)
+		sim._fx("ring",sim.player,sim.player,225,"ff759c",0.32)
+		return
 	if sim.hero_id != Id.PILOT: return
 	for id in sim.WEAPON_IDS:
 		if sim.gear[id] > 0 and sim.cds[id] > 0.0 and Heroes.Gear.has_tag(id, Heroes.Gear.Tag.SUMMON):
@@ -88,6 +98,11 @@ func shoulder(sim, start: Vector2) -> void:
 
 func attack(sim) -> void:
 	sim.events.on_attack(sim)
+	if sim.hero_id == Id.MARSHAL:
+		marshal_hits += 1
+		if marshal_hits >= 14:
+			marshal_hits -= 14
+			sim.shield_charges = mini(sim.max_shield_charges(), sim.shield_charges + 1)
 	if sim.hero_id!=Id.ROCKER: return
 	beats += 1
 	if beats>=8:

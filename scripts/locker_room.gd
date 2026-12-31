@@ -4,6 +4,7 @@ const Heroes = preload("res://scripts/hero_catalog.gd")
 const Art = preload("res://scripts/chick_art.gd")
 const SetArt = preload("res://scripts/backstage_set.gd")
 const Id = Heroes.Id
+const Venues = preload("res://scripts/venues.gd")
 const BACK := Rect2(18,15,111,42)
 const DANGER_PREV := Rect2(943,551,44,40)
 const DANGER_NEXT := Rect2(1193,551,44,40)
@@ -12,12 +13,14 @@ const CHANGE := Rect2(833,610,176,56)
 const DARK := Color("311e36")
 const MILK := Color("fff4da")
 const POS := [
-	Vector2(410,377),Vector2(117,383),Vector2(733,153),
-	Vector2(449,197),Vector2(166,583),Vector2(185,190),
-	Vector2(489,570),Vector2(662,350),Vector2(777,592),
+	Vector2(264,376),Vector2(92,376),Vector2(733,180),
+	Vector2(360,182),Vector2(166,572),Vector2(175,182),
+	Vector2(368,572),Vector2(780,376),Vector2(777,572),Vector2(436,376),
+	Vector2(545,182),Vector2(608,376),Vector2(570,572),
 ]
 # Spatial order only. Save IDs and number keys keep their original meaning.
-const ORDER := [Id.FAN,Id.LEADER,Id.ROCKER, Id.FIGHTER,Id.TRAINEE,Id.STAGEHAND, Id.GRINDER,Id.PHOTOGRAPHER,Id.PILOT]
+const ORDER := [Id.FAN,Id.LEADER,Id.ALCHEMIST,Id.ROCKER, Id.FIGHTER,Id.TRAINEE,Id.ROSE,Id.DJ,Id.STAGEHAND, Id.GRINDER,Id.PHOTOGRAPHER,Id.MARSHAL,Id.PILOT]
+const KEYS := ["1","2","3","4","5","6","7","8","9","0","Z","X","C"]
 const FRAMES := 8
 var backdrop: Texture2D
 var seats := SpriteFrames.new()
@@ -43,6 +46,16 @@ func choose(i: int, t: float) -> void:
 	preview = -1
 
 func navigate(step: int, t: float) -> void:
+	if absi(step)==3:
+		# The middle row has an extra seat. Keep the original vertical lanes.
+		var lanes := [[Id.FAN,Id.FIGHTER,Id.GRINDER],[Id.LEADER,Id.TRAINEE,Id.PHOTOGRAPHER],[Id.ALCHEMIST,Id.ROSE,Id.MARSHAL],[Id.ROCKER,Id.STAGEHAND,Id.PILOT]]
+		if focused()==Id.DJ:
+			choose(Id.ALCHEMIST if step<0 else Id.MARSHAL,t)
+			return
+		for lane in lanes:
+			if focused() in lane:
+				choose(lane[posmod(lane.find(focused())+signi(step),3)],t)
+				return
 	choose(ORDER[posmod(ORDER.find(focused())+step,ORDER.size())],t)
 
 func at(p: Vector2) -> String:
@@ -81,6 +94,7 @@ func _brush(art: Art, a: float) -> String:
 	return art._group(brush,6*cos(a),6*sin(a))
 
 func _figure(art: Art, id: int, a: float, active: bool) -> String:
+	if id==Id.ROSE: return Art.Rose.figure(art,"signature" if active else "idle",a/TAU)
 	var swing := sin(a)
 	var amp := 1.5 if active else 1.0
 	var nod := swing*4*amp
@@ -179,7 +193,6 @@ func _actor(c, i: int, t: float) -> void:
 			if k==0 and c.fx_enabled: c.glint(p+Vector2(-13,-12),17,MILK,beat)
 		Id.FAN:
 			if active: c.heart(p+Vector2(61,-42+5*sin(beat)),true)
-	_nameplate(c,i,pos+Vector2(0,78),active)
 
 func _nameplate(c, i: int, p: Vector2, active: bool) -> void:
 	var locked: bool = not c.profile.is_hero_unlocked(i)
@@ -194,7 +207,7 @@ func _nameplate(c, i: int, p: Vector2, active: bool) -> void:
 		c.draw_arc(badge-Vector2(0,1),4,PI,TAU,12,ink,2,true)
 		c.rounded(Rect2(badge-Vector2(6,1),Vector2(12,8)),2,ink)
 	else:
-		c.word(str(i+1),badge,15,ink,0,true)
+		c.word(KEYS[i],badge,15,ink,0,true)
 	if chosen:
 		c.draw_circle(p+Vector2(67,-13),11,DARK,true,-1,true)
 		c.flat_line(p+Vector2(62,-13),p+Vector2(66,-9),3,c.MINT)
@@ -205,7 +218,8 @@ func _dossier(c, id: int) -> void:
 	var unlocked: bool = c.profile.is_hero_unlocked(id)
 	c.draw_rect(Rect2(900,0,380,720),DARK)
 	c.draw_rect(Rect2(900,0,4,720),Color("e19961"))
-	c.word("出战档案",Vector2(990,43),26,MILK)
+	c.word(Venues.NAMES[id],Vector2(998,26),23,Color(Venues.COLORS[id]))
+	c.word("击破%s · %s"%[Venues.SOFT[id],Venues.BONUS[id]],Vector2(998,57),14,MILK)
 	c.rounded(Rect2(920,85,340,438),22,Color("ac6359"))
 	c.rounded(Rect2(920,80,340,438),22,MILK)
 	var tone := Color(Heroes.Style.COLORS[id]).lerp(MILK,0.45)
@@ -242,14 +256,26 @@ func _dossier(c, id: int) -> void:
 	c.primary_button(GO,caption,c.hover=="action")
 	if not unlocked: c.word("持有 %d 金羽毛"%c.profile.feathers,Vector2(1090,705),15,MILK)
 
-func draw(c, t: float) -> void:
-	c.draw_texture_rect(backdrop,Rect2(0,0,900,720),false)
+func _header(c) -> void:
 	c._secondary(BACK,"back","返回首页",17)
 	c.word("后台更衣室",Vector2(448,41),32,Color("ffe399"),4)
+
+func draw_actors(c, t:float, with_ui:=false) -> void:
+	c.draw_texture_rect(backdrop,Rect2(0,0,900,720),false)
+	if with_ui: _header(c)
 	if c.fx_enabled:
 		for j in 15:
 			var a := t*0.8+j*4.13
 			var mote := Vector2(448+sin(j*2.31)*84+cos(a)*11,85+fposmod(j*91-t*16,230))
 			c.draw_circle(mote,1.6,Color(1,0.96,0.68,0.4+sin(a)*0.33),true,-1,true)
-	for i in ORDER: _actor(c,i,t)
+	for i in ORDER:
+		_actor(c,i,t)
+		if with_ui: _nameplate(c,i,POS[i]+Vector2(0,78),i==focused())
+
+func draw(c, t:float, actors_drawn:=false) -> void:
+	if not actors_drawn:
+		draw_actors(c,t,true)
+	else:
+		_header(c)
+		for i in ORDER: _nameplate(c,i,POS[i]+Vector2(0,78),i==focused())
 	_dossier(c,focused())

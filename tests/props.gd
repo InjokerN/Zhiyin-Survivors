@@ -24,7 +24,7 @@ func _initialize() -> void:
 			first.used = false
 		assert(distinct.size()>=2 and game.props.free_at(game.WORLD_CENTER,180))
 		patterns[game.props.items[0].pos] = true
-	assert(patterns.size()==100 and kinds.size()==7)
+	assert(patterns.size()==100 and kinds.size()==9)
 
 	var village := _with(0,[&"crate"])
 	assert(village.props.basketball_multiplier(village.WORLD_CENTER) == 1.0)
@@ -34,7 +34,9 @@ func _initialize() -> void:
 	var before_crate := crate.pos + Vector2(60,0)
 	assert(village.props.adjust_move(village,before_crate,crate.pos,0.1) == before_crate)
 	village.dash_left = 0.2
-	assert(village.props.adjust_move(village,before_crate,crate.pos,0.1) == crate.pos)
+	assert(village.props.adjust_move(village,before_crate,crate.pos,0.1) == before_crate)
+	assert(not crate.used and crate.target.life==crate.target.max_life-45)
+	village._apply_damage(crate.target,-1,crate.target.life,false,0.0,false)
 	assert(crate.used and village.drops.size() == 3)
 
 	var market := _with(5,[&"crate",&"truck"])
@@ -48,6 +50,8 @@ func _initialize() -> void:
 	assert(not market_crate.used)
 	shot.id = market.Item.BASKETBALL
 	assert(market.props.projectile_blocked(market,shot,market_crate.pos-Vector2(40,0),market_crate.pos+Vector2(40,0)))
+	assert(not market_crate.used and market_crate.target.life<market_crate.target.max_life)
+	market._apply_damage(market_crate.target,-1,market_crate.target.life,false,0.0,false)
 	assert(market_crate.used)
 
 	var carpet := _with(15,[&"barrier"])
@@ -58,7 +62,7 @@ func _initialize() -> void:
 
 	_test_undercover()
 	_test_cleanup()
-	print("PASS: props (100 seeded layouts, 7 prop types, crate break/truck/barrier, undercover hits/Pose/escape, cleanup)")
+	print("PASS: props (100 seeded layouts, 9 prop types, crate break/truck/barrier, undercover hits/Pose/escape, cleanup)")
 	quit(0)
 
 func _with(stage: int, required: Array) -> MatchSim:

@@ -68,7 +68,7 @@ func test() -> void:
 	court.transition = 0
 	tap(KEY_R)
 	assert(court.mode == court.Mode.PLAY and court.game.hp == 100 and court.game.score == 0)
-	court.game.xp=8
+	court.game.xp=12
 	court._tick(1.0/60,Vector2.ZERO,false)
 	assert(court.mode==court.Mode.TALENT and court.game.options.size()==3)
 	frozen=court.game.elapsed
@@ -166,9 +166,9 @@ func test() -> void:
 	court.shop_acc_page = 0
 	var action: String=court._button_at(court.owned_acc_rect(2).get_center())
 	court._activate(action)
-	assert(court.game.gear[6]==1 and court.notice.contains("返 10"))
+	assert(court.game.gear[6]==1 and court.notice.contains("返 12"))
 	court._activate(action)
-	assert(court.game.gear[6]==0 and court.game.money==110)
+	assert(court.game.gear[6]==0 and court.game.money==112)
 	for size in [16,17]:
 		for id in court.game.ACCESSORY_IDS:
 			var info: String = court.game.ITEM_INFO[id]

@@ -1,0 +1,181 @@
+Godot 4.8 stable / Windows x86_64 / v0.5.0 / 2026-12-29
+
+--- audit ---
+critical ranks=0 glasses=0 expected=0.05 measured=0.05141 hits=100000 critical hits=5141 mismatches=0
+critical ranks=1 glasses=0 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=0 glasses=1 expected=0.2 measured=0.20139 hits=100000 critical hits=20139 mismatches=0
+critical ranks=3 glasses=1 expected=0.65 measured=0.65186 hits=100000 critical hits=65186 mismatches=0
+racket 0 0 12 12 cos=0.5
+racket 1 0 12 12 cos=0.25881904510252
+racket 2 0 12 0 cos=0.0
+double shots basketball and shuttle over 10000 each [2899, 2996]
+Live cadence 36 configurations, maximum deviation in frames 1.0
+rush 189.999389648438
+red 0.34333333333333 moved 5.20928955078125
+stage 1 heals 0 shopping false
+AUDIT checks=2598 failures=0
+
+--- armory ---
+ARMORY checks=318 failed=0
+
+--- enemies ---
+FOES checks=223 failed=0
+
+--- elites ---
+ELITES checks=19 failed=0
+
+--- rules ---
+PASS: 3 schedules, inventory limits, sale value, healing, fractional bonus, 1350 card rolls, XP, drops, stage sweep, deflection, bounce
+
+--- controls ---
+OK: controls, dash, pause, resume, defeat, restart, upgrade freeze, shop, sale, loadout, victory, mute, critical audio
+
+--- evolution ---
+PASS: evolution requirements, slot and gold accounting, sale lock, stage persistence, golden hit order, criticals, damage cap and deadline
+
+--- recipes ---
+黄金篮球 seed=2 balances=[45, 131] won=true kills=530
+雷霆羽球 seed=2 balances=[45, 113] won=false kills=337
+风火轮 seed=2 balances=[45, 98] won=true kills=538
+绝对防御 seed=2 balances=[45, 103] won=true kills=541
+全场沸腾 seed=2 balances=[45, 106] won=true kills=530
+地狱炸鸡 seed=2 balances=[45, 103] won=true kills=522
+无人机编队 seed=2 balances=[45, 109] won=true kills=523
+雷鸣重炮 seed=2 balances=[45, 112] won=true kills=543
+流星倒钩 seed=2 balances=[45, 104] won=true kills=525
+狂野独奏 seed=2 balances=[45, 107] won=true kills=526
+极地冰沙 seed=2 balances=[45, 107] won=true kills=541
+点石成金 seed=2 balances=[45, 109] won=true kills=543
+ROUTES reached=12 wins=11
+
+--- guard ---
+GUARD checks=84 failures=0
+
+--- feedback ---
+1000 first hits normal KO=473 normal surviving=482 crit=45 missing labels=0
+PASS: signal text, normal/crit lethal and surviving, pickups, stacked damage, growth, gear, stats
+
+--- enemy_preview ---
+PASS: lineup, split, 30s wave rendering
+
+--- gold ---
+Shop 1 earned=45 balance=45 hp=3
+Shop 2 earned=122 balance=131 hp=3
+Result: shops=2 won=true stage=2 score=530 hp=3 evolved hits=true
+PASS: natural income, shop, cancellation, fusion, bound ingredient, evolved combat, victory and restart
+
+--- thunder ---
+Shop 1 earned=45 balance=45 hp=3
+Shop 2 earned=106 balance=113 hp=3
+Result: shops=2 won=true stage=2 score=531 hp=2 evolved hits=true
+PASS: natural income, shop, cancellation, fusion, bound ingredient, evolved combat, victory and restart
+
+--- animation ---
+ball 1 unique frames of 1
+bomb_chase 12 unique frames of 12
+bomb_pop 6 unique frames of 6
+captain_chase 12 unique frames of 12
+captain_pop 6 unique frames of 6
+chase 12 unique frames of 12
+chick_chase 12 unique frames of 12
+chick_pop 6 unique frames of 6
+dash 6 unique frames of 6
+follow 12 unique frames of 12
+gather 12 unique frames of 12
+golden_ball 1 unique frames of 1
+guard 12 unique frames of 12
+guard_cap 1 unique frames of 1
+hurt 7 unique frames of 7
+idle 20 unique frames of 20
+item1 1 unique frames of 1
+item10 1 unique frames of 1
+item11 1 unique frames of 1
+item12 1 unique frames of 1
+item13 1 unique frames of 1
+item14 1 unique frames of 1
+item15 1 unique frames of 1
+item16 1 unique frames of 1
+item17 1 unique frames of 1
+item18 1 unique frames of 1
+item19 1 unique frames of 1
+item2 1 unique frames of 1
+item20 1 unique frames of 1
+item21 1 unique frames of 1
+item22 1 unique frames of 1
+item23 1 unique frames of 1
+item24 1 unique frames of 1
+item25 1 unique frames of 1
+item26 1 unique frames of 1
+item27 1 unique frames of 1
+item28 1 unique frames of 1
+item29 1 unique frames of 1
+item3 1 unique frames of 1
+item30 1 unique frames of 1
+item31 1 unique frames of 1
+item32 1 unique frames of 1
+item33 1 unique frames of 1
+item34 1 unique frames of 1
+item35 1 unique frames of 1
+item36 1 unique frames of 1
+item37 1 unique frames of 1
+item38 1 unique frames of 1
+item4 1 unique frames of 1
+item5 1 unique frames of 1
+item6 1 unique frames of 1
+item7 1 unique frames of 1
+item8 1 unique frames of 1
+item9 1 unique frames of 1
+keeper 12 unique frames of 12
+magnet_chase 12 unique frames of 12
+magnet_pop 6 unique frames of 6
+medic_chase 12 unique frames of 12
+medic_pop 6 unique frames of 6
+menu 12 unique frames of 12
+ninja_chase 12 unique frames of 12
+ninja_pop 6 unique frames of 6
+ninja_rush 8 unique frames of 8
+ninja_warn 9 unique frames of 9
+pan_chase 12 unique frames of 12
+pan_pop 6 unique frames of 6
+pan_rush 8 unique frames of 8
+pan_warn 9 unique frames of 9
+pea_chase 12 unique frames of 12
+pea_pop 6 unique frames of 6
+pea_rush 8 unique frames of 8
+pea_warn 9 unique frames of 9
+pop 6 unique frames of 6
+red_chase 12 unique frames of 12
+red_pop 6 unique frames of 6
+red_rush 8 unique frames of 8
+red_warn 9 unique frames of 9
+release 12 unique frames of 12
+run 12 unique frames of 12
+rush 8 unique frames of 8
+shield_chase 12 unique frames of 12
+shield_pop 6 unique frames of 6
+shooter_chase 12 unique frames of 12
+shooter_pop 6 unique frames of 6
+split_chase 12 unique frames of 12
+split_pop 6 unique frames of 6
+stand_shot 6 unique frames of 6
+warn 9 unique frames of 9
+Total: 483
+
+--- art ---
+
+--- export ---
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+
+--- sim ---
+idle n=3 hz=60 seeds=0 pass=[3, 0, 0] hp=[5.0, 0.0, 0.0] corn=[44.0, 0.0, 0.0] level=[5.0, 0.0, 0.0] kills=[102.7, 0.0, 0.0] damage=[5400, 161, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=1215 crits=176 ko=[397, 138, 33, 11, 15, 35, 4, 6, 0, 6, 2, 0, 18, 0] singles=[57, 131, 0, 5, 0, 5, 1, 1, 0, 0, 1, 0, 18, 0]
+random n=3 hz=60 seeds=0 pass=[3, 2, 0] hp=[4.3, 3.5, 0.0] corn=[42.3, 95.0, 0.0] level=[5.0, 8.0, 0.0] kills=[97.3, 243.5, 0.0] damage=[7393, 0, 3420, 321, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=1962 crits=98 ko=[476, 195, 68, 32, 26, 49, 8, 13, 7, 10, 12, 4, 39, 0] singles=[27, 140, 0, 0, 0, 17, 0, 0, 2, 0, 0, 0, 39, 0]
+orbit n=3 hz=60 seeds=0 pass=[3, 3, 1] hp=[4.3, 4.0, 4.0] corn=[44.3, 97.7, 219.0] level=[5.0, 8.0, 10.0] kills=[104.3, 256.3, 539.0] damage=[10837, 1019, 4816, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=2515 crits=208 ko=[607, 261, 95, 52, 38, 60, 15, 26, 17, 16, 22, 8, 78, 1] singles=[68, 224, 0, 2, 0, 26, 2, 0, 6, 4, 5, 0, 78, 0]
+ranged n=3 hz=60 seeds=0 pass=[3, 3, 1] hp=[4.3, 3.7, 2.0] corn=[43.7, 101.3, 219.0] level=[5.0, 8.0, 10.0] kills=[103.0, 258.0, 524.0] damage=[12283, 153, 7142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=2629 crits=703 ko=[643, 279, 113, 67, 44, 64, 16, 28, 22, 19, 26, 10, 84, 2] singles=[182, 206, 4, 15, 1, 28, 1, 6, 13, 3, 10, 4, 84, 0]
+melee n=3 hz=60 seeds=0 pass=[3, 3, 1] hp=[4.0, 2.7, 6.0] corn=[43.3, 93.3, 199.0] level=[5.0, 8.0, 10.0] kills=[100.7, 247.7, 531.0] damage=[8146, 2427, 0, 5643, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=3726 crits=369 ko=[585, 258, 93, 48, 38, 61, 13, 24, 17, 15, 20, 8, 72, 1] singles=[23, 91, 0, 0, 0, 7, 0, 0, 2, 0, 0, 0, 62, 0]
+wealth n=3 hz=60 seeds=0 pass=[3, 2, 1] hp=[4.7, 4.5, 6.0] corn=[44.0, 128.0, 279.0] level=[5.0, 8.0, 10.0] kills=[103.7, 262.0, 531.0] damage=[13454, 0, 3329, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=2077 crits=721 ko=[588, 250, 94, 55, 38, 56, 14, 24, 17, 16, 21, 8, 72, 2] singles=[196, 239, 0, 27, 0, 27, 4, 11, 14, 8, 11, 6, 72, 0]
+dodge n=3 hz=60 seeds=0 pass=[3, 1, 0] hp=[4.0, 5.0, 0.0] corn=[42.3, 98.0, 0.0] level=[5.0, 8.0, 0.0] kills=[98.0, 248.0, 0.0] damage=[7153, 1200, 994, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hits=1974 crits=112 ko=[444, 170, 53, 23, 21, 39, 6, 12, 6, 7, 9, 3, 36, 0] singles=[16, 73, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 36, 0]
+
+Windows Desktop embedded PCK, 106465048 bytes. Startup --rendering-driver opengl3_angle --audio-driver Dummy --quit-after 120, exit 0.

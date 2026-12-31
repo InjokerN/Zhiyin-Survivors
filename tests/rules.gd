@@ -22,7 +22,7 @@ func _initialize() -> void:
 	assert(not g.sell(0))
 	assert(g.buy(1) and g.buy(1) and g.buy(1) and not g.buy(1))
 	assert(g.buy(2) and g.buy(10) and not g.buy(3))
-	assert(not g.can_sell(0) and g.refund(1)==31)
+	assert(not g.can_sell(0) and g.refund(1)==38)
 	assert(g.sell(1) and g.buy(3))
 	g.configure_slots(4, 4)
 	assert(g.buy(4) and g.buy(6) and g.buy(23) and g.buy(24) and not g.buy(5))
@@ -36,7 +36,7 @@ func _initialize() -> void:
 	assert(g.money==before+9)
 	for n in 150:
 		var test:=MatchSim.new(n)
-		test.xp=500
+		test.xp=750
 		test.roll()
 		for j in 9:
 			var cards:=test.options

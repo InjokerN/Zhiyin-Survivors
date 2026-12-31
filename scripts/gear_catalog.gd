@@ -158,6 +158,122 @@ enum Item {
 	SHIELD_GENERATOR = 162,
 	CRIT_VAMP = 163,
 	THORNS_BADGE = 164,
+	BATON = 165,
+	CUE = 166,
+	SNOWGLOBE = 167,
+	FIRECRACKER = 168,
+	CONDUCTOR = 169,
+	VACUUM = 170,
+	STAMP = 171,
+	KITE = 172,
+	RAIL = 173,
+	CYMBAL = 174,
+	LANTERN = 175,
+	POLE = 176,
+	PRISM_LIGHT = 177,
+	TICKER = 178,
+	ANCHOR = 179,
+	FAN_MAIL = 180,
+	RIBBON = 181,
+	LIGHTNING = 182,
+	PALM = 183,
+	ZOOM = 184,
+	SODA = 185,
+	WICK = 186,
+	SHEET = 187,
+	BROOM = 188,
+	STUB = 189,
+	SPOOL = 190,
+	SKI = 191,
+	MUFF = 192,
+	OIL = 193,
+	SPRINT = 194,
+	FILTER = 195,
+	BELL = 196,
+	CHAIN_LOCK = 197,
+	SEAL = 198,
+	SILK = 199,
+	ROD = 200,
+	CUSHION = 201,
+	TIMER = 202,
+	COMPASS = 203,
+	RUSH_PASS = 204,
+	WRAP = 205,
+	SPIKE = 206,
+	LIGHTBOX = 207,
+	AMMO = 208,
+	WHISTLE = 209,
+	RESERVE = 210,
+	TRAINER = 211,
+	FAN_BOOK = 212,
+	CROWN = 213,
+	ROSE_SHEARS = 214,
+	LACE_CUFF = 215,
+	HOTPOT_LADLE = 216,
+	DJ_TURNTABLE = 217,
+	PATROL_BEACON = 218,
+	BAMBOO_CLAPPER = 219,
+	DUMBBELL_TOSS = 220,
+	STAMP_ROLLER = 221,
+	COIN_FOUNTAIN = 222,
+	CHEER_POM = 223,
+	FROST_FAN = 224,
+	FLAME_YO_YO = 225,
+	BASS_CANNON = 226,
+	DRONE_CAMERA = 227,
+	TALLOW_BRICK = 228,
+	GOLD_STYLUS = 229,
+	HOLO_BADGE = 230,
+	RED_TASSEL = 231,
+	CHALK_BAG = 232,
+	INK_PAD = 233,
+	GOLDEN_TOKEN = 234,
+	GLITTER_TAPE = 235,
+	JADE_PENDANT = 236,
+	BEARING_OIL = 237,
+	SUBWOOFER_COIL = 238,
+	GIMBAL_GYRO = 239,
+	LASER_HARP = 240,
+	SPICY_SKEWER = 241,
+	SHIELD_BOOMERANG = 242,
+	BUBBLE_TEA_GUN = 243,
+	GONG_HAMMER = 244,
+	NEON_SIGN = 245,
+	PAPER_CRANE = 246,
+	GAVEL_DRONE = 247,
+	SPARKLER_WAND = 248,
+	TRAFFIC_CONE_LAUNCHER = 249,
+	FEATHER_DUSTER = 250,
+	HYPE_MEGAPHONE = 251,
+	CRYSTAL_PICK = 252,
+	CUMIN_JAR = 253,
+	TITAN_RIVET = 254,
+	TAPIOCA_SCOOP = 255,
+	BRASS_RESONATOR = 256,
+	TRANSFORMER_BOX = 257,
+	ORIGAMI_FOIL = 258,
+	CASE_FOLDER = 259,
+	MAGNESIUM_WIRE = 260,
+	REFLECTIVE_TAPE = 261,
+	CHILI_ESSENCE = 262,
+	FROST_PRISM = 263,
+	BRAWLER_BELT = 264,
+	HAWKEYE_VISOR = 265,
+	DRONE_DOCK = 266,
+	FEATHER_CLOAK = 267,
+	SPIKED_PAULDRON = 268,
+	HYPE_CONTRACT = 269,
+	ENCORE_TICKET = 270,
+	MAGNETIC_BADGE = 271,
+	GOLD_ABACUS_RING = 272,
+	COUPON_CLIPPER = 273,
+	SPOTLIGHT_PRISM = 274,
+	RHYTHM_GLOVE = 275,
+	EXEC_GAVEL_PIN = 276,
+	AEGIS_BUCKLE = 277,
+	ICE_FIRE_FLASK = 278,
+	FAN_MEGAPHONE = 279,
+	SPRINT_ANKLET = 280,
 }
 enum Talent {
 	POWER = 0, HASTE = 1, SPEED = 2, HEART = 3, PICKUP = 4, DASH = 5,
@@ -178,6 +294,12 @@ enum Talent {
 	VAMP_RHYTHM = 72, THORNS_ARMOR = 73, CRIT_FRENZY = 74, GOLD_RUSH = 75, QUICK_DRAW = 76,
 	SPOT_MONARCH = 77, POSE_SUPREME = 78, ELITE_BREAKER = 79, CONVERT_PRO = 80, RELIC_AFFINITY = 81,
 	SHIELD_MASTER = 82, TITAN_BLOW = 83, BLOOD_FURY = 84, SCOUT_EYE = 85,
+	SCORCH_PRO = 86, SHATTER_ICE = 87, BERSERK_SWING = 88, EAGLE_EYE = 89, SWARM_NODE = 90,
+	AEGIS_THORN = 91, SPOT_BOOST = 92, POSE_FLUX = 93, PHANTOM_STEP = 94, CORN_SAVVY = 95,
+	FLAME_CORE = 96, FROST_SHARD = 97, TITAN_GRIP = 98, SNIPER_DRILL = 99, DRONE_TUNE = 100,
+	BULWARK_PIN = 101, HYPE_SURGE = 102, ENCORE_BEAT = 103, AGILE_STRIDE = 104, COUPON_MIND = 105,
+	EXEC_EDGE = 106, FAN_CHORUS = 107, DUAL_FLASK = 108, IRON_DODGE = 109, LUCKY_DEAL = 110,
+	GRAND_FINALE = 111,
 }
 
 const WEAPON_IDS := [Item.BASKETBALL, Item.PADDLE, Item.SHUTTLECOCK, Item.HOOP,
@@ -187,7 +309,10 @@ const WEAPON_IDS := [Item.BASKETBALL, Item.PADDLE, Item.SHUTTLECOCK, Item.HOOP,
 	Item.CHAIN_WHIP, Item.CORN_CANNON, Item.ORBIT_MIC, Item.METEOR_BALL, Item.MIRROR_SHARD, Item.VAMP_CHORD,
 	Item.STAR_DISC, Item.SYNTH_DECK, Item.AXE_GUITAR, Item.CORN_SMG, Item.FROST_BEAM, Item.DRONE_SWARM, Item.FLAME_STEP, Item.LAW_CANNON,
 	Item.BASKET_SNIPER, Item.MIC_FLAIL, Item.FAN_GLIDER, Item.HOT_WOK, Item.GAVEL_SLAM, Item.DISCO_ORB, Item.CORN_MORTAR, Item.FROST_DISC, Item.SPOTLIGHT_BEAM, Item.CHEER_HORN,
-	Item.BARRAGE_KEYBOARD, Item.FIRE_HOOP, Item.GOLD_ABACUS, Item.TWIN_FANS, Item.TAPE_WHIP, Item.PEPPER_SPRAY, Item.MINI_STAGE, Item.IRON_SHOULDER, Item.VIRAL_ROCKET, Item.TRUTH_SCROLL]
+	Item.BARRAGE_KEYBOARD, Item.FIRE_HOOP, Item.GOLD_ABACUS, Item.TWIN_FANS, Item.TAPE_WHIP, Item.PEPPER_SPRAY, Item.MINI_STAGE, Item.IRON_SHOULDER, Item.VIRAL_ROCKET, Item.TRUTH_SCROLL,
+	Item.BATON, Item.CUE, Item.SNOWGLOBE, Item.FIRECRACKER, Item.CONDUCTOR, Item.VACUUM, Item.STAMP, Item.KITE, Item.RAIL, Item.CYMBAL, Item.LANTERN, Item.POLE, Item.PRISM_LIGHT, Item.TICKER, Item.ANCHOR, Item.FAN_MAIL, Item.RIBBON, Item.LIGHTNING, Item.ROSE_SHEARS,
+	Item.HOTPOT_LADLE, Item.DJ_TURNTABLE, Item.PATROL_BEACON, Item.BAMBOO_CLAPPER, Item.DUMBBELL_TOSS, Item.STAMP_ROLLER, Item.COIN_FOUNTAIN, Item.CHEER_POM, Item.FROST_FAN, Item.FLAME_YO_YO, Item.BASS_CANNON, Item.DRONE_CAMERA,
+	Item.LASER_HARP, Item.SPICY_SKEWER, Item.SHIELD_BOOMERANG, Item.BUBBLE_TEA_GUN, Item.GONG_HAMMER, Item.NEON_SIGN, Item.PAPER_CRANE, Item.GAVEL_DRONE, Item.SPARKLER_WAND, Item.TRAFFIC_CONE_LAUNCHER, Item.FEATHER_DUSTER, Item.HYPE_MEGAPHONE]
 const ACCESSORY_IDS := [Item.SUNGLASSES, Item.SNEAKERS, Item.NECKLACE,
 	Item.FANG, Item.BAND, Item.AMP, Item.CLOVER, Item.REVIVE, Item.FIRE, Item.ICE, Item.SPRING, Item.BATTERY, Item.MINI, Item.CONTRACT, Item.GLASS, Item.WALLET, Item.BOMB, Item.CHILI, Item.GLOVE, Item.MAGNET, Item.TELESCOPE, Item.SELFIE_POLE,
 	Item.HOURGLASS, Item.HYPE_BODY, Item.BADGE, Item.LIGHTBOARD,
@@ -199,7 +324,12 @@ const ACCESSORY_IDS := [Item.SUNGLASSES, Item.SNEAKERS, Item.NECKLACE,
 	Item.HEAVY_IRON_BALL, Item.STAGE_EARPIECE, Item.GLASS_CANNON_MIC, Item.SNIPER_MONO, Item.FRAGILE_FINGERS, Item.FAN_CONTRACT, Item.REMOTE_CONCERT, Item.SPICY_HOTPOT, Item.IRON_WILL, Item.HEAVY_ARMOR_VEST,
 	Item.TURTLE_SHELL, Item.CRYOGENIC_GEL, Item.GOLDEN_PIGGY, Item.GREED_LEDGER, Item.TAX_AUDITOR, Item.SPOTLIGHT_EGO, Item.UNDERGROUND_PASS, Item.MEGAPHONE_OVERLOAD, Item.BLAZE_SHOES, Item.CAFFEINE_SHOT,
 	Item.VELVET_ROPE, Item.LAW_BOOKS, Item.SECOND_HAND_BAG, Item.BLOOD_OVERTIME, Item.WRIST_WEIGHT, Item.BOXING_WRAP, Item.LASER_SIGHT, Item.STAGE_DIRECTOR, Item.DEMOLITION_BELT, Item.RHYTHM_DRUMSTICK,
-	Item.BOUNTY_MEDAL, Item.SHIELD_GENERATOR, Item.CRIT_VAMP, Item.THORNS_BADGE]
+	Item.BOUNTY_MEDAL, Item.SHIELD_GENERATOR, Item.CRIT_VAMP, Item.THORNS_BADGE,
+	Item.PALM, Item.ZOOM, Item.SODA, Item.WICK, Item.SHEET, Item.BROOM, Item.STUB, Item.SPOOL, Item.SKI, Item.MUFF, Item.OIL, Item.SPRINT, Item.FILTER, Item.BELL, Item.CHAIN_LOCK, Item.SEAL, Item.SILK, Item.ROD, Item.CUSHION, Item.TIMER, Item.COMPASS, Item.RUSH_PASS, Item.WRAP, Item.SPIKE, Item.LIGHTBOX, Item.AMMO, Item.WHISTLE, Item.RESERVE, Item.TRAINER, Item.FAN_BOOK, Item.CROWN, Item.LACE_CUFF,
+	Item.TALLOW_BRICK, Item.GOLD_STYLUS, Item.HOLO_BADGE, Item.RED_TASSEL, Item.CHALK_BAG, Item.INK_PAD, Item.GOLDEN_TOKEN, Item.GLITTER_TAPE, Item.JADE_PENDANT, Item.BEARING_OIL, Item.SUBWOOFER_COIL, Item.GIMBAL_GYRO,
+	Item.CRYSTAL_PICK, Item.CUMIN_JAR, Item.TITAN_RIVET, Item.TAPIOCA_SCOOP, Item.BRASS_RESONATOR, Item.TRANSFORMER_BOX, Item.ORIGAMI_FOIL, Item.CASE_FOLDER, Item.MAGNESIUM_WIRE, Item.REFLECTIVE_TAPE,
+	Item.CHILI_ESSENCE, Item.FROST_PRISM, Item.BRAWLER_BELT, Item.HAWKEYE_VISOR, Item.DRONE_DOCK, Item.FEATHER_CLOAK, Item.SPIKED_PAULDRON, Item.HYPE_CONTRACT, Item.ENCORE_TICKET, Item.MAGNETIC_BADGE,
+	Item.GOLD_ABACUS_RING, Item.COUPON_CLIPPER, Item.SPOTLIGHT_PRISM, Item.RHYTHM_GLOVE, Item.EXEC_GAVEL_PIN, Item.AEGIS_BUCKLE, Item.ICE_FIRE_FLASK, Item.FAN_MEGAPHONE, Item.SPRINT_ANKLET]
 const TRADEOFF_ACCESSORIES := [
 	Item.CONTRACT, Item.GLASS, Item.WALLET, Item.PADDED_OVERALLS, Item.GOLDEN_BELL,
 	Item.HEAVY_IRON_BALL, Item.STAGE_EARPIECE, Item.GLASS_CANNON_MIC, Item.SNIPER_MONO, Item.FRAGILE_FINGERS,
@@ -208,6 +338,7 @@ const TRADEOFF_ACCESSORIES := [
 	Item.SPOTLIGHT_EGO, Item.UNDERGROUND_PASS, Item.MEGAPHONE_OVERLOAD, Item.BLAZE_SHOES, Item.CAFFEINE_SHOT,
 	Item.VELVET_ROPE, Item.LAW_BOOKS, Item.SECOND_HAND_BAG, Item.BLOOD_OVERTIME, Item.WRIST_WEIGHT,
 	Item.BOXING_WRAP, Item.LASER_SIGHT, Item.STAGE_DIRECTOR, Item.DEMOLITION_BELT,
+	Item.CHILI_ESSENCE, Item.FROST_PRISM, Item.BRAWLER_BELT, Item.HAWKEYE_VISOR, Item.DRONE_DOCK, Item.FEATHER_CLOAK, Item.HYPE_CONTRACT,
 ]
 const PAGES := [
 	[0,1,2,3,4,5,6],
@@ -233,6 +364,22 @@ const PAGES := [
 	[143,144,145,146,147,148,149,150],
 	[151,152,153,154,155,156,157,158],
 	[159,160,161,162,163,164],
+	[165,166,167,168,169,170,171],
+	[172,173,174,175,176,177,178],
+	[179,180,181,182,183,184,185],
+	[186,187,188,189,190,191,192],
+	[193,194,195,196,197,198,199],
+	[200,201,202,203,204,205,206],
+	[207,208,209,210,211,212,213],
+	[Item.ROSE_SHEARS,Item.LACE_CUFF],
+	[216,217,218,219,220,221,222,223],
+	[224,225,226,227,228,229,230,231],
+	[232,233,234,235,236,237,238,239],
+	[240,241,242,243,244,245,246,247],
+	[248,249,250,251,252,253,254],
+	[255,256,257,258,259,260,261],
+	[262,263,264,265,266,267,268,269],
+	[270,271,272,273,274,275,276,277,278,279,280],
 ]
 const SHOP_IDS := WEAPON_IDS + ACCESSORY_IDS
 const WEAPON_SLOTS := 4
@@ -289,6 +436,47 @@ const RECIPES := {
 	127: [137, "顶流巡演大舞台", "超大舞台高频音浪清场，每次脉动回 2 血"],
 	128: [140, "不动如山铁壁靠", "保留防爆甲的 9 点防御，防御转伤翻倍，命中有概率叠盾"],
 	130: [152, "全网终极真相卷", "超宽全屏清弹长卷轴，强晕沿途精英"],
+	Item.BATON: [Item.PALM, "全垒接力棒", "变为全周挥击，追加完整一击"],
+	Item.CUE: [Item.ZOOM, "全景导播台", "扩宽射线，易伤时间翻倍"],
+	Item.SNOWGLOBE: [Item.SODA, "零下应援城", "扩大冻区并追加一轮冰震"],
+	Item.FIRECRACKER: [Item.WICK, "烟花不散场", "向两翼追加两次小爆炸"],
+	Item.CONDUCTOR: [Item.SHEET, "千人交响团", "接力七敌，每跳递增伤害"],
+	Item.VACUUM: [Item.BROOM, "龙卷清场机", "牵引翻倍并追加近身震荡"],
+	Item.STAMP: [Item.STUB, "黄金剪票口", "斩杀线升至七成，击杀掉玉米"],
+	Item.KITE: [Item.SPOOL, "星河风筝阵", "四鸢俯冲，单目标可重复命中"],
+	Item.RAIL: [Item.SKI, "冰封十字路", "追加纵线，交点受到两次打击"],
+	Item.CYMBAL: [Item.MUFF, "破音大合钹", "清弹半径扩大，清弹后必暴"],
+	Item.LANTERN: [Item.OIL, "不夜花灯阵", "灯火由两盏增至四盏并点燃"],
+	Item.POLE: [Item.SPRINT, "金牌撑杆", "强推沿线敌人，末端必暴"],
+	Item.PRISM_LIGHT: [Item.FILTER, "万花筒舞灯", "五束彩光，外侧两束冻结"],
+	Item.TICKER: [Item.BELL, "涨停大荧幕", "每档增伤两成，同时攻击两敌"],
+	Item.ANCHOR: [Item.CHAIN_LOCK, "闭幕重锤", "震区扩大并对精英和首领加倍"],
+	Item.FAN_MAIL: [Item.SEAL, "满场情书", "四封信，转粉概率翻倍"],
+	Item.RIBBON: [Item.SILK, "彩虹体操带", "追加两侧抽击，扩大扇面"],
+	Item.LIGHTNING: [Item.ROD, "九霄雷暴", "雷击溅射，主目标必暴"],
+	Item.ROSE_SHEARS: [Item.LACE_CUFF, "绯红花葬", "十字剪击变为八向，内圈必定暴击"],
+	Item.HOTPOT_LADLE: [Item.TALLOW_BRICK, "九宫沸腾锅", "全周爆沸红油并扩大双倍火区"],
+	Item.DJ_TURNTABLE: [Item.GOLD_STYLUS, "百大鬼畜台", "双碟交叉回旋并引爆全频易伤音浪"],
+	Item.PATROL_BEACON: [Item.HOLO_BADGE, "天网反黑阵", "三目标激光封锁网并附带短暂眩晕"],
+	Item.BAMBOO_CLAPPER: [Item.RED_TASSEL, "曲艺满堂彩", "四连发穿透快板声波，末击必暴"],
+	Item.DUMBBELL_TOSS: [Item.CHALK_BAG, "千斤破地锤", "震区扩大并在落点追加余震眩晕"],
+	Item.STAMP_ROLLER: [Item.INK_PAD, "万钧封号碾", "前后双向宽幅盖章，易伤时间翻倍"],
+	Item.COIN_FOUNTAIN: [Item.GOLDEN_TOKEN, "百亿补贴雨", "齐射五束金豆，击杀有概率掉玉米"],
+	Item.CHEER_POM: [Item.GLITTER_TAPE, "星海啦啦阵", "全周清弹花球风暴，转粉率翻倍"],
+	Item.FROST_FAN: [Item.JADE_PENDANT, "千里冰封扇", "宽幅全扇面冻结并追加冰晶碎裂一击"],
+	Item.FLAME_YO_YO: [Item.BEARING_OIL, "火轮天外天", "双火轮交叉往返并在折返点爆燃"],
+	Item.BASS_CANNON: [Item.SUBWOOFER_COIL, "震天动地炮", "主爆后向外扩散二段重低音环"],
+	Item.DRONE_CAMERA: [Item.GIMBAL_GYRO, "全域航拍群", "四机位集火齐射，对高血目标暴击率提升"],
+	Item.LASER_HARP: [Item.CRYSTAL_PICK, "天籁极光琴", "七弦宽幅极光切割，暴击附加减速"],
+	Item.SPICY_SKEWER: [Item.CUMIN_JAR, "十串连环火", "三签扇形穿透，延长灼烧"],
+	Item.SHIELD_BOOMERANG: [Item.TITAN_RIVET, "不破神盾轮", "双飞盾大范围清弹并追加二段震击"],
+	Item.BUBBLE_TEA_GUN: [Item.TAPIOCA_SCOOP, "满杯暴风雪", "爆开冰镇珍珠雨冻结中心普通敌人"],
+	Item.GONG_HAMMER: [Item.BRASS_RESONATOR, "惊雷震山锣", "全周双段巨震，对精英与首领增伤"],
+	Item.NEON_SIGN: [Item.TRANSFORMER_BOX, "不夜城天幕", "连环双招牌轰落，高热度下附加暴击"],
+	Item.PAPER_CRANE: [Item.ORIGAMI_FOIL, "万鹤朝宗阵", "五鹤齐飞穿透并提高回血概率"],
+	Item.GAVEL_DRONE: [Item.CASE_FOLDER, "最高裁决庭", "双法槌连环轰击并附加易伤"],
+	Item.SPARKLER_WAND: [Item.MAGNESIUM_WIRE, "银河星火杖", "六道星火连射并在命中处爆出火花"],
+	Item.TRAFFIC_CONE_LAUNCHER: [Item.REFLECTIVE_TAPE, "钢铁封锁线", "多点连线爆破封锁带并短暂眩晕小怪"],
 }
 const PROJECTILE_SPEED := {Item.BASKETBALL: 735.0, Item.SHUTTLECOCK: 920.0, 10:330.0, 11:590.0, 13:550.0, 20:810.0, 21:720.0, Item.REPORT: 880.0, Item.BOOMERANG: 640.0, Item.VIP_CARD: 820.0, Item.FAN_TURRET: 790.0, Item.MIRROR_SHARD: 860.0, Item.STAR_DISC: 840.0, Item.CORN_SMG: 890.0, Item.DRONE_SWARM: 760.0, Item.LAW_CANNON: 680.0, Item.BASKET_SNIPER: 1080.0, Item.FAN_GLIDER: 720.0, Item.CORN_MORTAR: 620.0, Item.FROST_DISC: 810.0, Item.BARRAGE_KEYBOARD: 940.0, Item.GOLD_ABACUS: 800.0, Item.VIRAL_ROCKET: 740.0, Item.TRUTH_SCROLL: 660.0}
 const PROJECTILE_RADIUS := {Item.BASKETBALL: 16.0, Item.SHUTTLECOCK: 11.0, 10:25.0, 11:18.0, 13:17.0, 20:8.0, 21:10.0, Item.REPORT: 12.0, Item.BOOMERANG: 18.0, Item.VIP_CARD: 13.0, Item.FAN_TURRET: 9.0, Item.MIRROR_SHARD: 13.0, Item.STAR_DISC: 14.0, Item.CORN_SMG: 10.0, Item.DRONE_SWARM: 11.0, Item.LAW_CANNON: 19.0, Item.BASKET_SNIPER: 14.0, Item.FAN_GLIDER: 13.0, Item.CORN_MORTAR: 20.0, Item.FROST_DISC: 15.0, Item.BARRAGE_KEYBOARD: 10.0, Item.GOLD_ABACUS: 13.0, Item.VIRAL_ROCKET: 15.0, Item.TRUTH_SCROLL: 24.0}
@@ -462,7 +650,123 @@ const NAMES := [
 	"顶流悬赏勋章", # 161
 	"应援力场发生器", # 162
 	"暴击回血耳机", # 163
-	"反伤刺猬徽章", # 164
+	"反伤刺猬徽章", # 164,
+	"接力短棒", # 165
+	"导播指针", # 166
+	"雪景水晶球", # 167
+	"开场礼炮", # 168
+	"指挥棒", # 169
+	"舞台吸尘器", # 170
+	"查票钳", # 171
+	"纸鸢小队", # 172
+	"冰场界线", # 173
+	"铜钹对拍", # 174
+	"走马灯", # 175
+	"撑杆跳杆", # 176
+	"三棱舞灯", # 177
+	"行情滚屏", # 178
+	"落幕铁锚", # 179
+	"应援信封", # 180
+	"彩带长绸", # 181
+	"引雷天线", # 182
+	"防滑掌粉", # 183
+	"取景框", # 184
+	"冰镇汽水", # 185
+	"焰火引线", # 186
+	"手写总谱", # 187
+	"清场刷", # 188
+	"连号票根", # 189
+	"风筝线轴", # 190
+	"雪地钉鞋", # 191
+	"消音耳罩", # 192
+	"灯芯油", # 193
+	"助跑鞋", # 194
+	"镜头滤片", # 195
+	"开市铃", # 196
+	"舞台锚链", # 197
+	"蜡封爱心", # 198
+	"流苏发带", # 199
+	"避雷夹", # 200
+	"落地软垫", # 201
+	"候场秒表", # 202
+	"巡演罗盘", # 203
+	"速通腕带", # 204
+	"轻羽披肩", # 205
+	"铆钉护肘", # 206
+	"灯箱广告", # 207
+	"备用弹匣", # 208
+	"节拍口哨", # 209
+	"备用金袋", # 210
+	"私教臂章", # 211
+	"签售手册", # 212
+	"返场花冠", # 213
+	"蔷薇银剪", # 214
+	"蕾丝腕带", # 215
+	"老灶红油勺", # 216
+	"霓虹搓碟盘", # 217
+	"巡场警戒哨", # 218
+	"快板连珠", # 219
+	"铁山飞哑铃", # 220
+	"控评滚轮章", # 221
+	"撒币喷泉机", # 222
+	"闪耀花球", # 223
+	"折扇寒风", # 224
+	"烈焰溜溜球", # 225
+	"低音重炮", # 226
+	"跟拍云台机", # 227
+	"秘制牛油块", # 228
+	"金镀唱针", # 229
+	"防伪全息章", # 230
+	"红绸快板穗", # 231
+	"举重镁粉袋", # 232
+	"朱砂印泥盒", # 233
+	"涨停纪念币", # 234
+	"镭射彩带卷", # 235
+	"寒玉扇坠", # 236
+	"高速轴承油", # 237
+	"超重低音圈", # 238
+	"三轴稳定器", # 239
+	"激光竖琴", # 240
+	"爆辣烤串签", # 241
+	"反黑圆盾镖", # 242
+	"波霸奶茶炮", # 243
+	"开道铜锣槌", # 244
+	"悬灯招牌砸", # 245
+	"祈愿千纸鹤", # 246
+	"巡回法槌机", # 247
+	"仙女烟花棒", # 248
+	"路锥封锁炮", # 249
+	"鸡毛掸子", # 250
+	"热搜扩音筒", # 251
+	"水晶拨片", # 252
+	"孜然撒料罐", # 253
+	"钛金铆钉", # 254
+	"黑糖珍珠勺", # 255
+	"黄铜共鸣腔", # 256
+	"高压镇流器", # 257
+	"流金折纸", # 258
+	"铁证卷宗夹", # 259
+	"高纯镁光丝", # 260
+	"荧光反光条", # 261
+	"浓缩辣椒精", # 262
+	"极寒折光棱", # 263
+	"金腰带护腹", # 264
+	"鹰眼导播镜", # 265
+	"便携机库箱", # 266
+	"幻影羽披风", # 267
+	"反黑刺甲肩", # 268
+	"热搜对赌书", # 269
+	"返场纪念票", # 270
+	"强磁应援章", # 271
+	"金算盘指环", # 272
+	"拼团省钱夹", # 273
+	"追光聚能镜", # 274
+	"八拍白手套", # 275
+	"裁决胸针", # 276
+	"场务防撞扣", # 277
+	"冰火摇摇杯", # 278
+	"应援扩音器", # 279
+	"冲刺脚环", # 280
 ]
 const ITEM_INFO := [
 	"铁篮球弹向附近小黑子，每名只命中一次", # 0
@@ -629,177 +933,409 @@ const ITEM_INFO := [
 	"悬赏奖励 +60%　玉米掉落 +20%", # 161
 	"防御 +4　每关开场 +1 层免伤护盾", # 162
 	"暴击率 +10%　暴击 12% 概率回 3 生命", # 163
-	"防御 +5　受击向周围反弹 40 + 4×防御 伤害", # 164
+	"防御 +5　受击向周围反弹 40 + 4×防御 伤害", # 164,
+	"扇形挥击，贴身追加半伤", # 165
+	"直线穿透并使目标易伤", # 166
+	"冻结目标周围一小片敌人", # 167
+	"引爆目标，点燃周围敌人", # 168
+	"音符接力传递，最多击中四敌", # 169
+	"吸拢周围敌人，近身重创", # 170
+	"夹击单体，半血以下伤害翻倍", # 171
+	"纸鸢从两翼俯冲不同敌人", # 172
+	"横向冰线扫过目标并减速", # 173
+	"对拍清弹，每颗敌弹增伤两成", # 174
+	"灯火优先飞向高血量目标", # 175
+	"长杆贯穿，末端伤害更高", # 176
+	"三束彩光分射，交叠处可多次命中", # 177
+	"每持有二十玉米增伤一成，上限五成", # 178
+	"砸向血量最高者，震晕一片", # 179
+	"两封信分别命中，残血敌人有机会转粉", # 180
+	"前后双扇面抽击，命中附易伤", # 181
+	"优先雷击精英和首领，额外增伤六成", # 182
+	"近战伤害 +18%　暴击率 +5%", # 183
+	"射程 +14%　远程伤害 +12%", # 184
+	"对冰冻或减速敌人增伤 +25%　移速 +6%", # 185
+	"爆炸半径 +18%　灼烧伤害 +28%", # 186
+	"第四击增伤 +28%　攻速 +7%", # 187
+	"拾取半径 +55　范围 +12%", # 188
+	"过关奖励 +22%　经验 +12%", # 189
+	"召唤伤害 +25%　射程 +10%", # 190
+	"对冰冻或减速敌人增伤 +22%　防御 +3", # 191
+	"防御 +3　范围 +13%", # 192
+	"灼烧伤害 +32%　召唤伤害 +18%", # 193
+	"冲刺冷却 −12%　移速 +8%", # 194
+	"暴击率 +8%　暴伤 +32%", # 195
+	"玉米收入 +18%　攻速 +8%", # 196
+	"精英及首领增伤 +14%　击退 +28%", # 197
+	"转粉率 +9%　热度获取 +18%", # 198
+	"摆拍冷却 −14%　移速 +9%", # 199
+	"精英及首领增伤 +16%　暴击率 +6%", # 200
+	"最大生命 +22　冲刺冷却 −9%", # 201
+	"冲刺冷却 −10%　攻速 +10%", # 202
+	"拾取半径 +70　经验 +10%", # 203
+	"移速 +7%　闪避率 +3%", # 204
+	"最大生命 +16　闪避率 +4%", # 205
+	"反伤 +32　防御 +3", # 206
+	"热度获取 +30%　过关奖励 +18%", # 207
+	"远程伤害 +22%　攻速 +6%", # 208
+	"范围回声率 +13%　第四击增伤 +22%", # 209
+	"玉米收入 +16%　悬赏奖励 +35%", # 210
+	"近战伤害 +22%　击退 +30%", # 211
+	"转粉率 +8%　召唤伤害 +24%", # 212
+	"伤害 +12%　热度获取 +16%", # 213
+	"瞄准最近敌人十字剪击，内圈伤害 +50%", # 214
+	"近战伤害 +15%　暴击率 +6%", # 215
+	"泼洒红油扇面点燃敌人并留下火区", # 216
+	"发射回旋电音碟波切穿目标并减速", # 217
+	"发射全息警戒射线并连锁折跃", # 218
+	"快速连敲两记声波并小幅击退", # 219
+	"重砸目标引发震地冲击波击飞小怪", # 220
+	"向前方宽幅碾压盖章并易伤 2 秒", # 221
+	"散射金豆，每 25 玉米额外增伤 10%", # 222
+	"清扫敌弹并有概率让残血怪转粉", # 223
+	"吹出扇形寒霜减速，近身冻结 0.6 秒", # 224
+	"甩出火轮往返切割并施加灼烧", # 225
+	"轰击目标炸开重低音环震退敌群", # 226
+	"从两侧机位交替点射高血量敌人", # 227
+	"火焰与爆炸伤害 +20%　灼烧伤害 +24%", # 228
+	"第四击增伤 +26%　范围 +12%", # 229
+	"召唤伤害 +22%　精英及首领增伤 +15%", # 230
+	"远程伤害 +18%　攻速 +7%", # 231
+	"近战伤害 +20%　击退 +28%", # 232
+	"范围 +14%　精英及首领增伤 +14%", # 233
+	"玉米收入 +18%　过关奖励 +20%", # 234
+	"转粉率 +8%　移速 +7%", # 235
+	"对冰冻或减速敌人增伤 +24%　防御 +3", # 236
+	"近战伤害 +16%　攻速 +8%", # 237
+	"爆炸半径 +18%　范围回声率 +12%", # 238
+	"召唤伤害 +22%　射程 +12%", # 239
+	"张开多道激光琴弦切割范围内敌群", # 240
+	"高速贯穿沿线敌人并施加灼烧", # 241
+	"折返飞盾撞击敌人并清扫近身敌弹", # 242
+	"轰出黑糖珍珠团减速并小范围爆裂", # 243
+	"重锤铜锣震晕普通怪并强力击退", # 244
+	"砸落霓虹招牌爆闪并增加微幅热度", # 245
+	"放飞纸鹤群穿梭敌阵并偶发回血", # 246
+	"飞扑高血/精英目标重锤眩晕", # 247
+	"散射追踪火星灼烧周围敌人", # 248
+	"轰出爆裂警戒区并减速敌人", # 249
+	"快速连抽近身敌人并清扫小范围敌弹", # 250
+	"随热度档位增幅扇形音爆并获热度", # 251
+	"暴击率 +7%　范围 +12%", # 252
+	"灼烧伤害 +26%　远程伤害 +14%", # 253
+	"防御 +3　近战伤害 +16%", # 254
+	"爆炸半径 +16%　对冰冻或减速敌人增伤 +20%", # 255
+	"击退 +30%　近战伤害 +18%", # 256
+	"热度获取 +24%　爆炸半径 +16%", # 257
+	"召唤伤害 +22%　最大生命 +18", # 258
+	"精英及首领增伤 +16%　召唤伤害 +18%", # 259
+	"灼烧伤害 +24%　攻速 +8%", # 260
+	"射程 +14%　防御 +3", # 261
+	"灼烧伤害 +48%　火焰与爆炸伤害 +25%｜防御 −3", # 262
+	"对冰冻或减速敌人增伤 +42%　远程穿透 +1｜攻速 −8%", # 263
+	"近战伤害 +40%　最大生命 +25｜远程射程 −20%", # 264
+	"远程伤害 +36%　暴击伤害 +40%｜近战伤害 −25%", # 265
+	"召唤物上限 +1　召唤攻速 +28%｜移速 −8%", # 266
+	"闪避率 +5%　移速 +10%｜防御 −3", # 267
+	"反伤 +38　防御 +4", # 268
+	"热度获取 +40%　伤害 +26%｜最大生命 −20", # 269
+	"范围回声率 +14%　摆拍冷却 −12%", # 270
+	"拾取半径 +75　玉米收入 +15%", # 271
+	"商店购买折扣 −10%　消费返现 +10%", # 272
+	"商店刷新费用 −20%　过关奖励 +18%", # 273
+	"聚光灯半径 +15%　摆拍必暴时长 +1.2 秒", # 274
+	"第四击增伤 +32%　暴击率 +6%", # 275
+	"对半血以下敌人增伤 +24%　精英及首领增伤 +14%", # 276
+	"护盾上限 +1　开场护盾 +1　防御 +3", # 277
+	"冰火同体目标增伤 +45%　灼烧伤害 +20%", # 278
+	"转粉率 +9%　黑转粉爆破范围 +28%", # 279
+	"冲刺距离 +16%　冲刺冷却 −11%　闪避率 +3%", # 280
 ]
 const BUCKET_FLIGHT := 0.30
 const PRICES := [
-	0, # 0
-	20, # 1
-	22, # 2
-	24, # 3
-	18, # 4
-	16, # 5
-	20, # 6
+	2, # 0 (free starter, formerly 1 at the shop for other heroes)
+	24, # 1
+	27, # 2
+	29, # 3
+	22, # 4
+	20, # 5
+	24, # 6
 	8, # 7
 	0, # 8
 	0, # 9
-	21, # 10
-	22, # 11
-	23, # 12
-	25, # 13
-	19, # 14
-	20, # 15
-	24, # 16
-	18, # 17
-	21, # 18
-	20, # 19
-	26, # 20
-	23, # 21
-	20, # 22
-	16, # 23
-	16, # 24
-	18, # 25
-	26, # 26
-	18, # 27
-	18, # 28
-	16, # 29
-	20, # 30
-	17, # 31
-	18, # 32
-	17, # 33
-	16, # 34
-	14, # 35
-	15, # 36
-	15, # 37
-	12, # 38
-	16, # 39
-	18, # 40
-	22, # 41
-	24, # 42
-	21, # 43
-	23, # 44
-	18, # 45
-	17, # 46
-	19, # 47
-	18, # 48
-	22, # 49
-	25, # 50
-	23, # 51
-	24, # 52
-	21, # 53
-	26, # 54
-	19, # 55
-	18, # 56
-	19, # 57
-	18, # 58
-	20, # 59
-	19, # 60
-	20, # 61
-	19, # 62
-	22, # 63
-	25, # 64
-	24, # 65
-	26, # 66
-	23, # 67
-	23, # 68
-	20, # 69
-	19, # 70
-	18, # 71
-	19, # 72
-	19, # 73
-	20, # 74
-	18, # 75
-	20, # 76
-	23, # 77
-	24, # 78
-	24, # 79
-	23, # 80
-	22, # 81
-	25, # 82
-	22, # 83
-	26, # 84
-	18, # 85
-	20, # 86
-	19, # 87
-	19, # 88
-	21, # 89
-	22, # 90
-	19, # 91
-	19, # 92
-	20, # 93
-	17, # 94
-	20, # 95
-	19, # 96
-	14, # 97
-	16, # 98
-	18, # 99
-	17, # 100
-	18, # 101
-	22, # 102
-	24, # 103
-	20, # 104
-	18, # 105
-	16, # 106
-	20, # 107
-	22, # 108
-	19, # 109
-	16, # 110
-	24, # 111
-	22, # 112
-	23, # 113
-	21, # 114
-	25, # 115
-	24, # 116
-	26, # 117
-	22, # 118
-	25, # 119
-	20, # 120
-	23, # 121
-	25, # 122
-	26, # 123
-	21, # 124
-	22, # 125
-	20, # 126
-	26, # 127
-	24, # 128
-	25, # 129
-	24, # 130
-	20, # 131
-	19, # 132
-	22, # 133
-	20, # 134
-	21, # 135
-	22, # 136
-	23, # 137
-	21, # 138
-	22, # 139
-	24, # 140
-	21, # 141
-	20, # 142
-	18, # 143
-	23, # 144
-	20, # 145
-	22, # 146
-	19, # 147
-	22, # 148
-	21, # 149
-	20, # 150
-	19, # 151
-	20, # 152
-	17, # 153
-	21, # 154
-	18, # 155
-	21, # 156
-	19, # 157
-	20, # 158
-	22, # 159
-	21, # 160
-	19, # 161
-	23, # 162
-	22, # 163
-	20, # 164
+	26, # 10
+	27, # 11
+	28, # 12
+	30, # 13
+	23, # 14
+	24, # 15
+	29, # 16
+	22, # 17
+	26, # 18
+	24, # 19
+	32, # 20
+	28, # 21
+	24, # 22
+	20, # 23
+	20, # 24
+	22, # 25
+	32, # 26
+	22, # 27
+	22, # 28
+	20, # 29
+	24, # 30
+	21, # 31
+	22, # 32
+	21, # 33
+	20, # 34
+	17, # 35
+	18, # 36
+	18, # 37
+	15, # 38
+	20, # 39
+	22, # 40
+	27, # 41
+	29, # 42
+	26, # 43
+	28, # 44
+	22, # 45
+	21, # 46
+	23, # 47
+	22, # 48
+	27, # 49
+	30, # 50
+	28, # 51
+	29, # 52
+	26, # 53
+	32, # 54
+	23, # 55
+	22, # 56
+	23, # 57
+	22, # 58
+	24, # 59
+	23, # 60
+	24, # 61
+	23, # 62
+	27, # 63
+	30, # 64
+	29, # 65
+	32, # 66
+	28, # 67
+	28, # 68
+	24, # 69
+	23, # 70
+	22, # 71
+	23, # 72
+	23, # 73
+	24, # 74
+	22, # 75
+	24, # 76
+	28, # 77
+	29, # 78
+	29, # 79
+	28, # 80
+	27, # 81
+	30, # 82
+	27, # 83
+	32, # 84
+	22, # 85
+	24, # 86
+	23, # 87
+	23, # 88
+	26, # 89
+	27, # 90
+	23, # 91
+	23, # 92
+	24, # 93
+	21, # 94
+	24, # 95
+	23, # 96
+	17, # 97
+	20, # 98
+	22, # 99
+	21, # 100
+	22, # 101
+	27, # 102
+	29, # 103
+	24, # 104
+	22, # 105
+	20, # 106
+	24, # 107
+	27, # 108
+	23, # 109
+	20, # 110
+	29, # 111
+	27, # 112
+	28, # 113
+	26, # 114
+	30, # 115
+	29, # 116
+	32, # 117
+	27, # 118
+	30, # 119
+	24, # 120
+	28, # 121
+	30, # 122
+	32, # 123
+	26, # 124
+	27, # 125
+	24, # 126
+	32, # 127
+	29, # 128
+	30, # 129
+	29, # 130
+	24, # 131
+	23, # 132
+	27, # 133
+	24, # 134
+	26, # 135
+	27, # 136
+	28, # 137
+	26, # 138
+	27, # 139
+	29, # 140
+	26, # 141
+	24, # 142
+	22, # 143
+	28, # 144
+	24, # 145
+	27, # 146
+	23, # 147
+	27, # 148
+	26, # 149
+	24, # 150
+	23, # 151
+	24, # 152
+	21, # 153
+	26, # 154
+	22, # 155
+	26, # 156
+	23, # 157
+	24, # 158
+	27, # 159
+	26, # 160
+	23, # 161
+	28, # 162
+	27, # 163
+	24, # 164,
+	26, # 165
+	27, # 166
+	28, # 167
+	29, # 168
+	30, # 169
+	32, # 170
+	26, # 171
+	27, # 172
+	28, # 173
+	29, # 174
+	30, # 175
+	32, # 176
+	26, # 177
+	27, # 178
+	28, # 179
+	29, # 180
+	30, # 181
+	32, # 182
+	24, # 183
+	26, # 184
+	27, # 185
+	20, # 186
+	21, # 187
+	22, # 188
+	23, # 189
+	24, # 190
+	26, # 191
+	27, # 192
+	20, # 193
+	21, # 194
+	22, # 195
+	23, # 196
+	24, # 197
+	26, # 198
+	27, # 199
+	20, # 200
+	21, # 201
+	22, # 202
+	23, # 203
+	24, # 204
+	26, # 205
+	27, # 206
+	20, # 207
+	21, # 208
+	22, # 209
+	23, # 210
+	24, # 211
+	26, # 212
+	27, # 213
+	27, # 214
+	22, # 215
+	22, # 216
+	22, # 217
+	23, # 218
+	20, # 219
+	24, # 220
+	21, # 221
+	23, # 222
+	20, # 223
+	22, # 224
+	21, # 225
+	25, # 226
+	23, # 227
+	19, # 228
+	19, # 229
+	20, # 230
+	18, # 231
+	19, # 232
+	18, # 233
+	20, # 234
+	18, # 235
+	19, # 236
+	18, # 237
+	20, # 238
+	19, # 239
+	22, # 240
+	21, # 241
+	22, # 242
+	23, # 243
+	24, # 244
+	25, # 245
+	21, # 246
+	24, # 247
+	21, # 248
+	23, # 249
+	19, # 250
+	22, # 251
+	19, # 252
+	18, # 253
+	19, # 254
+	18, # 255
+	20, # 256
+	20, # 257
+	19, # 258
+	20, # 259
+	18, # 260
+	18, # 261
+	21, # 262
+	21, # 263
+	22, # 264
+	22, # 265
+	23, # 266
+	21, # 267
+	21, # 268
+	22, # 269
+	19, # 270
+	18, # 271
+	21, # 272
+	18, # 273
+	20, # 274
+	20, # 275
+	20, # 276
+	21, # 277
+	21, # 278
+	20, # 279
+	19, # 280
 ]
-const UPGRADE := [16,26]
+const UPGRADE := [20,32]
 const DAMAGE := [
 	[12,16,22], # 0
 	[16,22,30], # 1
@@ -874,7 +1410,56 @@ const DAMAGE := [
 	[14,20,28], # 127
 	[14,20,29], # 128
 	[24,34,46], # 129
-	[19,27,38], # 130
+	[19,27,38], # 130,
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 131..164
+	[17,24,33], # 165
+	[19,27,37], # 166
+	[16,23,32], # 167
+	[24,34,47], # 168
+	[16,23,32], # 169
+	[15,21,30], # 170
+	[26,37,51], # 171
+	[12,17,24], # 172
+	[16,23,32], # 173
+	[17,24,33], # 174
+	[13,18,26], # 175
+	[21,30,41], # 176
+	[12,17,24], # 177
+	[18,26,35], # 178
+	[24,34,47], # 179
+	[15,21,30], # 180
+	[16,23,32], # 181
+	[24,34,47], # 182
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 183..213
+	[19,27,38], # 214
+	[], # 215
+	[18,26,36], # 216
+	[17,24,33], # 217
+	[16,23,32], # 218
+	[13,18,25], # 219
+	[25,35,48], # 220
+	[18,25,35], # 221
+	[15,21,30], # 222
+	[16,23,32], # 223
+	[17,24,34], # 224
+	[19,27,37], # 225
+	[23,33,45], # 226
+	[14,20,28], # 227
+	[], [], [], [], [], [], [], [], [], [], [], [], # 228..239
+	[16,23,33], # 240
+	[17,24,34], # 241
+	[18,26,36], # 242
+	[19,27,38], # 243
+	[22,31,43], # 244
+	[24,34,47], # 245
+	[14,20,28], # 246
+	[20,28,39], # 247
+	[13,19,27], # 248
+	[20,28,39], # 249
+	[15,21,30], # 250
+	[17,24,34], # 251
+	[], [], [], [], [], [], [], [], [], [], # 252..261
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 262..280
 ]
 const GAP := [
 	[0.70,0.64,0.58], # 0
@@ -950,7 +1535,56 @@ const GAP := [
 	[3.10,2.75,2.40], # 127
 	[1.60,1.42,1.24], # 128
 	[2.15,1.90,1.66], # 129
-	[2.20,1.95,1.70], # 130
+	[2.20,1.95,1.70], # 130,
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 131..164
+	[0.95,0.85,0.73], # 165
+	[1.15,1.02,0.89], # 166
+	[1.55,1.38,1.19], # 167
+	[1.92,1.71,1.48], # 168
+	[1.32,1.17,1.02], # 169
+	[1.38,1.23,1.06], # 170
+	[1.12,1.00,0.86], # 171
+	[1.15,1.02,0.89], # 172
+	[1.28,1.14,0.99], # 173
+	[1.45,1.29,1.12], # 174
+	[1.42,1.26,1.09], # 175
+	[1.12,1.00,0.86], # 176
+	[1.18,1.05,0.91], # 177
+	[1.08,0.96,0.83], # 178
+	[2.12,1.89,1.63], # 179
+	[1.15,1.02,0.89], # 180
+	[1.06,0.94,0.82], # 181
+	[1.48,1.32,1.14], # 182
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 183..213
+	[0.85,0.75,0.65], # 214
+	[], # 215
+	[0.86,0.76,0.66], # 216
+	[0.82,0.73,0.64], # 217
+	[0.88,0.78,0.68], # 218
+	[0.72,0.64,0.56], # 219
+	[1.05,0.94,0.84], # 220
+	[0.85,0.76,0.67], # 221
+	[0.88,0.79,0.70], # 222
+	[0.80,0.72,0.63], # 223
+	[0.88,0.78,0.69], # 224
+	[0.82,0.74,0.65], # 225
+	[1.02,0.92,0.82], # 226
+	[0.76,0.68,0.59], # 227
+	[], [], [], [], [], [], [], [], [], [], [], [], # 228..239
+	[0.84,0.75,0.66], # 240
+	[0.80,0.72,0.63], # 241
+	[0.86,0.77,0.68], # 242
+	[0.92,0.82,0.72], # 243
+	[0.96,0.86,0.76], # 244
+	[1.04,0.93,0.82], # 245
+	[0.78,0.70,0.61], # 246
+	[0.90,0.80,0.70], # 247
+	[0.74,0.66,0.58], # 248
+	[0.94,0.84,0.74], # 249
+	[0.68,0.60,0.52], # 250
+	[0.84,0.75,0.66], # 251
+	[], [], [], [], [], [], [], [], [], [], # 252..261
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 262..280
 ]
 const REACH := [
 	[188,190,196], # 0
@@ -1026,9 +1660,58 @@ const REACH := [
 	[225,245,265], # 127
 	[145,162,180], # 128
 	[245,265,285], # 129
-	[240,262,285], # 130
+	[240,262,285], # 130,
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 131..164
+	[152,172,192], # 165
+	[420,440,460], # 166
+	[320,340,360], # 167
+	[330,350,370], # 168
+	[335,355,375], # 169
+	[196,216,236], # 170
+	[164,184,204], # 171
+	[350,370,390], # 172
+	[360,380,400], # 173
+	[176,196,216], # 174
+	[330,350,370], # 175
+	[220,240,260], # 176
+	[365,385,405], # 177
+	[340,360,380], # 178
+	[365,385,405], # 179
+	[360,380,400], # 180
+	[185,205,225], # 181
+	[470,490,510], # 182
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 183..213
+	[185,205,225], # 214
+	[], # 215
+	[190,210,230], # 216
+	[225,245,270], # 217
+	[245,270,300], # 218
+	[235,255,280], # 219
+	[200,220,245], # 220
+	[195,215,235], # 221
+	[230,250,275], # 222
+	[190,210,230], # 223
+	[215,235,260], # 224
+	[210,230,255], # 225
+	[240,265,290], # 226
+	[250,275,305], # 227
+	[], [], [], [], [], [], [], [], [], [], [], [], # 228..239
+	[215,235,260], # 240
+	[235,255,280], # 241
+	[220,240,265], # 242
+	[235,255,280], # 243
+	[195,215,240], # 244
+	[245,270,295], # 245
+	[240,265,290], # 246
+	[245,270,295], # 247
+	[230,250,275], # 248
+	[235,260,285], # 249
+	[190,210,230], # 250
+	[220,240,265], # 251
+	[], [], [], [], [], [], [], [], [], [], # 252..261
+	[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], # 262..280
 ]
-const XP := [0,8,24,50,86,132,190,262,350,456]
+const XP := [0,12,36,75,129,198,285,393,525,684]
 const TRAITS := [
 	["两年半铁臂","全部武器伤害 +15%",4,0],
 	["鬼畜手速","所有武器攻速 +15%",4,0],
@@ -1115,7 +1798,33 @@ const TRAITS := [
 	["护盾大师","防御 +2\n护盾上限 +1",2,2],
 	["巨力重击","暴击倍率 +45%\n击退力 +25%",3,1],
 	["血怒觉醒","每损失 20 生命\n伤害 +8%",2,2],
-	["满级备战","Ⅱ 级武器概率 +12%\n商店买价 −6%",2,1]]
+	["满级备战","Ⅱ 级武器概率 +12%\n商店买价 −6%",2,1],
+	["红油专精","灼烧伤害 +25%",3,0],
+	["极寒碎冰","对冰冻/减速敌人增伤 +22%",3,1],
+	["狂战挥击","近战伤害 +22%\n击退力 +12%",3,1],
+	["鹰眼连射","远程伤害 +20%\n射程 +10%",3,1],
+	["蜂群节点","召唤物上限 +1\n召唤伤害 +15%",2,2],
+	["反伤荆棘","反伤 +24\n防御 +2",3,0],
+	["聚光扩张","聚光灯半径 +14%\n抢占速度 +12%",2,1],
+	["摆拍律动","摆拍冷却 −12%\n必暴时长 +0.8s",2,1],
+	["幻影轻功","闪避率 +3%\n移速 +6%",3,1],
+	["玉米理财","玉米收入 +16%\n过关奖励 +10%",3,0],
+	["炎核共振","火焰与爆炸伤害 +18%",3,1],
+	["寒晶锋刃","远程穿透 +1\n冰控增伤 +12%",2,2],
+	["重握铁山","近战伤害 +18%\n最大生命 +15",3,0],
+	["精准校准","暴击率 +5%\n暴击伤害 +20%",3,1],
+	["机库调校","召唤攻速 +20%",3,0],
+	["防撞强化","护盾上限 +1\n防御 +2",2,2],
+	["热搜爆点","热度获取 +18%\n热度衰减 −10%",2,1],
+	["返场拍点","范围回声率 +8%\n第四击增伤 +18%",2,1],
+	["疾步冲锋","冲刺距离 +14%\n冲刺冷却 −8%",3,0],
+	["省钱达人","商店刷新费用 −12%\n购买折扣 −5%",2,1],
+	["裁决锋芒","对半血以下增伤 +16%\n精英增伤 +10%",3,1],
+	["应援合唱","转粉率 +6%\n爆破范围 +18%",2,1],
+	["冰火双摇","冰火同体增伤 +25%",2,2],
+	["铁壁闪避","闪避率 +4%\n防御 +2",2,2],
+	["特惠买手","消费返现 +8%\n锁定折扣 +10%",2,1],
+	["压轴绝唱","全局伤害 +12%\n攻击速度 +10%",2,2]]
 const TRAIT_ICONS := [
 	1, 0, 5, 7, 8, 5, 4, 0, 7, 3, 2, 6, 39,
 	4, 24, 23, 0, 36, 20, 37, 6, 27, 38, 15, 40,
@@ -1126,6 +1835,9 @@ const TRAIT_ICONS := [
 	97, 100, 105, 107, 108, 110, 149, 133, 140, 134,
 	131, 136, 138, 142, 157, 163, 164, 55, 143, 135,
 	146, 62, 139, 158, 161, 162, 151, 154, 109,
+	262, 263, 264, 265, 266, 268, 274, 270, 267, 271,
+	262, 263, 264, 265, 266, 277, 269, 275, 280, 273,
+	276, 279, 278, 267, 272, 269,
 ]
 
 static func trait_icon(id: int) -> int:
@@ -1197,6 +1909,49 @@ const ITEM_TAGS := {
 	Item.IRON_SHOULDER: Tag.MELEE | Tag.AREA,
 	Item.VIRAL_ROCKET: Tag.RANGED | Tag.EXPLOSIVE | Tag.FIRE,
 	Item.TRUTH_SCROLL: Tag.RANGED | Tag.AREA,
+	Item.BATON: Tag.MELEE | Tag.AREA,
+	Item.CUE: Tag.RANGED,
+	Item.SNOWGLOBE: Tag.RANGED | Tag.AREA,
+	Item.FIRECRACKER: Tag.AREA | Tag.FIRE | Tag.EXPLOSIVE,
+	Item.CONDUCTOR: Tag.RANGED,
+	Item.VACUUM: Tag.MELEE | Tag.AREA,
+	Item.STAMP: Tag.MELEE,
+	Item.KITE: Tag.SUMMON,
+	Item.RAIL: Tag.RANGED | Tag.AREA,
+	Item.CYMBAL: Tag.MELEE | Tag.AREA,
+	Item.LANTERN: Tag.SUMMON | Tag.FIRE,
+	Item.POLE: Tag.MELEE | Tag.AREA,
+	Item.PRISM_LIGHT: Tag.RANGED,
+	Item.TICKER: Tag.RANGED,
+	Item.ANCHOR: Tag.AREA | Tag.EXPLOSIVE,
+	Item.FAN_MAIL: Tag.SUMMON,
+	Item.RIBBON: Tag.MELEE | Tag.AREA,
+	Item.LIGHTNING: Tag.RANGED,
+	Item.ROSE_SHEARS: Tag.MELEE | Tag.AREA,
+	Item.HOTPOT_LADLE: Tag.MELEE | Tag.FIRE | Tag.AREA,
+	Item.DJ_TURNTABLE: Tag.RANGED | Tag.AREA,
+	Item.PATROL_BEACON: Tag.SUMMON | Tag.RANGED,
+	Item.BAMBOO_CLAPPER: Tag.RANGED,
+	Item.DUMBBELL_TOSS: Tag.MELEE | Tag.EXPLOSIVE,
+	Item.STAMP_ROLLER: Tag.MELEE | Tag.AREA,
+	Item.COIN_FOUNTAIN: Tag.RANGED | Tag.AREA,
+	Item.CHEER_POM: Tag.MELEE | Tag.AREA,
+	Item.FROST_FAN: Tag.AREA | Tag.RANGED,
+	Item.FLAME_YO_YO: Tag.MELEE | Tag.FIRE,
+	Item.BASS_CANNON: Tag.RANGED | Tag.EXPLOSIVE,
+	Item.DRONE_CAMERA: Tag.SUMMON | Tag.RANGED,
+	Item.LASER_HARP: Tag.AREA | Tag.RANGED,
+	Item.SPICY_SKEWER: Tag.RANGED | Tag.FIRE,
+	Item.SHIELD_BOOMERANG: Tag.MELEE | Tag.RANGED,
+	Item.BUBBLE_TEA_GUN: Tag.RANGED | Tag.EXPLOSIVE,
+	Item.GONG_HAMMER: Tag.MELEE | Tag.AREA,
+	Item.NEON_SIGN: Tag.EXPLOSIVE | Tag.AREA,
+	Item.PAPER_CRANE: Tag.SUMMON | Tag.AREA,
+	Item.GAVEL_DRONE: Tag.SUMMON | Tag.MELEE,
+	Item.SPARKLER_WAND: Tag.FIRE | Tag.RANGED,
+	Item.TRAFFIC_CONE_LAUNCHER: Tag.RANGED | Tag.EXPLOSIVE,
+	Item.FEATHER_DUSTER: Tag.MELEE | Tag.AREA,
+	Item.HYPE_MEGAPHONE: Tag.AREA | Tag.RANGED,
 }
 
 const ACCESSORY_AFFINITY := {
@@ -1207,9 +1962,21 @@ const ACCESSORY_AFFINITY := {
 	24: Tag.AREA, 69: Tag.AREA, 132: Tag.AREA, 148: Tag.AREA,
 	36: Tag.EXPLOSIVE | Tag.FIRE, 57: Tag.EXPLOSIVE | Tag.FIRE, 91: Tag.EXPLOSIVE | Tag.FIRE,
 	138: Tag.EXPLOSIVE | Tag.FIRE, 149: Tag.EXPLOSIVE | Tag.FIRE, 159: Tag.EXPLOSIVE | Tag.FIRE,
+	Item.PALM: Tag.MELEE,
+	Item.ZOOM: Tag.RANGED,
+	Item.WICK: Tag.EXPLOSIVE,
+	Item.BROOM: Tag.AREA,
+	Item.SPOOL: Tag.SUMMON,
+	Item.MUFF: Tag.AREA,
+	Item.OIL: Tag.SUMMON,
+	Item.AMMO: Tag.RANGED,
+	Item.WHISTLE: Tag.AREA,
+	Item.TRAINER: Tag.MELEE,
+	Item.LACE_CUFF: Tag.MELEE,
+	Item.FAN_BOOK: Tag.SUMMON,
 }
-const ACCESSORY_BURN_IDS := [57, 93]
-const ACCESSORY_ICE_IDS := [56, 70, 93, 142]
+const ACCESSORY_BURN_IDS := [57, 93, Item.WICK, Item.OIL]
+const ACCESSORY_ICE_IDS := [56, 70, 93, 142, Item.SODA, Item.SKI]
 const ACCESSORY_ANTI_TAG := {
 	131: Tag.RANGED, 156: Tag.RANGED, 134: Tag.MELEE, 158: Tag.MELEE, 157: Tag.AREA,
 }
@@ -1277,6 +2044,122 @@ const ITEM_SYNERGY := {
 	155: Synergy.SPORT, 156: Synergy.SPORT, 157: Synergy.ANTI_BLACK, 158: Synergy.IKUN,
 	159: Synergy.HYPE_CAP, 160: Synergy.IDOL, 161: Synergy.HYPE_CAP, 162: Synergy.IKUN,
 	163: Synergy.IDOL, 164: Synergy.ANTI_BLACK,
+	Item.BATON: Synergy.SPORT,
+	Item.CUE: Synergy.ANTI_BLACK,
+	Item.SNOWGLOBE: Synergy.IKUN,
+	Item.FIRECRACKER: Synergy.HYPE_CAP,
+	Item.CONDUCTOR: Synergy.IDOL,
+	Item.VACUUM: Synergy.SPORT,
+	Item.STAMP: Synergy.HYPE_CAP,
+	Item.KITE: Synergy.IKUN,
+	Item.RAIL: Synergy.ANTI_BLACK,
+	Item.CYMBAL: Synergy.IDOL,
+	Item.LANTERN: Synergy.IKUN,
+	Item.POLE: Synergy.SPORT,
+	Item.PRISM_LIGHT: Synergy.IDOL,
+	Item.TICKER: Synergy.HYPE_CAP,
+	Item.ANCHOR: Synergy.ANTI_BLACK,
+	Item.FAN_MAIL: Synergy.IKUN,
+	Item.RIBBON: Synergy.IDOL,
+	Item.LIGHTNING: Synergy.ANTI_BLACK,
+	Item.PALM: Synergy.SPORT,
+	Item.ZOOM: Synergy.ANTI_BLACK,
+	Item.SODA: Synergy.IKUN,
+	Item.WICK: Synergy.HYPE_CAP,
+	Item.SHEET: Synergy.IDOL,
+	Item.BROOM: Synergy.SPORT,
+	Item.STUB: Synergy.HYPE_CAP,
+	Item.SPOOL: Synergy.IKUN,
+	Item.SKI: Synergy.ANTI_BLACK,
+	Item.MUFF: Synergy.IDOL,
+	Item.OIL: Synergy.IKUN,
+	Item.SPRINT: Synergy.SPORT,
+	Item.FILTER: Synergy.IDOL,
+	Item.BELL: Synergy.HYPE_CAP,
+	Item.CHAIN_LOCK: Synergy.ANTI_BLACK,
+	Item.SEAL: Synergy.IKUN,
+	Item.SILK: Synergy.IDOL,
+	Item.ROD: Synergy.ANTI_BLACK,
+	Item.CUSHION: Synergy.SPORT,
+	Item.TIMER: Synergy.IDOL,
+	Item.COMPASS: Synergy.IKUN,
+	Item.RUSH_PASS: Synergy.SPORT,
+	Item.WRAP: Synergy.IKUN,
+	Item.SPIKE: Synergy.ANTI_BLACK,
+	Item.LIGHTBOX: Synergy.HYPE_CAP,
+	Item.AMMO: Synergy.ANTI_BLACK,
+	Item.WHISTLE: Synergy.IDOL,
+	Item.RESERVE: Synergy.HYPE_CAP,
+	Item.TRAINER: Synergy.SPORT,
+	Item.FAN_BOOK: Synergy.IKUN,
+	Item.CROWN: Synergy.IDOL,
+	Item.ROSE_SHEARS: Synergy.IDOL,
+	Item.LACE_CUFF: Synergy.SPORT,
+	Item.HOTPOT_LADLE: Synergy.HYPE_CAP,
+	Item.DJ_TURNTABLE: Synergy.IDOL,
+	Item.PATROL_BEACON: Synergy.ANTI_BLACK,
+	Item.BAMBOO_CLAPPER: Synergy.IDOL,
+	Item.DUMBBELL_TOSS: Synergy.SPORT,
+	Item.STAMP_ROLLER: Synergy.ANTI_BLACK,
+	Item.COIN_FOUNTAIN: Synergy.HYPE_CAP,
+	Item.CHEER_POM: Synergy.IKUN,
+	Item.FROST_FAN: Synergy.ANTI_BLACK,
+	Item.FLAME_YO_YO: Synergy.SPORT,
+	Item.BASS_CANNON: Synergy.IDOL,
+	Item.DRONE_CAMERA: Synergy.IKUN,
+	Item.TALLOW_BRICK: Synergy.HYPE_CAP,
+	Item.GOLD_STYLUS: Synergy.IDOL,
+	Item.HOLO_BADGE: Synergy.ANTI_BLACK,
+	Item.RED_TASSEL: Synergy.IDOL,
+	Item.CHALK_BAG: Synergy.SPORT,
+	Item.INK_PAD: Synergy.ANTI_BLACK,
+	Item.GOLDEN_TOKEN: Synergy.HYPE_CAP,
+	Item.GLITTER_TAPE: Synergy.IKUN,
+	Item.JADE_PENDANT: Synergy.ANTI_BLACK,
+	Item.BEARING_OIL: Synergy.SPORT,
+	Item.SUBWOOFER_COIL: Synergy.IDOL,
+	Item.GIMBAL_GYRO: Synergy.IKUN,
+	Item.LASER_HARP: Synergy.IDOL,
+	Item.SPICY_SKEWER: Synergy.HYPE_CAP,
+	Item.SHIELD_BOOMERANG: Synergy.SPORT,
+	Item.BUBBLE_TEA_GUN: Synergy.IKUN,
+	Item.GONG_HAMMER: Synergy.SPORT,
+	Item.NEON_SIGN: Synergy.HYPE_CAP,
+	Item.PAPER_CRANE: Synergy.IKUN,
+	Item.GAVEL_DRONE: Synergy.ANTI_BLACK,
+	Item.SPARKLER_WAND: Synergy.IDOL,
+	Item.TRAFFIC_CONE_LAUNCHER: Synergy.ANTI_BLACK,
+	Item.FEATHER_DUSTER: Synergy.SPORT,
+	Item.HYPE_MEGAPHONE: Synergy.HYPE_CAP,
+	Item.CRYSTAL_PICK: Synergy.IDOL,
+	Item.CUMIN_JAR: Synergy.HYPE_CAP,
+	Item.TITAN_RIVET: Synergy.SPORT,
+	Item.TAPIOCA_SCOOP: Synergy.IKUN,
+	Item.BRASS_RESONATOR: Synergy.SPORT,
+	Item.TRANSFORMER_BOX: Synergy.HYPE_CAP,
+	Item.ORIGAMI_FOIL: Synergy.IKUN,
+	Item.CASE_FOLDER: Synergy.ANTI_BLACK,
+	Item.MAGNESIUM_WIRE: Synergy.IDOL,
+	Item.REFLECTIVE_TAPE: Synergy.ANTI_BLACK,
+	Item.CHILI_ESSENCE: Synergy.HYPE_CAP,
+	Item.FROST_PRISM: Synergy.ANTI_BLACK,
+	Item.BRAWLER_BELT: Synergy.SPORT,
+	Item.HAWKEYE_VISOR: Synergy.ANTI_BLACK,
+	Item.DRONE_DOCK: Synergy.IKUN,
+	Item.FEATHER_CLOAK: Synergy.IDOL,
+	Item.SPIKED_PAULDRON: Synergy.SPORT,
+	Item.HYPE_CONTRACT: Synergy.HYPE_CAP,
+	Item.ENCORE_TICKET: Synergy.IDOL,
+	Item.MAGNETIC_BADGE: Synergy.IKUN,
+	Item.GOLD_ABACUS_RING: Synergy.HYPE_CAP,
+	Item.COUPON_CLIPPER: Synergy.HYPE_CAP,
+	Item.SPOTLIGHT_PRISM: Synergy.IKUN,
+	Item.RHYTHM_GLOVE: Synergy.IDOL,
+	Item.EXEC_GAVEL_PIN: Synergy.ANTI_BLACK,
+	Item.AEGIS_BUCKLE: Synergy.SPORT,
+	Item.ICE_FIRE_FLASK: Synergy.IDOL,
+	Item.FAN_MEGAPHONE: Synergy.IKUN,
+	Item.SPRINT_ANKLET: Synergy.SPORT,
 }
 
 static func synergy_of(id: int) -> int:
@@ -1285,7 +2168,7 @@ static func synergy_of(id: int) -> int:
 # Dodge is in percentage points. Weapons grant the bonus of their active tier only.
 const DODGE_LIMIT := 40
 const DODGE_WEAPONS := {Item.ROPE: [2,4,6], Item.ICE_SKATE: [3,5,7], Item.FLAME_STEP: [1,2,4]}
-const DODGE_ACCESSORIES := {Item.SNEAKERS: 3, Item.MINI: 6, Item.SPEED_SKATES: 4, Item.BLAZE_SHOES: 5}
+const DODGE_ACCESSORIES := {Item.SNEAKERS: 3, Item.MINI: 6, Item.SPEED_SKATES: 4, Item.BLAZE_SHOES: 5, Item.RUSH_PASS: 3, Item.WRAP: 4, Item.FEATHER_CLOAK: 5, Item.SPRINT_ANKLET: 3}
 
 static func dodge_bonus(id: int, count: int) -> int:
 	if count <= 0: return 0
@@ -1303,7 +2186,50 @@ const WEAPON_FEATURES := {
 	77:"弹射", 79:"重击", 80:"持币", 81:"冰控", 82:"爆炸", 84:"清弹",
 	111:"远距增伤", 112:"击退", 113:"热度", 114:"掉落", 115:"眩晕", 116:"光束",
 	117:"掉落", 118:"冰控", 119:"穿透", 120:"转粉", 121:"连射", 123:"持币",
-	124:"清弹", 125:"减速", 126:"易伤", 127:"声波", 128:"防御", 129:"热度", 130:"清弹"
+	124:"清弹", 125:"减速", 126:"易伤", 127:"声波", 128:"防御", 129:"热度", 130:"清弹",
+	Item.BATON: "连击",
+	Item.CUE: "穿线",
+	Item.SNOWGLOBE: "冰控",
+	Item.FIRECRACKER: "点燃",
+	Item.CONDUCTOR: "连锁",
+	Item.VACUUM: "牵引",
+	Item.STAMP: "斩杀",
+	Item.KITE: "多目标",
+	Item.RAIL: "减速",
+	Item.CYMBAL: "清弹",
+	Item.LANTERN: "灼烧",
+	Item.POLE: "击退",
+	Item.PRISM_LIGHT: "分光",
+	Item.TICKER: "持币",
+	Item.ANCHOR: "眩晕",
+	Item.FAN_MAIL: "转粉",
+	Item.RIBBON: "易伤",
+	Item.LIGHTNING: "精英",
+	Item.ROSE_SHEARS: "剪击",
+	Item.HOTPOT_LADLE: "灼烧",
+	Item.DJ_TURNTABLE: "减速",
+	Item.PATROL_BEACON: "连锁",
+	Item.BAMBOO_CLAPPER: "连射",
+	Item.DUMBBELL_TOSS: "震飞",
+	Item.STAMP_ROLLER: "易伤",
+	Item.COIN_FOUNTAIN: "持币",
+	Item.CHEER_POM: "清弹",
+	Item.FROST_FAN: "冰控",
+	Item.FLAME_YO_YO: "灼烧",
+	Item.BASS_CANNON: "震退",
+	Item.DRONE_CAMERA: "点射",
+	Item.LASER_HARP: "多发",
+	Item.SPICY_SKEWER: "灼烧",
+	Item.SHIELD_BOOMERANG: "清弹",
+	Item.BUBBLE_TEA_GUN: "冰控",
+	Item.GONG_HAMMER: "眩晕",
+	Item.NEON_SIGN: "热度",
+	Item.PAPER_CRANE: "回血",
+	Item.GAVEL_DRONE: "眩晕",
+	Item.SPARKLER_WAND: "灼烧",
+	Item.TRAFFIC_CONE_LAUNCHER: "冰控",
+	Item.FEATHER_DUSTER: "清弹",
+	Item.HYPE_MEGAPHONE: "热度",
 }
 const ACCESSORY_LABELS := {
 	4:"暴击 暴伤", 5:"移速 冲刺", 6:"掉落 持币", 22:"击退 回血", 23:"近战 增伤",
@@ -1325,7 +2251,80 @@ const ACCESSORY_LABELS := {
 	145:"折扣 返现", 146:"热度 摆拍", 147:"刷新 折扣", 148:"范围 转粉", 149:"移速 火焰",
 	150:"移速 攻速 冲刺", 151:"击退 拾取", 152:"防御 护盾", 153:"折扣 锁货", 154:"增伤 经验",
 	155:"近战 防御", 156:"近战 攻速", 157:"暴击 穿透", 158:"转粉 召唤", 159:"爆炸 范围",
-	160:"连击 攻速", 161:"悬赏 掉落", 162:"防御 护盾", 163:"暴击 回血", 164:"防御 反伤"
+	160:"连击 攻速", 161:"悬赏 掉落", 162:"防御 护盾", 163:"暴击 回血", 164:"防御 反伤",
+	Item.PALM: "近战 暴击",
+	Item.ZOOM: "射程 远程",
+	Item.SODA: "冰控 移速",
+	Item.WICK: "爆炸 灼烧",
+	Item.SHEET: "连击 攻速",
+	Item.BROOM: "拾取 范围",
+	Item.STUB: "结算 经验",
+	Item.SPOOL: "召唤 射程",
+	Item.SKI: "冰控 防御",
+	Item.MUFF: "防御 范围",
+	Item.OIL: "灼烧 召唤",
+	Item.SPRINT: "冲刺 移速",
+	Item.FILTER: "暴击 暴伤",
+	Item.BELL: "收入 攻速",
+	Item.CHAIN_LOCK: "精英 击退",
+	Item.SEAL: "转粉 热度",
+	Item.SILK: "摆拍 移速",
+	Item.ROD: "精英 暴击",
+	Item.CUSHION: "生命 冲刺",
+	Item.TIMER: "冲刺 攻速",
+	Item.COMPASS: "拾取 经验",
+	Item.RUSH_PASS: "移速",
+	Item.WRAP: "生命",
+	Item.SPIKE: "反伤 防御",
+	Item.LIGHTBOX: "热度 结算",
+	Item.AMMO: "远程 攻速",
+	Item.WHISTLE: "回声 连击",
+	Item.RESERVE: "收入 悬赏",
+	Item.TRAINER: "近战 击退",
+	Item.FAN_BOOK: "转粉 召唤",
+	Item.CROWN: "增伤 热度",
+	Item.LACE_CUFF: "近战 暴击",
+	Item.TALLOW_BRICK: "火焰 灼烧",
+	Item.GOLD_STYLUS: "节拍 范围",
+	Item.HOLO_BADGE: "召唤 精英",
+	Item.RED_TASSEL: "远程 攻速",
+	Item.CHALK_BAG: "近战 击退",
+	Item.INK_PAD: "范围 精英",
+	Item.GOLDEN_TOKEN: "收入 结算",
+	Item.GLITTER_TAPE: "转粉 移速",
+	Item.JADE_PENDANT: "冰控 防御",
+	Item.BEARING_OIL: "近战 攻速",
+	Item.SUBWOOFER_COIL: "爆炸 回声",
+	Item.GIMBAL_GYRO: "召唤 射程",
+	Item.CRYSTAL_PICK: "暴击 范围",
+	Item.CUMIN_JAR: "灼烧 远程",
+	Item.TITAN_RIVET: "防御 近战",
+	Item.TAPIOCA_SCOOP: "爆炸 冰控",
+	Item.BRASS_RESONATOR: "击退 近战",
+	Item.TRANSFORMER_BOX: "热度 爆炸",
+	Item.ORIGAMI_FOIL: "召唤 生命",
+	Item.CASE_FOLDER: "精英 召唤",
+	Item.MAGNESIUM_WIRE: "灼烧 攻速",
+	Item.REFLECTIVE_TAPE: "射程 防御",
+	Item.CHILI_ESSENCE: "灼烧 火焰 透支",
+	Item.FROST_PRISM: "冰控 穿透 透支",
+	Item.BRAWLER_BELT: "近战 生命 透支",
+	Item.HAWKEYE_VISOR: "远程 暴伤 透支",
+	Item.DRONE_DOCK: "召唤 上限 透支",
+	Item.FEATHER_CLOAK: "闪避 移速 透支",
+	Item.SPIKED_PAULDRON: "反伤 防御",
+	Item.HYPE_CONTRACT: "热度 增伤 透支",
+	Item.ENCORE_TICKET: "回声 摆拍",
+	Item.MAGNETIC_BADGE: "拾取 收入",
+	Item.GOLD_ABACUS_RING: "折扣 返现",
+	Item.COUPON_CLIPPER: "刷新 结算",
+	Item.SPOTLIGHT_PRISM: "聚光 摆拍",
+	Item.RHYTHM_GLOVE: "连击 暴击",
+	Item.EXEC_GAVEL_PIN: "斩杀 精英",
+	Item.AEGIS_BUCKLE: "护盾 防御",
+	Item.ICE_FIRE_FLASK: "冰火 灼烧",
+	Item.FAN_MEGAPHONE: "转粉 爆破",
+	Item.SPRINT_ANKLET: "冲刺 闪避",
 }
 
 static func labels(id: int) -> PackedStringArray:
@@ -1345,7 +2344,7 @@ static func xp_for_level(lv: int) -> int:
 	if lv <= XP.size():
 		return XP[lv - 1]
 	var n := lv - XP.size()
-	return XP[XP.size() - 1] + 106 * n + 10 * n * (n + 1)
+	return XP[XP.size() - 1] + 159 * n + 15 * n * (n + 1)
 
 const FALLBACK_IDS := [-1, -2, -3]
 # [名称, 描述, 稀有度索引, 图标 item id]

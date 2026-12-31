@@ -15,7 +15,7 @@ const CLIPS := {
 
 var outfit := 0
 const HERO_CLIPS := ["idle","run","gather","release","follow","stand_shot","dash","hurt","signature"]
-const TYPES := ["","red_","pan_","pea_","shield_","bomb_","medic_","split_","ninja_","magnet_","shooter_","captain_","chick_","guard_","troll_","leech_","spammer_","heckler_","mimic_","vampire_","sniper_","tank_","phantom_","bomber_","buffer_","froster_","summoner_","juggernaut_","clickbait_","copyright_","toxic_","doxxer_","clonebot_","armorbear_","dronehater_","rumor_","cancelmob_","paywall_","lasertroll_","icebreaker_","megahater_"]
+const TYPES := ["","red_","pan_","pea_","shield_","bomb_","medic_","split_","ninja_","magnet_","shooter_","captain_","chick_","guard_","troll_","leech_","spammer_","heckler_","mimic_","vampire_","sniper_","tank_","phantom_","bomber_","buffer_","froster_","summoner_","juggernaut_","clickbait_","copyright_","toxic_","doxxer_","clonebot_","armorbear_","dronehater_","rumor_","cancelmob_","paywall_","lasertroll_","icebreaker_","megahater_","weaver_","pinwheel_","patcher_","skipper_","scissors_","ferry_","mine_","magnetar_","splitshot_","marshal_","frost_rail_","gong_"]
 
 # Shared clips live on this SpriteFrames resource. A hero entry owns its
 # textures, including the optional training set. Publishing only adds references.

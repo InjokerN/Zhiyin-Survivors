@@ -1,8 +1,9 @@
 extends RefCounted
 
 const RADII := {&"crate":28, &"truck":54, &"barrier":40, &"speaker":32, &"drum":29, &"cone":22, &"plant":31}
-const SOLID := [&"crate", &"truck", &"barrier", &"speaker", &"drum", &"cone", &"plant"]
-const BREAKABLE := [&"crate", &"cone", &"drum"]
+const Venues = preload("res://scripts/venues.gd")
+const SOLID := [&"crate", &"truck", &"barrier", &"speaker", &"drum", &"cone", &"plant"] + Venues.ANCHOR + Venues.CACHE
+const BREAKABLE := SOLID
 const THEMES := [
 	[&"cone", &"drum", &"crate"], [&"truck", &"plant", &"crate"],
 	[&"speaker", &"drum", &"barrier"], [&"plant", &"barrier", &"cone"],
@@ -16,6 +17,9 @@ class Prop extends RefCounted:
 	var origin: Vector2
 	var radius: float
 	var used := false
+	var target # MatchSim.Chick, kept separate from the moving enemy population.
+	var hit_flash := 0.0
+	var dash_hit := false
 	var active := false
 	var warning := false
 	var cooldown := 0.0
@@ -30,6 +34,13 @@ var spawn_count := 0
 var escape_direction := Vector2.RIGHT
 var speed_boost_left := 0.0
 
+static func durability(kind:StringName, wave:int) -> int:
+	var base := 200
+	if kind in Venues.CACHE or kind in [&"cone",&"crate",&"drum"]: base = 120
+	elif kind in Venues.ANCHOR: base = 300
+	elif kind==&"truck": base = 400
+	return roundi(base * (1.0 + 0.12*wave))
+
 func setup(game) -> void:
 	clear()
 	stage = game.stage
@@ -37,25 +48,33 @@ func setup(game) -> void:
 	var layout_rng := RandomNumberGenerator.new()
 	layout_rng.seed = hash([game.rng.seed, stage, &"stage_props"])
 	undercover_spawn = layout_rng.randi_range(6,15) if layout_rng.randf() < 0.32 else 0
-	# Randomize both the central play space and the wider arena. Reserve
-	# the entire swept footprint of a truck, including at its turning points.
-	var pool: Array = SOLID.duplicate()
-	pool.append_array(THEMES[act])
-	var count := layout_rng.randi_range(10,15)
-	var nearby := layout_rng.randi_range(3,5)
+	var id: int = game.hero_id
+	layout_rng.seed = hash([game.rng.seed, stage, id, &"venue"])
+	var flip := Vector2(1 if layout_rng.randf()<0.5 else -1,1 if layout_rng.randf()<0.5 else -1)
+	var pool: Array = THEMES[act].duplicate()
+	pool.erase(&"truck")
+	pool.append_array([&"crate",&"barrier",&"drum",&"speaker",&"cone",&"plant"])
+	# First act keeps fewer random props so themed landmarks do not crowd early movement.
+	var early := stage < 5
+	var count := layout_rng.randi_range(10 if early else 13, 13 if early else 17)
 	for i in count:
-		var kind: StringName = pool[layout_rng.randi_range(0,pool.size()-1)]
-		if i == 0: kind = THEMES[act][layout_rng.randi_range(0,2)]
-		if items.size() == 1 and kind == items[0].kind: kind = &"crate" if kind != &"crate" else &"cone"
-		var rad := float(RADII[kind])
+		var kind: StringName
+		if i == 4: kind = &"truck"
+		elif i in [0,2,5,7,9]: kind = Venues.ANCHOR[id]
+		elif i in [1,3,6,8]: kind = Venues.CACHE[id]
+		else: kind = pool[layout_rng.randi_range(0,pool.size()-1)]
+		var rad := float(RADII.get(kind,39 if kind==Venues.ANCHOR[id] else 29))
 		var track := 153.0 if kind == &"truck" else 0.0
 		var margin := Vector2(rad+track+40,rad+40)
-		for trial in 64:
-			var p := Vector2(layout_rng.randf_range(game.PLAY_MIN.x+margin.x,game.PLAY_MAX.x-margin.x),
-				layout_rng.randf_range(game.PLAY_MIN.y+margin.y,game.PLAY_MAX.y-margin.y))
-			if i < nearby and (track==0 or trial<40):
-				p = game.WORLD_CENTER + Vector2(layout_rng.randf_range(-515+track,515-track),layout_rng.randf_range(-210,238))
-			elif absf(p.x-game.WORLD_CENTER.x)<560 and absf(p.y-game.WORLD_CENTER.y)<285: continue
+		for trial in 90:
+			var p: Vector2
+			if trial<28 and i<10:
+				p = game.WORLD_CENTER + Venues.placement(id,i,layout_rng,flip)
+				if p != p.clamp(game.PLAY_MIN+margin,game.PLAY_MAX-margin): continue
+			else:
+				p = Vector2(layout_rng.randf_range(game.PLAY_MIN.x+margin.x,game.PLAY_MAX.x-margin.x),
+					layout_rng.randf_range(game.PLAY_MIN.y+margin.y,game.PLAY_MAX.y-margin.y))
+			if i>=4 and absf(p.x-game.WORLD_CENTER.x)<550 and absf(p.y-game.WORLD_CENTER.y)<280: continue
 			var delta: Vector2 = (p-game.WORLD_CENTER).abs()
 			if Vector2(maxf(delta.x-track,0.0),delta.y).length() < 183+rad: continue
 			if not free_at(p,rad+103,track): continue
@@ -65,8 +84,12 @@ func setup(game) -> void:
 			prop.origin = p
 			prop.radius = rad
 			prop.phase = layout_rng.randf_range(0.0,TAU)
+			prop.target = game.Chick.new()
+			prop.target.obstacle_radius = rad
+			prop.target.pos = p
+			prop.target.max_life = durability(kind,stage)
+			prop.target.life = prop.target.max_life
 			items.append(prop)
-			if track > 0: pool = pool.filter(func(k): return k != &"truck")
 			break
 
 func free_at(p: Vector2, clearance: float, track := 0.0) -> bool:
@@ -96,6 +119,14 @@ func step(game, dt: float) -> void:
 		if prop.used: continue
 		if prop.kind == &"truck":
 			prop.pos = prop.origin + Vector2(sin(clock * 0.37 + prop.phase) * 153.0, 0.0)
+		prop.target.pos = prop.pos
+		prop.hit_flash = maxf(0.0,prop.hit_flash-dt)
+		if game.dash_left<=0: prop.dash_hit = false
+		var e = prop.target
+		e.ring = maxf(0.0,e.ring-dt)
+		e.fragile = maxf(0.0,e.fragile-dt)
+		e.slow = maxf(0.0,e.slow-dt)
+		e.frozen = maxf(0.0,e.frozen-dt)
 
 func adjust_move(game, from: Vector2, to: Vector2, _dt: float) -> Vector2:
 	if game.stage != stage: setup(game)
@@ -104,9 +135,10 @@ func adjust_move(game, from: Vector2, to: Vector2, _dt: float) -> Vector2:
 		if prop.used or prop.kind not in SOLID: continue
 		var radius: float = prop.radius + game.hero_radius()
 		if not _crosses(from, candidate, prop.pos, radius): continue
-		if game.dash_left > 0.0 and prop.kind in BREAKABLE:
-			_break_prop(game, prop)
-			continue
+		if game.dash_left > 0.0 and not prop.dash_hit:
+			prop.dash_hit = true
+			hit(game,prop.target,roundi(45.0*game.power()))
+			if prop.used: continue
 		# A moving truck may overlap the hero. Allow outward movement to leave it.
 		if from.distance_squared_to(prop.pos) < radius*radius and candidate.distance_squared_to(prop.pos) >= from.distance_squared_to(prop.pos):
 			continue
@@ -129,14 +161,38 @@ func amp_multiplier(_at: Vector2) -> float:
 func speed_boost_factor() -> float:
 	return 1.0
 
-func projectile_blocked(game, shot, from: Vector2, to: Vector2) -> bool:
+func hit(game, target, damage:int) -> void:
+	if damage<=0 or target.life<=0: return
 	for prop in items:
-		if prop.used or prop.kind not in SOLID: continue
-		if not _crosses(from,to,prop.pos,prop.radius): continue
-		if shot.id != game.ENEMY_PEA_ID and prop.kind in BREAKABLE:
-			_break_prop(game,prop)
-		return true
-	return false
+		if prop.target!=target or prop.used: continue
+		target.hits += 1
+		target.life = maxi(0,target.life-damage)
+		prop.hit_flash = 0.12
+		if target.life==0: _break_prop(game,prop)
+		return
+
+func projectile_blocked(game, shot, from: Vector2, to: Vector2) -> bool:
+	var hostile: bool = shot.id==game.ENEMY_PEA_ID
+	var radius: float = 0.0 if hostile else game.projectile_radius(shot.id)
+	var first: Prop
+	var best := INF
+	for prop in items:
+		if prop.used or prop.target in shot.hit: continue
+		var d := from.distance_squared_to(prop.pos)
+		var contact := prop.radius+radius
+		# A wide projectile leaving cover should not hit the wall behind its owner.
+		if not hostile and d>prop.radius*prop.radius and (to-from).dot(prop.pos-from)<0: continue
+		if not _crosses(from,to,prop.pos,contact): continue
+		if d<best:
+			first = prop
+			best = d
+	if not first: return false
+	if not hostile:
+		if shot.id>=game.Item.BOWL:
+			game.Weapons.hit_solid(game,shot,first.target)
+		else:
+			game._damage(first.target,shot.id)
+	return true
 
 func consider_spawn(enemy) -> void:
 	spawn_count += 1
@@ -170,8 +226,12 @@ func _reveal(game, enemy) -> void:
 	game.hype.push_topic("#其实我是I坤#",game)
 
 func _break_prop(game, prop: Prop) -> void:
+	if prop.used: return
 	prop.used = true
-	if prop.kind == &"crate": _scatter(game,prop.pos,3,1)
+	prop.target.life = 0
+	game._fx("ring",prop.pos,prop.pos,prop.radius*1.65,"ffdc87",0.24)
+	if prop.kind == Venues.CACHE[game.hero_id]: Venues.reward(game,game.hero_id,prop.pos)
+	elif prop.kind == &"crate": _scatter(game,prop.pos,3,1)
 	elif prop.kind == &"drum":
 		game._fx("ring",prop.pos,prop.pos,168,"6ffaff",0.35)
 		for enemy in game.enemies:

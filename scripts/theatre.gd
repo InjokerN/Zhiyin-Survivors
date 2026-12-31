@@ -135,3 +135,43 @@ func _headline(label:String,p:Vector2,size:int,col:Color) -> void:
 	for side: int in [-1,1]:
 		glint(p+Vector2(side*space,0),16,GOLD,0.2)
 		glint(p+Vector2(side*(space+22),-13),7,MILK)
+
+func _draw_scene(sweep:float) -> void:
+	if mode==Mode.TITLE:
+		draw_origin = Vector2.ZERO
+		reset_xform()
+		_stage_backdrop(292,550,true)
+		_title_art()
+		return
+	draw_origin = -cam_pos
+	reset_xform()
+	farm.draw(self,game.stage,clock if mode==Mode.SHOP else game.elapsed)
+	if sweep>0:
+		_hero(game.elapsed)
+		_sweep_art(sweep)
+	elif mode!=Mode.SHOP:
+		_arena(game.elapsed)
+	draw_origin = Vector2.ZERO
+	reset_xform()
+
+func _sweep_art(sweep_time:float) -> void:
+	var t:=1.05-sweep_time
+	for i in 8:
+		glint(game.player+Vector2.from_angle(i*PI/4+t)*53,6+sin(t*18+i)*3,GOLD,t)
+	_effects()
+	word("第 %d 关通过！"%[game.stage+1],cam_pos+Vector2(640,282),47,GOLD,9)
+
+func _title_art() -> void:
+	var phase := clock * TAU * 14 / 12
+	var jump := absf(cos(phase))
+	shadow(Vector2(299,548),166-jump*12,27)
+	shadow(Vector2(471,548),61,15)
+	for i in 3:
+		var y := 329 + i*52
+		flat_line(Vector2(80-i*14,y),Vector2(215,y-24),10-i*2,PAPER)
+	pose("menu",clock,Vector2(262,366),462)
+	var ball_y := 494 - 105 * absf(sin(phase))
+	pose("ball",0,Vector2(457,ball_y),159,false,0.48*cos(phase))
+	for p in [Vector2(127,212), Vector2(466,138), Vector2(118,510),Vector2(498,328)]:
+		glint(p, 15+sin(p.x + clock*4)*4, INK)
+		glint(p, 10+sin(p.x + clock*4)*4, Color("fff871"))

@@ -15,10 +15,12 @@ func growth() -> void:
 	var g := Game.new(42)
 	var queue: Array[int] = []
 	var times: Array[float] = []
+	var previous := 0
 	for i in 25:
 		g.StageCfg.prepare_waves(i,g.rng,queue,times)
-		var original := roundi(g.StageCfg.stage_duration(i)*(1.24+0.06*i))
-		assert(queue.size()==(roundi(original*0.8) if i<5 else original))
+		assert(queue.size()>previous and queue.size()==times.size())
+		assert(queue.size()==g.StageCfg.wave_count(i) and times.back()<g.StageCfg.stage_duration(i))
+		previous = queue.size()
 	assert(g.reach(0)==188 and g.hit_damage(0,false)==12)
 	g._spawn(0)
 	var enemy: Game.Chick = g.enemies.back()
@@ -109,7 +111,7 @@ func merges() -> void:
 			assert(g.gear[1]==(3 if units==4 else (2 if units>=2 else 1)))
 			assert(g.spare.has(1)==(units==3))
 			assert(g.gear==projected.gear and g.money==projected.money and g.spare==projected.spare)
-		assert(g.weapon_units(1)==4 and g.money==938)
+		assert(g.weapon_units(1)==4 and g.money==924)
 		assert(g.sell(1) and g.weapon_units(1)==0)
 
 func interactions() -> void:
@@ -131,7 +133,7 @@ func interactions() -> void:
 			g.events._step_zones(g,3)
 			assert(g.hp==90)
 		g.events.clear_stage(g)
-	assert(seen.size()==24 and pickups.size()==5)
+	assert(seen.size()==g.events.EVENTS.size() and pickups.size()>=5)
 	g.hp=g.max_hp()
 	g.special._take(g,1)
 	assert(g.special.message=="生命已满")

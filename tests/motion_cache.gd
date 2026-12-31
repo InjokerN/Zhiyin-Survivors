@@ -32,7 +32,7 @@ func check_cache() -> void:
 		print("TITLE first_frame_ms=",(Time.get_ticks_usec()-start)/1000.0)
 	var base := Vector2i.ZERO
 	assert(m._heroes.keys()==[base] and not m.has_animation("training_idle"))
-	assert(m.generated_frames==1196 and not m.has_animation("training_signature"))
+	assert(m.generated_frames==1196+12*18+49+2+65 and not m.has_animation("training_signature"))
 	print("TITLE init_ms=",init_ms," frames=",m.generated_frames," bytes=",texture_bytes(m)+texture_bytes(m._heroes[base].accents))
 	var shared := m.sample_frame("menu",0)
 	var normal := m.sample_frame("idle",0)

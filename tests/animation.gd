@@ -27,7 +27,7 @@ func render() -> void:
 			assert(n==14 and unique.size()==14 and motion.get_animation_loop(clip))
 			assert(is_equal_approx(motion.get_animation_speed(clip),16.0))
 		print(clip," ",unique.size()," unique frames of ",n)
-	assert(count == 1294)
+	assert(count == 1294 + 12 * 18 + 49 + 2 + 65)
 	print("Total: ",count)
 	var poses := Image.create(7*156,4*156,false,Image.FORMAT_RGBA8)
 	poses.fill(Color("ffd68e"))

@@ -157,6 +157,122 @@ const ICONS := {
 	162: '<polygon points="50,14 82,34 82,66 50,86 18,66 18,34" fill="#60d8ff" stroke-width="4"/><circle cx="50" cy="50" r="14" fill="#fff9dd" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="#5ae5a5" stroke-width="0"/>', # 应援力场发生器
 	163: '<path d="M22 56V44Q22 18 50 18Q78 18 78 44V56" fill="none" stroke="#ff5260" stroke-width="6"/><rect x="14" y="48" width="16" height="26" rx="6" fill="#c77dff" stroke-width="4"/><rect x="70" y="48" width="16" height="26" rx="6" fill="#c77dff" stroke-width="4"/><path d="M50 66C36 52 46 42 50 50C54 42 64 52 50 66Z" fill="#ff5260" stroke-width="2"/>', # 暴击回血耳机
 	164: '<polygon points="50,10 60,26 78,20 74,38 90,48 74,58 78,76 60,70 50,86 40,70 22,76 26,58 10,48 26,38 22,20 40,26" fill="#ff943d" stroke-width="4"/><circle cx="50" cy="48" r="16" fill="#586294" stroke-width="3"/>', # 反伤刺猬徽章
+	165: '<path d="M13 74L68 13Q80 6 89 21L32 88Z" fill="#ff893b"/><path d="M29 59L45 74M56 32L72 47" fill="none" stroke="#fffada" stroke-width="6"/>', # 接力短棒
+	166: '<path d="M19 12L83 54L55 58L65 82L47 89L36 62L15 80Z" fill="#459be9"/><path d="M32 35L51 48" fill="none" stroke="#fffada" stroke-width="6"/>', # 导播指针
+	167: '<path d="M17 43A33 33 0 1 0 83 43A33 33 0 1 0 17 43M24 72H76L85 88H15Z" fill="#29c6ad"/><path d="M50 23V61M30 42H70M37 29L63 55M37 55L63 29" fill="none" stroke="#fffada" stroke-width="6"/>', # 雪景水晶球
+	168: '<path d="M10 46L70 16L87 59L27 73Z M31 71L26 88H59L48 68Z" fill="#ffc329"/><path d="M60 26L73 56M25 47L33 62" fill="none" stroke="#fffada" stroke-width="6"/>', # 开场礼炮
+	169: '<path d="M12 82L40 49L53 60L22 92Z M43 53L87 10L50 59Z" fill="#f7549d"/><path d="M19 81L39 59M62 17V34M53 26H71" fill="none" stroke="#fffada" stroke-width="6"/>', # 指挥棒
+	170: '<path d="M10 64L36 51L60 74L44 91Z M35 55L66 14L83 24L51 68Z" fill="#ff893b"/><path d="M52 46L67 27M24 68L40 80" fill="none" stroke="#fffada" stroke-width="6"/>', # 舞台吸尘器
+	171: '<path d="M14 18L79 70L69 88L24 50Z M86 18L20 70L28 88L76 48Z" fill="#ffc329"/><path d="M45 47L55 54" fill="none" stroke="#fffada" stroke-width="6"/>', # 查票钳
+	172: '<path d="M50 7L88 35L50 76L12 35Z M50 76Q73 68 62 92L40 82Z" fill="#29c6ad"/><path d="M50 14V67M22 36H78" fill="none" stroke="#fffada" stroke-width="6"/>', # 纸鸢小队
+	173: '<path d="M11 69L69 11H90L32 69Z M10 89L68 31H89L31 89Z" fill="#459be9"/><path d="M31 60L68 23M34 77L71 40" fill="none" stroke="#fffada" stroke-width="6"/>', # 冰场界线
+	174: '<path d="M10 36Q11 10 43 22L65 74Q37 98 25 73Z M47 25Q71 4 81 27L93 64Q84 79 72 78Z" fill="#f7549d"/><path d="M21 41L35 69M63 25L80 63" fill="none" stroke="#fffada" stroke-width="6"/>', # 铜钹对拍
+	175: '<path d="M26 23H74Q96 50 74 75H26Q4 50 26 23Z M32 12H68V22H32Z M35 75H65V86H35Z" fill="#29c6ad"/><path d="M50 33V66M34 48H66" fill="none" stroke="#fffada" stroke-width="6"/>', # 走马灯
+	176: '<path d="M8 81L75 9L90 20L22 91Z" fill="#ff893b"/><path d="M28 72L38 80M56 41L65 48" fill="none" stroke="#fffada" stroke-width="6"/>', # 撑杆跳杆
+	177: '<path d="M50 10L91 81H9Z" fill="#f7549d"/><path d="M21 61L48 47L72 55M48 47L61 75" fill="none" stroke="#fffada" stroke-width="6"/>', # 三棱舞灯
+	178: '<path d="M9 18H91V76H9Z M40 76H60V88H40Z" fill="#ffc329"/><path d="M19 57L35 40L47 52L76 27M63 27H76V40" fill="none" stroke="#fffada" stroke-width="6"/>', # 行情滚屏
+	179: '<path d="M43 9H57V34H72V46H57V73L79 55L74 47L92 50L84 74L81 66Q50 110 16 68L9 74V48L28 50L22 57L43 73V46H27V34H43Z" fill="#459be9"/><path d="M44 19H55" fill="none" stroke="#fffada" stroke-width="6"/>', # 落幕铁锚
+	180: '<path d="M9 23H91V79H9Z" fill="#29c6ad"/><path d="M14 29L50 57L86 29M14 73L36 54M86 73L64 54" fill="none" stroke="#fffada" stroke-width="6"/>', # 应援信封
+	181: '<path d="M10 80C22 4 91 4 88 42S27 29 49 73L80 58L75 91Q30 102 27 63T69 38Q54 19 10 80Z" fill="#f7549d"/><path d="M46 84L68 76" fill="none" stroke="#fffada" stroke-width="6"/>', # 彩带长绸
+	182: '<path d="M48 9H64L54 59L74 81H23L43 58Z M9 18L41 21L23 41L40 43L12 68L19 48H6L24 30Z" fill="#459be9"/><path d="M34 78H60" fill="none" stroke="#fffada" stroke-width="6"/>', # 引雷天线
+	183: '<path d="M29 17H71L64 32Q93 48 82 81H17Q9 47 36 32Z" fill="#ff893b"/><path d="M32 33H66M50 45V70M37 58H63" fill="none" stroke="#fffada" stroke-width="6"/>', # 防滑掌粉
+	184: '<path d="M10 16H90V84H10Z" fill="#459be9"/><path d="M23 44V29H38M23 58V71H38M62 29H77V44M62 71H77V58M46 50H54" fill="none" stroke="#fffada" stroke-width="6"/>', # 取景框
+	185: '<path d="M32 12H68L75 28V76L66 87H34L25 76V28Z" fill="#29c6ad"/><path d="M32 28H68M32 72H68M43 39L59 56M59 39L43 56" fill="none" stroke="#fffada" stroke-width="6"/>', # 冰镇汽水
+	186: '<path d="M17 66Q7 33 37 32H57Q79 33 79 53T55 75H38L29 87Z" fill="#ffc329"/><path d="M26 61Q17 42 43 43T56 63H42M77 13V29M68 21H86" fill="none" stroke="#fffada" stroke-width="6"/>', # 焰火引线
+	187: '<path d="M19 10H66L83 28V90H19Z" fill="#f7549d"/><path d="M42 63V35L66 28V58M32 65H43M56 60H66" fill="none" stroke="#fffada" stroke-width="6"/>', # 手写总谱
+	188: '<path d="M15 66L44 45L70 62L64 90H23Z M44 48L70 8L82 16L58 56Z" fill="#ff893b"/><path d="M35 68L34 82M49 69V83" fill="none" stroke="#fffada" stroke-width="6"/>', # 清场刷
+	189: '<path d="M10 29L75 12L89 69L24 86Z" fill="#ffc329"/><path d="M27 46L62 36M31 60L52 54M67 32L74 61" fill="none" stroke="#fffada" stroke-width="6"/>', # 连号票根
+	190: '<path d="M24 15H76V29H69V71H76V85H24V71H31V29H24Z" fill="#29c6ad"/><path d="M37 39L62 32M37 52L62 45M37 65L62 58" fill="none" stroke="#fffada" stroke-width="6"/>', # 风筝线轴
+	191: '<path d="M17 19H54L60 47L87 60V78H15Z M24 78L28 91L34 78M64 78L69 91L75 78" fill="#459be9"/><path d="M28 33H45M30 45H48M20 68H77" fill="none" stroke="#fffada" stroke-width="6"/>', # 雪地钉鞋
+	192: '<path d="M12 54Q12 4 50 8Q88 4 88 54H76Q76 22 50 22Q24 22 24 54Z M10 46H37V82H10Z M63 46H90V82H63Z" fill="#f7549d"/><path d="M23 57V71M77 57V71" fill="none" stroke="#fffada" stroke-width="6"/>', # 消音耳罩
+	193: '<path d="M35 12H65V35L80 48V86H20V48L35 35Z" fill="#29c6ad"/><path d="M39 24H61M50 48Q30 73 50 73Q70 73 50 48" fill="none" stroke="#fffada" stroke-width="6"/>', # 灯芯油
+	194: '<path d="M9 48L38 18L61 47L87 53L91 73H26Z" fill="#ff893b"/><path d="M31 42L41 34M43 51L52 43M28 63H82" fill="none" stroke="#fffada" stroke-width="6"/>', # 助跑鞋
+	195: '<path d="M16 49A34 34 0 1 0 84 49A34 34 0 1 0 16 49" fill="#f7549d"/><path d="M32 42L45 29M32 59L58 33M47 65L66 46" fill="none" stroke="#fffada" stroke-width="6"/>', # 镜头滤片
+	196: '<path d="M16 74L26 60Q23 22 44 21V11H56V21Q77 22 74 60L84 74Z M41 75V86H59V75Z" fill="#ffc329"/><path d="M35 56L40 36" fill="none" stroke="#fffada" stroke-width="6"/>', # 开市铃
+	197: '<path d="M30 45V28A20 20 0 0 1 70 28V45H58V28A8 8 0 0 0 42 28V45Z M16 43H84V87H16Z" fill="#459be9"/><path d="M50 58V73" fill="none" stroke="#fffada" stroke-width="6"/>', # 舞台锚链
+	198: '<path d="M50 9L63 17H77L80 32L91 49L80 66L75 83L57 84L46 93L31 83L16 77L17 63L7 49L18 34L22 17L38 18Z" fill="#29c6ad"/><path d="M50 66L32 44Q38 31 50 42Q62 31 68 44Z" fill="none" stroke="#fffada" stroke-width="6"/>', # 蜡封爱心
+	199: '<path d="M12 18L48 36L88 18V71L50 58L12 76Z M40 40H60V62H40Z" fill="#f7549d"/><path d="M22 35L34 43M66 49L78 41" fill="none" stroke="#fffada" stroke-width="6"/>', # 流苏发带
+	200: '<path d="M17 28L41 14L82 55L60 82L18 44Z" fill="#459be9"/><path d="M30 29L60 57M65 21L78 10M74 32L90 27" fill="none" stroke="#fffada" stroke-width="6"/>', # 避雷夹
+	201: '<path d="M17 25Q50 14 84 25L89 74Q50 88 11 74Z" fill="#ff893b"/><path d="M49 37V65M34 51H64" fill="none" stroke="#fffada" stroke-width="6"/>', # 落地软垫
+	202: '<path d="M14 55A36 36 0 1 0 86 55A36 36 0 1 0 14 55 M39 9H61V20H39Z" fill="#f7549d"/><path d="M50 34V54L67 64" fill="none" stroke="#fffada" stroke-width="6"/>', # 候场秒表
+	203: '<path d="M10 50A40 40 0 1 0 90 50A40 40 0 1 0 10 50" fill="#29c6ad"/><path d="M32 69L43 43L70 31L57 57Z" fill="none" stroke="#fffada" stroke-width="6"/>', # 巡演罗盘
+	204: '<path d="M19 32L72 14L86 69L33 86Z" fill="#ff893b"/><path d="M46 32L35 56H58L51 72L68 46H48Z" fill="none" stroke="#fffada" stroke-width="6"/>', # 速通腕带
+	205: '<path d="M15 69Q17 13 87 10L77 36L63 39L70 46Q58 76 24 75L15 90L8 86Z" fill="#29c6ad"/><path d="M22 75L68 29" fill="none" stroke="#fffada" stroke-width="6"/>', # 轻羽披肩
+	206: '<path d="M15 37L31 13L40 31L64 18L67 35L87 43L75 77L32 89Z" fill="#459be9"/><path d="M31 50L37 66M50 44L55 60M69 43L73 55" fill="none" stroke="#fffada" stroke-width="6"/>', # 铆钉护肘
+	207: '<path d="M12 14H88V71H12Z M38 71V87H62V71Z" fill="#ffc329"/><path d="M24 47L40 31L52 50L74 28M26 59H73" fill="none" stroke="#fffada" stroke-width="6"/>', # 灯箱广告
+	208: '<path d="M17 18H82V71L69 87H27L17 71Z" fill="#459be9"/><path d="M33 33V63M50 33V63M67 33V63" fill="none" stroke="#fffada" stroke-width="6"/>', # 备用弹匣
+	209: '<path d="M10 23L64 37Q91 39 86 66Q72 99 41 73L34 54L9 46Z" fill="#f7549d"/><path d="M54 60A9 9 0 1 0 72 60A9 9 0 1 0 54 60" fill="none" stroke="#fffada" stroke-width="6"/>', # 节拍口哨
+	210: '<path d="M27 13H73L61 36Q94 54 81 83H19Q6 54 39 36Z" fill="#ffc329"/><path d="M31 34H69M43 53L50 61L57 53M50 61V74M42 66H58" fill="none" stroke="#fffada" stroke-width="6"/>', # 备用金袋
+	211: '<path d="M15 35L68 11L87 66L31 88Z" fill="#ff893b"/><path d="M43 44L69 53M45 64L61 36" fill="none" stroke="#fffada" stroke-width="6"/>', # 私教臂章
+	212: '<path d="M11 17Q40 12 50 24Q60 12 89 17V80Q62 76 50 88Q38 76 11 80Z" fill="#29c6ad"/><path d="M50 29V76M21 34H38M62 34H79M22 51H35" fill="none" stroke="#fffada" stroke-width="6"/>', # 签售手册
+	213: '<path d="M10 24L34 45L50 10L66 45L90 24L79 79H21Z" fill="#f7549d"/><path d="M27 68H73M49 45V54" fill="none" stroke="#fffada" stroke-width="6"/>', # 返场花冠
+	214: '<path d="M32 70L76 7Q86 29 41 75ZM68 70L24 7Q14 29 59 75Z" fill="#c2f4ff"/><circle cx="50" cy="47" r="9" fill="#ffce5c"/><g fill="#fa4771"><circle cx="28" cy="75" r="17"/><circle cx="72" cy="75" r="17"/></g><g fill="#fff4dc"><circle cx="28" cy="75" r="7"/><circle cx="72" cy="75" r="7"/></g>', # 蔷薇银剪
+	215: '<path d="M11 25Q14 9 28 17Q40 3 50 17Q60 3 72 17Q86 9 89 25L81 70Q82 89 67 82Q58 96 50 83Q42 96 33 82Q18 89 19 70Z" fill="#fff5f7"/><path d="M12 31Q50 44 88 31L83 64Q50 76 17 64Z" fill="#3858ab"/><path d="M50 52L23 38V63ZM50 52L77 38V63Z" fill="#80dfff"/><circle cx="50" cy="52" r="14" fill="#ff3761"/><path d="M43 52Q47 41 55 50L50 56" stroke="#ffbfaa" fill="none"/>', # 蕾丝腕带
+	216: '<ellipse cx="44" cy="58" rx="28" ry="18" fill="#ff5238"/><path d="M66 50L90 18" stroke="#c77d38" stroke-width="8" fill="none"/><ellipse cx="44" cy="54" rx="20" ry="10" fill="#ff943d"/><circle cx="38" cy="50" r="5" fill="#fff3b0" stroke="none"/><circle cx="52" cy="55" r="4" fill="#fff3b0" stroke="none"/>', # 老灶红油勺
+	217: '<rect x="12" y="22" width="76" height="56" rx="8" fill="#2f2342"/><circle cx="44" cy="50" r="22" fill="#46d8ff"/><circle cx="44" cy="50" r="8" fill="#ff66d9"/><path d="M76 28V62L62 56" fill="none" stroke="#ffcf37" stroke-width="5"/>', # 霓虹搓碟盘
+	218: '<polygon points="50,14 82,78 18,78" fill="#586294"/><circle cx="50" cy="48" r="16" fill="#66ffd8"/><circle cx="50" cy="48" r="7" fill="#fff9dd" stroke="none"/><path d="M50 10V20M16 32L28 38M84 32L72 38" fill="none" stroke="#ffcf37" stroke-width="4"/>', # 巡场警戒哨
+	219: '<rect x="20" y="18" width="18" height="64" rx="5" fill="#ff6b57"/><rect x="42" y="14" width="18" height="68" rx="5" fill="#ffcf37"/><rect x="64" y="20" width="16" height="62" rx="5" fill="#ff6b57"/><path d="M26 30H74" fill="none" stroke="#fff9dd" stroke-width="4"/>', # 快板连珠
+	220: '<rect x="12" y="34" width="18" height="32" rx="5" fill="#586294"/><rect x="70" y="34" width="18" height="32" rx="5" fill="#586294"/><rect x="30" y="44" width="40" height="12" rx="4" fill="#ffcf37"/><path d="M18 40V58M78 40V58" fill="none" stroke="#fff9dd" stroke-width="3"/>', # 铁山飞哑铃
+	221: '<rect x="20" y="20" width="60" height="28" rx="6" fill="#ff5260"/><path d="M50 48V82" fill="none" stroke="#ffcf37" stroke-width="8"/><rect x="28" y="26" width="44" height="8" rx="2" fill="#fff9dd" stroke="none"/>', # 控评滚轮章
+	222: '<polygon points="24,80 76,80 66,46 34,46" fill="#ff943d"/><circle cx="38" cy="30" r="10" fill="#ffcf37"/><circle cx="62" cy="26" r="11" fill="#ffcf37"/><circle cx="50" cy="40" r="9" fill="#fff3b0"/>', # 撒币喷泉机
+	223: '<circle cx="36" cy="52" r="24" fill="#ff7ab8"/><circle cx="64" cy="48" r="24" fill="#ffcf37"/><path d="M20 42L48 64M52 34L80 58M36 28L36 74" fill="none" stroke="#fff9dd" stroke-width="4"/>', # 闪耀花球
+	224: '<path d="M50 82L12 34Q50 8 88 34Z" fill="#60d8ff"/><path d="M50 82V20M50 82L28 28M50 82L72 28" fill="none" stroke="#fff9dd" stroke-width="3"/>', # 折扇寒风
+	225: '<circle cx="50" cy="52" r="28" fill="#ff5238"/><circle cx="50" cy="52" r="16" fill="#ffcf37"/><path d="M24 26L42 42" fill="none" stroke="#fff9dd" stroke-width="5"/><circle cx="50" cy="52" r="6" fill="#ff5238" stroke="none"/>', # 烈焰溜溜球
+	226: '<rect x="14" y="24" width="72" height="52" rx="10" fill="#342337"/><circle cx="50" cy="50" r="20" fill="#a578ff"/><circle cx="50" cy="50" r="9" fill="#ffcf37"/><path d="M22 34H30M70 34H78" fill="none" stroke="#fff9dd" stroke-width="4"/>', # 低音重炮
+	227: '<circle cx="50" cy="50" r="24" fill="#586294"/><circle cx="50" cy="50" r="13" fill="#66ffd8"/><circle cx="54" cy="46" r="4" fill="#fff9dd" stroke="none"/><path d="M18 50H26M74 50H82M50 18V26M50 74V82" fill="none" stroke="#ffcf37" stroke-width="5"/>', # 跟拍云台机
+	228: '<rect x="18" y="30" width="64" height="44" rx="8" fill="#ff6a2b"/><path d="M26 38H74" fill="none" stroke="#fff3b0" stroke-width="5"/><circle cx="38" cy="54" r="6" fill="#ffcf37"/><circle cx="62" cy="56" r="5" fill="#ffcf37"/>', # 秘制牛油块
+	229: '<path d="M24 78L72 22L82 32L34 88Z" fill="#ffcf37"/><circle cx="28" cy="76" r="10" fill="#ff66d9"/><path d="M68 20L84 12" fill="none" stroke="#fff9dd" stroke-width="4"/>', # 金镀唱针
+	230: '<polygon points="50,12 82,30 82,66 50,88 18,66 18,30" fill="#66ffd8"/><polygon points="50,24 70,38 70,60 50,74 30,60 30,38" fill="#342337"/><circle cx="50" cy="49" r="9" fill="#ffcf37"/>', # 防伪全息章
+	231: '<path d="M46 18H56V56H46Z" fill="#ffcf37"/><path d="M51 52Q28 66 22 86M51 52Q74 66 78 86M51 54V88" fill="none" stroke="#ff5260" stroke-width="7"/>', # 红绸快板穗
+	232: '<path d="M26 28H74L80 82H20Z" fill="#fff9dd"/><path d="M32 28V18H68V28" fill="none" stroke="#586294" stroke-width="5"/><circle cx="50" cy="56" r="12" fill="#d9e2ec" stroke="none"/>', # 举重镁粉袋
+	233: '<rect x="16" y="34" width="68" height="44" rx="10" fill="#c76041"/><rect x="24" y="42" width="52" height="28" rx="6" fill="#ff5260"/><path d="M34 52H66" fill="none" stroke="#ffcf37" stroke-width="4"/>', # 朱砂印泥盒
+	234: '<circle cx="50" cy="50" r="34" fill="#ffcf37"/><circle cx="50" cy="50" r="24" fill="#ff943d"/><polygon points="50,30 56,44 70,44 59,54 63,68 50,59 37,68 41,54 30,44 44,44" fill="#fff9dd" stroke="none"/>', # 涨停纪念币
+	235: '<circle cx="50" cy="50" r="32" fill="#ff66d9"/><circle cx="50" cy="50" r="14" fill="#fff9dd"/><path d="M68 72L90 84" fill="none" stroke="#66ffd8" stroke-width="7"/>', # 镭射彩带卷
+	236: '<polygon points="50,16 74,48 50,84 26,48" fill="#60d8ff"/><circle cx="50" cy="48" r="10" fill="#fff9dd"/><path d="M50 8V16" fill="none" stroke="#ffcf37" stroke-width="5"/>', # 寒玉扇坠
+	237: '<path d="M50 14Q82 52 72 74Q50 92 28 74Q18 52 50 14Z" fill="#ff943d"/><circle cx="44" cy="60" r="8" fill="#fff3b0" stroke="none"/>', # 高速轴承油
+	238: '<circle cx="50" cy="50" r="34" fill="#342337"/><circle cx="50" cy="50" r="24" fill="none" stroke="#a578ff" stroke-width="6"/><circle cx="50" cy="50" r="10" fill="#ffcf37"/>', # 超重低音圈
+	239: '<circle cx="50" cy="50" r="34" fill="none" stroke="#586294" stroke-width="6"/><ellipse cx="50" cy="50" rx="34" ry="14" fill="none" stroke="#66ffd8" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="#ffcf37"/>', # 三轴稳定器
+	240: '<polygon points="18,82 34,18 82,36 66,82" fill="#2f2342"/><path d="M36 28V76M48 32V76M60 36V76M72 40V76" stroke="#70ecff" stroke-width="4" fill="none"/><path d="M24 22L78 40" stroke="#ff66d9" stroke-width="5" fill="none"/>', # 激光竖琴
+	241: '<path d="M18 82L82 18" stroke="#c77d38" stroke-width="6" fill="none"/><rect x="34" y="42" width="16" height="16" rx="4" transform="rotate(-45 42 50)" fill="#ff5238"/><rect x="52" y="24" width="16" height="16" rx="4" transform="rotate(-45 60 32)" fill="#ff943d"/><circle cx="64" cy="24" r="4" fill="#fff3b0" stroke="none"/>', # 爆辣烤串签
+	242: '<circle cx="50" cy="50" r="34" fill="#586294"/><circle cx="50" cy="50" r="22" fill="#6effd8"/><circle cx="50" cy="50" r="10" fill="#fff9dd"/><path d="M22 30L34 22M78 70L66 78" stroke="#ffcf37" stroke-width="4" fill="none"/>', # 反黑圆盾镖
+	243: '<rect x="26" y="30" width="48" height="54" rx="10" fill="#c79266"/><rect x="22" y="24" width="56" height="12" rx="4" fill="#ffcf37"/><circle cx="40" cy="68" r="6" fill="#342337" stroke="none"/><circle cx="58" cy="64" r="6" fill="#342337" stroke="none"/><path d="M56 24L68 8" stroke="#ff6699" stroke-width="6" fill="none"/>', # 波霸奶茶炮
+	244: '<circle cx="42" cy="54" r="28" fill="#ffcf37"/><circle cx="42" cy="54" r="12" fill="#ff943d"/><path d="M62 34L86 14" stroke="#ff5260" stroke-width="8" fill="none"/><circle cx="86" cy="14" r="6" fill="#fff3b0"/>', # 开道铜锣槌
+	245: '<rect x="16" y="22" width="68" height="44" rx="8" fill="#2f2342"/><rect x="24" y="30" width="52" height="28" rx="4" fill="#ff66d9"/><path d="M36 44H64M50 66V86" stroke="#ffcf37" stroke-width="6" fill="none"/>', # 悬灯招牌砸
+	246: '<polygon points="16,52 50,24 84,52 50,44" fill="#fff9dd"/><polygon points="50,24 62,68 38,68" fill="#ffcf37"/><path d="M34 40L50 56L66 40" stroke="#ff943d" stroke-width="4" fill="none"/>', # 祈愿千纸鹤
+	247: '<rect x="24" y="22" width="52" height="24" rx="6" fill="#c76041"/><path d="M50 46V82" stroke="#ffcf37" stroke-width="8" fill="none"/><circle cx="24" cy="34" r="7" fill="#66ffd8"/><circle cx="76" cy="34" r="7" fill="#66ffd8"/>', # 巡回法槌机
+	248: '<path d="M22 82L70 30" stroke="#586294" stroke-width="7" fill="none"/><polygon points="72,12 78,24 90,26 80,34 84,46 72,38 60,46 64,34 54,26 66,24" fill="#ffcf37"/>', # 仙女烟花棒
+	249: '<polygon points="50,16 78,78 22,78" fill="#ff8c3a"/><path d="M34 52H66M28 66H72" stroke="#fff9dd" stroke-width="6" fill="none"/><rect x="16" y="76" width="68" height="10" rx="3" fill="#342337"/>', # 路锥封锁炮
+	250: '<path d="M20 82L64 38" stroke="#c77d38" stroke-width="8" fill="none"/><ellipse cx="70" cy="32" rx="18" ry="12" transform="rotate(-45 70 32)" fill="#ffcf37"/><path d="M58 24L80 42" stroke="#ff5260" stroke-width="4" fill="none"/>', # 鸡毛掸子
+	251: '<path d="M16 44L72 22V74L16 54Z" fill="#ff6699"/><rect x="20" y="54" width="14" height="26" rx="4" fill="#342337"/><path d="M80 34Q90 48 80 62" stroke="#ffcf37" stroke-width="5" fill="none"/>', # 热搜扩音筒
+	252: '<polygon points="50,14 82,42 50,86 18,42" fill="#70ecff"/><polygon points="50,26 68,42 50,68 32,42" fill="#fff9dd" stroke="none"/>', # 水晶拨片
+	253: '<rect x="30" y="28" width="40" height="54" rx="8" fill="#ff943d"/><rect x="26" y="18" width="48" height="14" rx="4" fill="#ff5238"/><circle cx="44" cy="54" r="5" fill="#fff3b0" stroke="none"/><circle cx="58" cy="64" r="5" fill="#fff3b0" stroke="none"/>', # 孜然撒料罐
+	254: '<circle cx="50" cy="50" r="32" fill="#6effd8"/><circle cx="50" cy="50" r="16" fill="#586294"/><path d="M36 50H64M50 36V64" stroke="#fff9dd" stroke-width="4" fill="none"/>', # 钛金铆钉
+	255: '<ellipse cx="42" cy="62" rx="26" ry="14" fill="#c79266"/><path d="M64 56L88 22" stroke="#ffcf37" stroke-width="7" fill="none"/><circle cx="38" cy="60" r="6" fill="#342337" stroke="none"/><circle cx="50" cy="62" r="5" fill="#342337" stroke="none"/>', # 黑糖珍珠勺
+	256: '<circle cx="50" cy="50" r="34" fill="#ffcf37"/><circle cx="50" cy="50" r="22" fill="#c77d38"/><circle cx="50" cy="50" r="9" fill="#fff9dd"/>', # 黄铜共鸣腔
+	257: '<rect x="18" y="22" width="64" height="56" rx="8" fill="#342337"/><polygon points="54,28 34,54 50,54 44,74 68,46 52,46" fill="#ffcf37"/>', # 高压镇流器
+	258: '<polygon points="20,26 80,26 68,78 32,78" fill="#ffcf37"/><path d="M20 26L50 54L80 26M50 54V78" stroke="#fff9dd" stroke-width="4" fill="none"/>', # 流金折纸
+	259: '<rect x="18" y="20" width="64" height="64" rx="6" fill="#c76041"/><rect x="34" y="14" width="32" height="14" rx="3" fill="#ffcf37"/><path d="M30 44H70M30 58H58" stroke="#fff9dd" stroke-width="5" fill="none"/>', # 铁证卷宗夹
+	260: '<path d="M18 74C28 24 72 76 82 26" stroke="#ffcf37" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="10" fill="#fff9dd"/>', # 高纯镁光丝
+	261: '<rect x="14" y="34" width="72" height="32" rx="6" fill="#ff8c3a"/><path d="M28 34L44 66M52 34L68 66" stroke="#fff9dd" stroke-width="8" fill="none"/>', # 荧光反光条
+	262: '<rect x="30" y="24" width="40" height="60" rx="10" fill="#d93829"/><rect x="38" y="14" width="24" height="12" rx="3" fill="#ffcf37"/><path d="M50 38C60 50 62 62 50 70C38 62 40 50 50 38Z" fill="#fff3b0"/>', # 浓缩辣椒精
+	263: '<polygon points="50,12 84,50 50,88 16,50" fill="#63d8ff"/><polygon points="50,24 70,50 50,76 30,50" fill="#cbf4ff"/><circle cx="50" cy="50" r="7" fill="#ffffff"/>', # 极寒折光棱
+	264: '<rect x="12" y="34" width="76" height="32" rx="8" fill="#4a312c"/><ellipse cx="50" cy="50" rx="22" ry="18" fill="#ffcf37"/><circle cx="50" cy="50" r="7" fill="#ff8c3a"/>', # 金腰带护腹
+	265: '<path d="M14 50C26 28 74 28 86 50C74 72 26 72 14 50Z" fill="#2c3e50"/><circle cx="50" cy="50" r="16" fill="#5fe3ff"/><circle cx="50" cy="50" r="6" fill="#ff5252"/>', # 鹰眼导播镜
+	266: '<rect x="18" y="28" width="64" height="50" rx="8" fill="#5f6c7b"/><rect x="34" y="16" width="32" height="14" rx="4" fill="#ffcf37"/><circle cx="38" cy="53" r="8" fill="#88eaff"/><circle cx="62" cy="53" r="8" fill="#88eaff"/>', # 便携机库箱
+	267: '<path d="M50 14C26 26 16 54 22 86L50 72L78 86C84 54 74 26 50 14Z" fill="#9b72ff"/><path d="M50 22C34 32 28 52 32 74L50 64L68 74C72 52 66 32 50 22Z" fill="#d9c6ff"/>', # 幻影羽披风
+	268: '<path d="M18 68C18 34 38 22 50 22C62 22 82 34 82 68Z" fill="#6d7b8d"/><polygon points="28,36 16,18 40,28" fill="#ffcf37"/><polygon points="72,36 84,18 60,28" fill="#ffcf37"/>', # 反黑刺甲肩
+	269: '<rect x="22" y="16" width="56" height="68" rx="6" fill="#fff3d1"/><path d="M32 34H68M32 48H68M32 62H54" stroke="#d93829" stroke-width="5"/><circle cx="64" cy="64" r="10" fill="#ff5252"/>', # 热搜对赌书
+	270: '<rect x="14" y="30" width="72" height="40" rx="6" fill="#ff7c41"/><path d="M34 30V70M66 30V70" stroke="#fff3b0" stroke-width="4" stroke-dasharray="6,4"/><circle cx="50" cy="50" r="8" fill="#ffcf37"/>', # 返场纪念票
+	271: '<circle cx="50" cy="50" r="34" fill="#ff8c3a"/><circle cx="50" cy="50" r="22" fill="#fff3d1"/><path d="M38 42V56A12 12 0 0 0 62 56V42" stroke="#d93829" stroke-width="7" fill="none"/>', # 强磁应援章
+	272: '<circle cx="50" cy="50" r="26" stroke="#ffcf37" stroke-width="10" fill="none"/><rect x="34" y="16" width="32" height="16" rx="4" fill="#ff8c3a"/><circle cx="44" cy="24" r="3" fill="#fff3b0"/><circle cx="56" cy="24" r="3" fill="#fff3b0"/>', # 金算盘指环
+	273: '<rect x="18" y="26" width="64" height="48" rx="8" fill="#46c48a"/><path d="M30 44H70M30 56H54" stroke="#fff9dd" stroke-width="5"/><circle cx="68" cy="26" r="10" fill="#ffcf37"/>', # 拼团省钱夹
+	274: '<circle cx="50" cy="50" r="30" fill="#fff3b0"/><polygon points="50,14 82,68 18,68" fill="#63d8ff" opacity="0.8"/><circle cx="50" cy="50" r="9" fill="#ffcf37"/>', # 追光聚能镜
+	275: '<path d="M28 82V42C28 28 38 22 44 30V44M44 30C44 18 56 18 56 30V44M56 32C56 22 68 24 68 38V68C68 80 58 86 46 86H38C30 86 28 84 28 82Z" fill="#fff9dd"/><rect x="30" y="68" width="38" height="10" rx="3" fill="#ffcf37"/>', # 八拍白手套
+	276: '<rect x="28" y="24" width="44" height="22" rx="5" fill="#9d5832"/><rect x="45" y="46" width="10" height="36" rx="3" fill="#ffcf37"/><circle cx="50" cy="35" r="5" fill="#ffcf37"/>', # 裁决胸针
+	277: '<polygon points="50,14 82,30 76,68 50,86 24,68 18,30" fill="#3a86ff"/><polygon points="50,24 72,36 68,62 50,76 32,62 28,36" fill="#88eaff"/><circle cx="50" cy="50" r="8" fill="#fff9dd"/>', # 场务防撞扣
+	278: '<rect x="30" y="22" width="40" height="62" rx="8" fill="#fff9dd"/><rect x="32" y="24" width="36" height="28" fill="#63d8ff"/><rect x="32" y="52" width="36" height="30" fill="#ff6b35"/>', # 冰火摇摇杯
+	279: '<polygon points="20,44 64,22 64,78 20,56" fill="#ff8c3a"/><rect x="24" y="56" width="12" height="22" rx="3" fill="#422320"/><path d="M72 38C78 46 78 54 72 62" stroke="#ffcf37" stroke-width="5" fill="none"/>', # 应援扩音器
+	280: '<circle cx="50" cy="50" r="28" stroke="#38b6ff" stroke-width="10" fill="none"/><path d="M56 18L42 46H54L40 72" stroke="#ffcf37" stroke-width="6" fill="none"/>', # 冲刺脚环
 }
 
 static func document(id:int) -> String:

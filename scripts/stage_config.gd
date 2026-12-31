@@ -15,11 +15,11 @@ const BURST := [4,4,4]
 const WAVES := []
 
 const BOSS_SPECS := {
-	4: {"name":"场馆防伪保安","short":"保安","hp":1800,"speed_mult":1.0,"size_mult":1.0,"entry_at":15.0,"kill_bonus":30,"drop_coins":15},
-	9: {"name":"营销号总编","ai":&"editor","short":"总编","hp":3600,"speed_mult":1.08,"size_mult":1.06,"entry_at":14.0,"kill_bonus":45,"drop_coins":20},
-	14: {"name":"鬼畜剪辑厨神","ai":&"chef","short":"厨神","hp":6000,"speed_mult":1.14,"size_mult":1.10,"entry_at":14.0,"kill_bonus":60,"drop_coins":25},
-	19: {"name":"狗仔巨兽","ai":&"paparazzi","short":"巨兽","hp":9200,"speed_mult":1.20,"size_mult":1.15,"entry_at":13.0,"kill_bonus":75,"drop_coins":30},
-	24: {"name":"黑金黑粉王","ai":&"king","short":"黑粉王","hp":14500,"speed_mult":1.26,"size_mult":1.22,"entry_at":12.0,"kill_bonus":100,"drop_coins":40},
+	4: {"name":"场馆防伪保安","short":"保安","hp":1620,"def_mult":0.9,"atk_mult":0.9,"speed_mult":1.0,"size_mult":1.0,"entry_at":15.0,"kill_bonus":30,"drop_coins":15},
+	9: {"name":"营销号总编","ai":&"editor","short":"总编","hp":4320,"def_mult":1.2,"atk_mult":1.1,"speed_mult":1.08,"size_mult":1.06,"entry_at":14.0,"kill_bonus":45,"drop_coins":20},
+	14: {"name":"鬼畜剪辑厨神","ai":&"chef","short":"厨神","hp":7800,"def_mult":1.3,"atk_mult":1.2,"speed_mult":1.14,"size_mult":1.10,"entry_at":14.0,"kill_bonus":60,"drop_coins":25},
+	19: {"name":"狗仔巨兽","ai":&"paparazzi","short":"巨兽","hp":12880,"def_mult":1.4,"atk_mult":1.3,"speed_mult":1.20,"size_mult":1.15,"entry_at":13.0,"kill_bonus":75,"drop_coins":30},
+	24: {"name":"黑金黑粉王","ai":&"king","short":"黑粉王","hp":21750,"def_mult":1.5,"atk_mult":1.4,"speed_mult":1.26,"size_mult":1.22,"entry_at":12.0,"kill_bonus":100,"drop_coins":40},
 }
 
 static func stage_count() -> int:
@@ -142,6 +142,19 @@ static func _weighted_pool(idx: int, period: int) -> Array:
 		pool.append([39, 3])
 	if idx >= 17:
 		pool.append([40, 3])
+	# Replace a share of the original wave without increasing its size.
+	if idx >= 5: pool.append([Foes.Kind.WEAVER, 4])
+	if idx >= 6: pool.append([Foes.Kind.PINWHEEL, 4])
+	if idx >= 7: pool.append([Foes.Kind.PATCHER, 4])
+	if idx >= 8: pool.append([Foes.Kind.SKIPPER, 4])
+	if idx >= 9: pool.append([Foes.Kind.SCISSORS, 4])
+	if idx >= 10: pool.append([Foes.Kind.FERRY, 4])
+	if idx >= 11: pool.append([Foes.Kind.MINE, 4])
+	if idx >= 12: pool.append([Foes.Kind.MAGNETAR, 4])
+	if idx >= 13: pool.append([Foes.Kind.SPLITSHOT, 4])
+	if idx >= 15: pool.append([Foes.Kind.MARSHAL, 4])
+	if idx >= 17: pool.append([Foes.Kind.FROST_RAIL, 4])
+	if idx >= 19: pool.append([Foes.Kind.GONG, 4])
 	return pool
 
 static func _pick_weighted(pool: Array, wave_rng: RandomNumberGenerator) -> int:
@@ -155,15 +168,25 @@ static func _pick_weighted(pool: Array, wave_rng: RandomNumberGenerator) -> int:
 			return int(entry[0])
 	return int(pool[0][0])
 
+static func enemy_defense(s:int, kind:int, danger:int) -> float:
+	return (Foes.BASE_DEF[kind] + floori(s / 6.0) + danger) * 1.2
+
+static func wave_count(s:int) -> int:
+	# Boss rounds are longer. A shorter following round must still add enemies.
+	var total := 0
+	for i in range(clampi(s,0,last_stage())+1):
+		var rate := (1.24 + 0.06*i) * (1.0 + 0.015*i)
+		var amount := stage_duration(i) * rate * (0.75 if i<5 else 1.0)
+		total = maxi(total+2,roundi(amount))
+	return total
+
 static func prepare_waves(s: int, wave_rng: RandomNumberGenerator, spawn_queue: Array[int], spawn_times: Array[float]) -> void:
 	spawn_queue.clear()
 	spawn_times.clear()
 	var idx := clampi(s, 0, last_stage())
 	var dur := stage_duration(idx)
 	var p_len := dur / 4.0
-	var per_sec := 1.24 + 0.06 * idx
-	var total := maxi(4, roundi(dur * per_sec))
-	if idx < 5: total = roundi(total * 0.80)
+	var total := wave_count(idx)
 	var burst := burst_size(idx)
 	var weights := [0.20, 0.23, 0.27, 0.30]
 	var remaining := total

@@ -57,7 +57,8 @@ class Chick:
 	var life: int
 	var max_life: int
 	var atk := 12
-	var defense := 0
+	var defense := 0.0
+	var obstacle_radius := 0.0
 	var hits := 0
 	var age := 0.0
 	var rush := 0.0
@@ -91,6 +92,7 @@ class Chick:
 		return Foes.GIANT_SCALE if affix == Affix.GIANT else 1.0
 
 	func radius() -> float:
+		if obstacle_radius>0: return obstacle_radius
 		return SIZE[kind] * scale_factor() * size_mult
 
 class Shot:
@@ -145,7 +147,8 @@ var spawn_index := 0
 var boss_reward := 0
 var spawn_clock := 0.0
 const RANGED_ATTACKERS := [Kind.PEA,Kind.SHOOTER,Kind.TROLL,Kind.MIMIC,Kind.SNIPER,
-	Kind.BOMBER,Kind.FROSTER,Kind.COPYRIGHT,Kind.DRONE_HATER,Kind.DOXXER,Kind.LASER_TROLL]
+	Kind.BOMBER,Kind.FROSTER,Kind.COPYRIGHT,Kind.DRONE_HATER,Kind.DOXXER,Kind.LASER_TROLL,
+	Kind.PINWHEEL,Kind.SCISSORS,Kind.MINE,Kind.SPLITSHOT,Kind.FROST_RAIL]
 var last_hurt_damage := 0
 var frame := 0
 var effects:Array[Dictionary]=[]
@@ -242,7 +245,8 @@ func crit_multiplier() -> float:
 	return super.crit_multiplier()+events.crit_bonus_mult()
 
 func next_beat_scale() -> float:
-	return beat_fourth_mult() if (attack_counter + 1) % 4 == 0 else 1.0
+	var period := 3 if hero_id == Heroes.Id.DJ else 4
+	return beat_fourth_mult() if (attack_counter + 1) % period == 0 else 1.0
 
 func note_weapon_attack() -> void:
 	attack_scale = next_beat_scale()
@@ -261,6 +265,10 @@ func choose_relic(index: int) -> bool:
 	elif id == Relics.Id.HYPE_ENGINE and hype.heat < 40.0:
 		hype.heat = 40.0
 		hype.tier = hype.tier_of()
+	elif id == Relics.Id.HOLO_AEGIS:
+		shield_charges = mini(max_shield_charges(), shield_charges + 2)
+	elif id == Relics.Id.STAR_CORNUCOPIA:
+		income(12, false)
 	return true
 
 func _event_basketball(at: Vector2, target: Vector2) -> void:
@@ -336,7 +344,7 @@ func _rescale_attack(previous_rate:float) -> void:
 	if is_equal_approx(ratio,1.0): return
 	for id in WEAPON_IDS:
 		if cds[id]>0: cds[id]*=ratio
-	for e in enemies:
+	for e in weapon_targets():
 		if e.ring>0: e.ring*=ratio
 
 func _prepare_waves() -> void:
@@ -403,8 +411,8 @@ func _enter_guard() -> void:
 	boss.pos = (player + Vector2(460 if player.x < WORLD_SIZE.x - 560 else -460, 0)).clamp(PLAY_MIN, PLAY_MAX)
 	boss.max_life = roundi(int(spec.hp) * (1.0 + 0.12 * danger))
 	boss.life = boss.max_life
-	boss.atk = maxi(14, roundi(24.0 * (1.0 + 0.06 * stage) * (1.0 + 0.12 * danger)))
-	boss.defense = 5 + floori(stage / 4.0) + danger
+	boss.atk = maxi(14, roundi(24.0 * float(spec.atk_mult) * (1.0 + 0.06 * stage) * (1.0 + 0.12 * danger)))
+	boss.defense = (5 + floori(stage / 4.0) + danger) * float(spec.def_mult)
 	enemies.append(boss)
 	if graphics: guard_cue.emit(Guard.Phase.ENTRY)
 
@@ -415,7 +423,7 @@ func _summon(kind:int,at:Vector2) -> void:
 	e.max_life=StageCfg.enemy_hp(stage, kind)
 	e.life=e.max_life
 	e.atk = maxi(4, roundi(Foes.BASE_ATK[kind] * (1.0 + 0.055 * stage) * (1.0 + 0.12 * danger)))
-	e.defense = Foes.BASE_DEF[kind] + floori(stage / 6.0) + danger
+	e.defense = StageCfg.enemy_defense(stage,kind,danger)
 	e.pos=at
 	e.timer=0.7
 	e.summoned=true
@@ -490,7 +498,7 @@ func _spawn(kind: int) -> void:
 	e.max_life = roundi(StageCfg.enemy_hp(stage, kind) * (1.0 + 0.12 * danger))
 	e.life = e.max_life
 	e.atk = maxi(4, roundi(Foes.BASE_ATK[kind] * (1.0 + 0.055 * stage) * (1.0 + 0.12 * danger)))
-	e.defense = Foes.BASE_DEF[kind] + floori(stage / 6.0) + danger
+	e.defense = StageCfg.enemy_defense(stage,kind,danger)
 	e.phase = wave_rng.randf_range(0,TAU)
 	e.timer = wave_rng.randf_range(0.9,1.6) if kind != 1 else wave_rng.randf_range(0.25,0.52)
 	var spawn_min := PLAY_MIN - Vector2(60, 60)
@@ -516,7 +524,7 @@ func _promote(e: Chick, affix: int) -> void:
 	e.max_life = ceili(e.max_life * (2.0 if affix == Affix.GIANT else 1.35))
 	e.life = e.max_life
 	e.atk = roundi(e.atk * (1.35 if affix == Affix.BERSERK else 1.25))
-	e.defense += 3 + (8 if affix == Affix.ARMORED else 0)
+	e.defense += 1.2 * (3 + (8 if affix == Affix.ARMORED else 0))
 	if affix == Affix.HASTE: e.speed *= 1.30
 	if affix in [Affix.BARRIER, Affix.MIRROR]: e.barrier = true
 
@@ -542,6 +550,25 @@ func _ice(dt: float) -> void:
 		if ice.left <= 0: ice_fields.remove_at(i)
 		elif player.distance_to(ice.p) <= Foes.ICE_RADIUS: chilled = true
 
+# Only weapon queries include scenery. AI, waves, health bars and kill rewards use enemies.
+func weapon_targets() -> Array[Chick]:
+	var targets := enemies.duplicate()
+	for prop in props.items:
+		if not prop.used: targets.append(prop.target)
+	return targets
+
+func weapon_target(p: Vector2, radius: float, heavy := false, skip: Array = []) -> Chick:
+	var target := _nearest(p,radius,heavy,skip)
+	if target: return target
+	var best := radius*radius
+	for prop in props.items:
+		if prop.used or prop.target in skip: continue
+		var d := p.distance_squared_to(prop.pos)
+		if d<=best:
+			best = d
+			target = prop.target
+	return target
+
 func _nearest(p: Vector2, radius: float, heavy := false, skip: Array = []) -> Chick:
 	var best := radius*radius
 	var high := -1.0
@@ -561,7 +588,7 @@ func _nearest(p: Vector2, radius: float, heavy := false, skip: Array = []) -> Ch
 	return target
 
 func apply_stun(e: Chick, dur: float) -> void:
-	if not e or e.life <= 0 or e == boss or e.converted or e.undercover: return
+	if not e or e.obstacle_radius>0 or e.life <= 0 or e == boss or e.converted or e.undercover: return
 	var was_frozen := e.frozen > 0.0
 	e.frozen = maxf(e.frozen, dur)
 	if not was_frozen and gear[Item.GOLDEN_WHISTLE] > 0:
@@ -578,7 +605,7 @@ func _damage(e: Chick, id: int, force := 0.0, multiplier := 1.0, apply_status:=t
 		e.aura_cd = 4.0
 		_fx("ring",e.pos,e.pos,55,"5affe2")
 		return
-	var crit_chance := crit_rate() + (0.20 * ranks[Talent.BOSS_HUNTER] if e == boss else 0.0) + (summon_crit_bonus() if (id >= 0 and Catalog.has_tag(id, Catalog.Tag.SUMMON)) else 0.0)
+	var crit_chance := crit_rate() + (0.20 * ranks[Talent.BOSS_HUNTER] if e == boss else 0.0) + (summon_crit_bonus() if (id >= 0 and Catalog.has_tag(id, Catalog.Tag.SUMMON)) else 0.0) + (0.12 if hero_id == Heroes.Id.ALCHEMIST and e.burn > 0.0 else 0.0)
 	var crit := force_crit or (rng.randf() < minf(1.0, crit_chance))
 	if id==Item.BASKETBALL: multiplier *= props.basketball_multiplier(player)
 	if id in [Item.BASKETBALL, Item.MIRROR_SHARD, Item.STAR_DISC, Item.FROST_DISC]: multiplier *= bounce_damage_scale()
@@ -598,10 +625,13 @@ func _damage(e: Chick, id: int, force := 0.0, multiplier := 1.0, apply_status:=t
 		var stamp_bonus := maxf(0.25 if evolved.has(Item.REPORT) else 0.20, 0.20 * float(maxi(1, gear[Item.SEAL_STAMP])))
 		multiplier *= minf(1.60, 1.0 + stamp_bonus)
 	if id >= 0: multiplier *= attack_scale
-	if knee_charged and id >= 0 and Catalog.has_tag(id, Catalog.Tag.MELEE):
+	if e.obstacle_radius>0:
+		props.hit(self,e,hit_damage(id,crit,multiplier))
+		return
+	if apply_status and knee_charged and id >= 0 and Catalog.has_tag(id, Catalog.Tag.MELEE):
 		knee_charged = false
 		multiplier *= minf(2.35, 1.0 + 0.45 * gear[Item.KNEE_PAD])
-	if gold_charged and id >= 0:
+	if apply_status and gold_charged and id >= 0:
 		gold_charged = false
 		multiplier *= 1.0 + 0.60 * gear[Item.GOLD_MAGNET]
 	var dmg := hit_damage(id,crit,multiplier)
@@ -657,7 +687,7 @@ func _damage(e: Chick, id: int, force := 0.0, multiplier := 1.0, apply_status:=t
 	_apply_damage(e, id, dmg, crit, force, apply_status)
 
 func can_convert(e: Chick) -> bool:
-	if not e or e.life <= 0 or e.converted or e == boss or e.undercover: return false
+	if not e or e.obstacle_radius>0 or e.life <= 0 or e.converted or e == boss or e.undercover: return false
 	if e.affix != Affix.NONE: return false
 	if guard and guard.captured == e: return false
 	if has_relic(Relics.Id.TRUE_FAN_AMP):
@@ -768,6 +798,9 @@ func _detonate_converted(e: Chick) -> void:
 
 func _apply_damage(e: Chick, id: int, dmg: int, crit: bool, force: float, apply_status: bool) -> void:
 	if e.life <= 0 or e.converted: return
+	if e.obstacle_radius>0:
+		props.hit(self,e,dmg)
+		return
 	if e.undercover:
 		props.hit_undercover(self,e)
 		return
@@ -785,7 +818,7 @@ func _apply_damage(e: Chick, id: int, dmg: int, crit: bool, force: float, apply_
 	e.life = maxi(0, e.life-dmg)
 	if dmg > 0 and (e == boss or e.affix != Affix.NONE) and synergy:
 		synergy.on_boss_or_elite_hit(self)
-	e.stun = 0.14
+	e.stun = maxf(e.stun, 0.14)
 	impact_weapon_id = id
 	if graphics: impact.emit(e.pos,e.kind,dmg,crit,e.life==0)
 	if e==boss:
@@ -798,7 +831,10 @@ func _apply_damage(e: Chick, id: int, dmg: int, crit: bool, force: float, apply_
 			guard.on_health_changed(self, e)
 	if e.life > 0:
 		if apply_status and gear[Item.FIRE] and rng.randf() < minf(0.80, 0.20 * gear[Item.FIRE]):
-			e.burn=burn_duration_base()
+			e.burn=maxf(e.burn, burn_duration_base())
+			e.burn_source=id
+		elif apply_status and id >= 0 and has_relic(Relics.Id.RED_OIL_CAULDRON) and rng.randf() < 0.25:
+			e.burn=maxf(e.burn, burn_duration_base())
 			e.burn_source=id
 		if e==boss: return
 		if apply_status and gear[Item.ICE] and rng.randf() < minf(0.50, 0.12 * gear[Item.ICE]): apply_stun(e, 0.55)
@@ -872,7 +908,7 @@ func _split(parent: Chick) -> void:
 		child.max_life = StageCfg.enemy_hp(stage, Kind.CHICK)
 		child.life = child.max_life
 		child.atk = maxi(4, roundi(Foes.BASE_ATK[Kind.CHICK] * (1.0 + 0.055 * stage) * (1.0 + 0.12 * danger)))
-		child.defense = Foes.BASE_DEF[Kind.CHICK] + floori(stage / 6.0) + danger
+		child.defense = StageCfg.enemy_defense(stage,Kind.CHICK,danger)
 		child.phase = parent.phase + TAU * i / 3
 		child.pos = (parent.pos + Vector2.from_angle(child.phase) * 32).clamp(PLAY_MIN, PLAY_MAX)
 		enemies.append(child)
@@ -1088,6 +1124,8 @@ func _landings(dt: float) -> void:
 		_fx("ring",ball.end,ball.end,Foes.LANDING,"ff4424",0.25)
 		if player.distance_to(ball.end) <= Foes.LANDING: _hurt(int(ball.get("dmg", 14)))
 
+const TourFoes = preload("res://scripts/tour_foes.gd")
+
 func _advance(e: Chick, dt: float) -> void:
 	e.fragile = maxf(0.0, e.fragile - dt)
 	e.drum_boost_left = maxf(0.0, e.drum_boost_left - dt)
@@ -1150,7 +1188,9 @@ func _advance(e: Chick, dt: float) -> void:
 		var flank := dir.orthogonal() * (210.0 if wave_rng.randf() < 0.5 else -210.0)
 		e.pos = (player + flank).clamp(PLAY_MIN, PLAY_MAX)
 		_fx("ring", e.pos, e.pos, 52.0, "74f6ff", 0.28)
-	if e.kind == Kind.NINJA:
+	if e.kind >= Kind.WEAVER:
+		TourFoes.advance(self, e, dir, d, walk, attack_dt)
+	elif e.kind == Kind.NINJA:
 		var was_hidden := e.cloak > 0
 		_ninja(e,dt,dir,d,walk)
 		if was_hidden or e.cloak > 0 or e.rush > Foes.STRIKE: return
@@ -1526,7 +1566,7 @@ func step(dt: float, move: Vector2, dash: bool, pose := false) -> void:
 	var dash_ended:=dash_left>0 and dash_left<=dt
 	if dash_ended and has_relic(Relics.Id.IRON_SEAL):
 		_fx("ring", player, player, 180.0, "ffd84d", 0.34)
-		for e in enemies.duplicate():
+		for e in weapon_targets():
 			if e.converted or e.undercover or e.life <= 0: continue
 			if e.pos.distance_to(player) <= 180.0 + e.radius():
 				if e != boss: apply_stun(e, 0.8)
@@ -1535,6 +1575,10 @@ func step(dt: float, move: Vector2, dash: bool, pose := false) -> void:
 	var pre_hype_rate := haste()
 	hype.in_spotlight = hype.contains_player(self)
 	if pose and hype.try_pose(self):
+		if hero_id == Heroes.Id.DJ:
+			for wid in WEAPON_IDS:
+				if gear[wid] > 0 and Catalog.has_tag(wid, Catalog.Tag.AREA):
+					cds[wid] = 0.0
 		synergy.on_pose(self)
 		if guard: guard.on_pose(self)
 		if _step_boss_death(0.0): return
@@ -1562,7 +1606,7 @@ func step(dt: float, move: Vector2, dash: bool, pose := false) -> void:
 			var seen: Array = []
 			var at := player
 			for arc_i in (2 + gear[Item.DASH_SPARK]):
-				var nxt := _nearest(at, 260.0, false, seen)
+				var nxt := weapon_target(at, 260.0, false, seen)
 				if not nxt: break
 				seen.append(nxt)
 				_fx("bolt", at, nxt.pos, 0.0, "65edff", 0.22)

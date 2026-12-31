@@ -126,9 +126,9 @@ func progress() -> void:
 	gold.income(90,false)
 	verify(gold.money==69 and is_equal_approx(gold.power(),1.24),"chain cap and fixed award")
 	gold.shopping=true
-	verify(gold.sell(6) and gold.money==79 and gold.power()==1.0,"remove chain")
+	verify(gold.sell(6) and gold.money==81 and gold.power()==1.0,"remove chain")
 	gold.income(10)
-	verify(gold.money==85,"bonus stops after sale")
+	verify(gold.money==87,"bonus stops after sale")
 
 func weapons() -> void:
 	for id in 4:
@@ -304,16 +304,16 @@ func foes() -> void:
 
 func choice_and_shop() -> void:
 	var g:=new_game()
-	g.xp=7
+	g.xp=11
 	g.step(T,Vector2.ZERO,false)
 	verify(g.options.is_empty(),"level lower bound")
-	g.xp=8
+	g.xp=12
 	g.step(T,Vector2.ZERO,false)
 	var elapsed:=g.elapsed
 	g.step(1,Vector2.RIGHT,true)
 	verify(g.options.size()==3 and g.elapsed==elapsed and g.dash_cd==0,"choice freeze")
 	g.choose(0)
-	g.xp=456
+	g.xp=684
 	g.roll()
 	var count:=0
 	while not g.options.is_empty() and count<10:
@@ -332,7 +332,7 @@ func choice_and_shop() -> void:
 	verify(shop.sell(4) and shop.crit_rate()==0.05 and shop.crit_multiplier()==2.0,"glasses reset")
 	verify(shop.sell(5) and shop.speed()==255 and shop.cooldown()==2.4,"shoe reset")
 	for i in 3: verify(shop.buy(2),"buy shuttle")
-	verify(shop.refund(2)==32 and shop.sell(2) and shop.gear[2]==0,"sale all tiers")
+	verify(shop.refund(2)==39 and shop.sell(2) and shop.gear[2]==0,"sale all tiers")
 	shop.hp=1
 	shop.buy(7)
 	shop.buy(7)
@@ -340,7 +340,7 @@ func choice_and_shop() -> void:
 	print("stage ",shop.stage," heals ",shop.heals," shopping ",shop.shopping)
 	verify(shop.heals==0 and shop.stage==1 and not shop.shopping and not shop.buy(7),"stage reset")
 	shop.elapsed=shop.StageCfg.stage_duration(shop.stage)
-	shop.xp=8
+	shop.xp=12
 	shop.roll()
 	shop.step(T,Vector2.ZERO,false)
 	verify(not shop.shopping and not shop.options.is_empty(),"choice before settlement")

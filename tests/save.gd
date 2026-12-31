@@ -37,8 +37,8 @@ func _test_fresh_and_migration() -> void:
 	assert(p.migrated_legacy and p.best == 321 and p.muted and not p.shake and not p.numbers and not p.effects)
 	assert(FileAccess.file_exists(save))
 	assert(not p.is_hero_unlocked(3) and p.is_hero_unlocked(0))
-	for id in [6,7,8]: assert(p.is_hero_unlocked(id) and not p.unlock_hero(id, false))
-	assert(not p.is_hero_unlocked(-1) and not p.is_hero_unlocked(9))
+	for id in [6,7,8,Game.Heroes.Id.ROSE]: assert(p.is_hero_unlocked(id) and not p.unlock_hero(id, false))
+	assert(not p.is_hero_unlocked(-1) and not p.is_hero_unlocked(Game.Heroes.NAMES.size()))
 	assert(not p.is_weapon_unlocked(Item.ROPE) and p.locked_shop_weapons().size() == 4)
 	_cleanup(dir)
 
@@ -107,7 +107,7 @@ func _test_feathers_unlocks_and_no_duplicate() -> void:
 	p2.legacy_path = dir.path_join("none.cfg")
 	p2.load_data(true)
 	assert(p2.is_hero_unlocked(3) and p2.is_weapon_unlocked(Item.ROPE) and p2.equipped_skin == 1 and p2.max_danger_unlocked == 1)
-	for id in [6,7,8]: assert(p2.is_hero_unlocked(id))
+	for id in [6,7,8,Game.Heroes.Id.ROSE,10,11,12]: assert(p2.is_hero_unlocked(id))
 	_cleanup(dir)
 
 func _test_all_20_achievements() -> void:
@@ -118,7 +118,7 @@ func _test_all_20_achievements() -> void:
 	p.save_path = save
 	p.legacy_path = dir.path_join("none.cfg")
 	p.load_data(true)
-	assert(Profile.ACHIEVEMENTS.size() == 30)
+	assert(Profile.ACHIEVEMENTS.size() == 39)
 
 	# Run 1: kill ending on danger 3 with all milestones
 	var g := Game.new(602, Game.Heroes.Id.TRAINEE, 3)
@@ -134,6 +134,7 @@ func _test_all_20_achievements() -> void:
 	g.evolved[Item.BASKETBALL] = Item.NECKLACE
 	g.evolved[Item.PADDLE] = Item.SUNGLASSES
 	g.evolved[Item.SHUTTLECOCK] = Item.SNEAKERS
+	g.evolved[Item.HOOP] = Item.FIRE
 	g.weapon_slots = 5
 	for w in [Item.PADDLE, Item.SHUTTLECOCK, Item.HOOP, Item.BOWL]: g.gear[w] = 1
 	g.gear[Item.SNEAKERS] = 1
@@ -142,25 +143,30 @@ func _test_all_20_achievements() -> void:
 	g.gear[Item.SPRING] = 1 # 6 SPORT synergy (Basketball + Bowl + 4 accessories)
 	g.gear[Item.HEAVY_ARMOR_VEST] = 4 # high defense + high max HP + tradeoff
 	g.gear[Item.IRON_WILL] = 2
-	g.gear[Item.SHIN_GUARD] = 24 # >=30 total accessories
+	g.gear[Item.BURN_OIL] = 3
+	g.gear[Item.MINI] = 6
+	g.gear[Item.FROST_CORE] = 3
+	g.gear[Item.KEVLAR_VEST] = 4
+	g.gear[Item.HYPE_BODY] = 4
+	g.gear[Item.SHIN_GUARD] = 30 # >=45 total accessories
 	g.total_rerolls = 10
 	g.earned = 650
 	g.score = 1000
-	g.converted_detonations = 1
+	g.converted_detonations = 10
 	g.bosses_killed = [4, 9, 14, 19, 24]
 	g.bounty.completed_total = 3
-	g.relics = [0, 1, 2]
+	g.relics = [0, 1, 2, 3, 4]
 	g.peak_combo = 100
 	p.settle_run(g, true)
-	assert(p.achievement_count() == 29, "Expected 29/30 after kill ending, got %d" % p.achievement_count())
-	# Run 2: survive ending grants the 30th achievement
+	assert(p.achievement_count() == 38, "Expected 38/39 after kill ending, got %d" % p.achievement_count())
+	# Run 2: survive ending grants the 39th achievement
 	var g2 := Game.new(603, Game.Heroes.Id.TRAINEE, 0)
 	g2.graphics = false
 	g2.stage = 24
 	g2.won = true
 	g2.stage_outcome = &"survive"
 	p.settle_run(g2, true)
-	assert(p.achievement_count() == 30, "Expected 30/30 achievements, got %d" % p.achievement_count())
+	assert(p.achievement_count() == 39, "Expected 39/39 achievements, got %d" % p.achievement_count())
 	# Re-evaluating must award 0 new achievements
 	assert(p.evaluate_achievements(g2).is_empty())
 	_cleanup(dir)

@@ -17,12 +17,12 @@ func _collect_tags(flag: int, any_mode: bool = false) -> Array[int]:
 	return res
 
 func _initialize() -> void:
-	# 1. All 40 weapons have non-zero item_tags and valid synergy_of; all 62 accessories have valid synergy_of.
-	if Catalog.WEAPON_IDS.size() != 60:
-		_fail("Expected 60 weapons, got %d" % Catalog.WEAPON_IDS.size())
+	# 1. All 79 weapons have non-zero item_tags and valid synergy_of; all 134 accessories have valid synergy_of.
+	if Catalog.WEAPON_IDS.size() != 103:
+		_fail("Expected 103 weapons, got %d" % Catalog.WEAPON_IDS.size())
 		return
-	if Catalog.ACCESSORY_IDS.size() != 102:
-		_fail("Expected 102 accessories, got %d" % Catalog.ACCESSORY_IDS.size())
+	if Catalog.ACCESSORY_IDS.size() != 175:
+		_fail("Expected 175 accessories, got %d" % Catalog.ACCESSORY_IDS.size())
 		return
 	for id in Catalog.WEAPON_IDS:
 		if Catalog.item_tags(id) == 0:
@@ -43,16 +43,16 @@ func _initialize() -> void:
 	var exp_fire := _collect_tags(Catalog.Tag.EXPLOSIVE | Catalog.Tag.FIRE, true)
 	var ranged_summon := _collect_tags(Catalog.Tag.RANGED | Catalog.Tag.SUMMON, true)
 	var area := _collect_tags(Catalog.Tag.AREA, false)
-	if melee != [1, 3, 14, 19, 41, 51, 53, 63, 65, 68, 79, 83, 112, 114, 115, 124, 125, 128]:
+	if melee != [1, 3, 14, 19, 41, 51, 53, 63, 65, 68, 79, 83, 112, 114, 115, 124, 125, 128, 165, 170, 171, 174, 176, 181, 214, 216, 220, 221, 223, 225, 242, 244, 247, 250]:
 		_fail("MELEE mismatch: %s" % str(melee))
 		return
-	if exp_fire != [16, 18, 42, 64, 66, 78, 83, 84, 114, 117, 122, 126, 129]:
+	if exp_fire != [16, 18, 42, 64, 66, 78, 83, 84, 114, 117, 122, 126, 129, 168, 175, 179, 216, 220, 225, 226, 241, 243, 245, 248, 249]:
 		_fail("EXPLOSIVE|FIRE mismatch: %s" % str(exp_fire))
 		return
-	if ranged_summon != [0, 2, 10, 11, 13, 16, 17, 20, 21, 43, 49, 50, 52, 54, 64, 66, 67, 77, 80, 82, 84, 111, 113, 117, 118, 119, 121, 123, 127, 129, 130]:
+	if ranged_summon != [0, 2, 10, 11, 13, 16, 17, 20, 21, 43, 49, 50, 52, 54, 64, 66, 67, 77, 80, 82, 84, 111, 113, 117, 118, 119, 121, 123, 127, 129, 130, 166, 167, 169, 172, 173, 175, 177, 178, 180, 182, 217, 218, 219, 222, 224, 226, 227, 240, 241, 242, 243, 246, 247, 248, 249, 251]:
 		_fail("RANGED|SUMMON mismatch: %s" % str(ranged_summon))
 		return
-	if area != [1, 3, 12, 14, 15, 17, 18, 19, 41, 42, 44, 50, 51, 53, 63, 65, 68, 78, 79, 81, 83, 112, 114, 115, 116, 119, 120, 122, 124, 125, 126, 127, 128, 130]:
+	if area != [1, 3, 12, 14, 15, 17, 18, 19, 41, 42, 44, 50, 51, 53, 63, 65, 68, 78, 79, 81, 83, 112, 114, 115, 116, 119, 120, 122, 124, 125, 126, 127, 128, 130, 165, 167, 168, 170, 173, 174, 176, 179, 181, 214, 216, 217, 221, 222, 223, 224, 240, 244, 245, 246, 250, 251]:
 		_fail("AREA mismatch: %s" % str(area))
 		return
 
@@ -61,14 +61,14 @@ func _initialize() -> void:
 		if Catalog.xp_for_level(lv) != Catalog.XP[lv - 1]:
 			_fail("xp_for_level(%d)=%d != XP[%d]=%d" % [lv, Catalog.xp_for_level(lv), lv - 1, Catalog.XP[lv - 1]])
 			return
-	if Catalog.xp_for_level(11) != 582:
-		_fail("xp_for_level(11) expected 582, got %d" % Catalog.xp_for_level(11))
+	if Catalog.xp_for_level(11) != 873:
+		_fail("xp_for_level(11) expected 873, got %d" % Catalog.xp_for_level(11))
 		return
-	if Catalog.xp_for_level(12) != 728:
-		_fail("xp_for_level(12) expected 728, got %d" % Catalog.xp_for_level(12))
+	if Catalog.xp_for_level(12) != 1092:
+		_fail("xp_for_level(12) expected 1092, got %d" % Catalog.xp_for_level(12))
 		return
-	if Catalog.xp_for_level(20) != 2616:
-		_fail("xp_for_level(20) expected 2616, got %d" % Catalog.xp_for_level(20))
+	if Catalog.xp_for_level(20) != 3924:
+		_fail("xp_for_level(20) expected 3924, got %d" % Catalog.xp_for_level(20))
 		return
 	var prev := -1
 	for lv in range(1, 36):
@@ -81,30 +81,30 @@ func _initialize() -> void:
 	# 4. Level-up progression verification.
 	var l := Loadout.new()
 	l.rng.seed = 42
-	l.xp = 456
+	l.xp = 684
 	l.roll()
 	while not l.options.is_empty():
 		l.choose(0)
 	if l.level != 10:
-		_fail("At xp=456 expected Lv.10, got Lv.%d" % l.level)
+		_fail("At xp=684 expected Lv.10, got Lv.%d" % l.level)
 		return
-	l.xp = 500
+	l.xp = 750
 	l.roll()
 	if l.level != 10 or not l.options.is_empty():
-		_fail("At xp=500 expected to stay at Lv.10, got Lv.%d options=%s" % [l.level, str(l.options)])
+		_fail("At xp=750 expected to stay at Lv.10, got Lv.%d options=%s" % [l.level, str(l.options)])
 		return
-	l.xp = 582
+	l.xp = 873
 	l.roll()
 	if l.level != 11 or l.options.size() != 3:
-		_fail("At xp=582 expected Lv.11 with 3 options, got Lv.%d options=%s" % [l.level, str(l.options)])
+		_fail("At xp=873 expected Lv.11 with 3 options, got Lv.%d options=%s" % [l.level, str(l.options)])
 		return
 	l.choose(0)
-	l.xp = 2616
+	l.xp = 3924
 	l.roll()
 	while not l.options.is_empty():
 		l.choose(0)
 	if l.level != 20:
-		_fail("At xp=2616 expected Lv.20, got Lv.%d" % l.level)
+		_fail("At xp=3924 expected Lv.20, got Lv.%d" % l.level)
 		return
 
 	# 5. Level choices are independent of the talent pool.

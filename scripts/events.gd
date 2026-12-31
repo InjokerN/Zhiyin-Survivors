@@ -27,6 +27,22 @@ const EVENTS := {
 	&"shield_rain": ["应援护盾雨", "立获护盾，四周洒下回血玉米", 8.0, 9],
 	&"overclock": ["鬼畜二倍速", "全武攻速大增、冲刺冷却减半", 9.0, 9],
 	&"fan_parade": ["铁粉大游行", "友方粉丝穿梭撞晕黑子并回血", 8.0, 9],
+	&"mute": ["静音彩排", "每秒消除身边敌弹，成功清弹加热度", 8.0, 9],
+	&"collect": ["散场收票", "全场玉米自动飞向你", 7.0, 8],
+	&"encore": ["返场倒数", "每两秒刷新冲刺，缩短武器冷却", 8.0, 9],
+	&"checkin": ["巡演打卡", "跑进金圈领玉米，每圈一次", 10.0, 9],
+	&"thaw": ["冰火彩排", "交替冻结和点燃周围敌人", 9.0, 8],
+	&"crack": ["滤镜碎了", "周期击碎附近敌盾，附加易伤", 8.0, 9],
+	&"relay": ["荧光接力", "电光在敌群间跳跃，逐跳增伤", 9.0, 8],
+	&"hotpot_boil": ["红油沸腾夜", "周围敌人持续被红油点燃", 9.0, 8],
+	&"dj_drop": ["电音狂欢节", "全武攻速与暴击率大增", 9.0, 9],
+	&"holo_sweep": ["全网清朗行动", "周期消除敌弹并击碎敌盾", 8.0, 8],
+	&"corn_jackpot": ["玉米头奖雨", "双倍掉落并洒落金玉米", 8.0, 10],
+	&"shield_relay": ["场务护盾接力", "立获 1 层护盾并强化防御", 9.0, 9],
+	&"crit_spotlight": ["闪光暴击秀", "暴击倍率与聚光灯范围提升", 9.0, 8],
+	&"speed_runway": ["极速T台秀", "移速大增且冲刺冷却减半", 9.0, 9],
+	&"frost_breeze": ["冷气全开", "敌群减速且周期冻结周围敌人", 8.0, 8],
+	&"summon_encore": ["应援返场潮", "全武冷却缩减且黑转粉飙升", 8.0, 8],
 }
 
 var active: StringName = &""
@@ -107,6 +123,13 @@ func start(game, id: StringName) -> bool:
 			pulse_left = 0.8
 		&"fan_parade":
 			pulse_left = 0.2
+		&"shield_relay":
+			var s_before: int = game.shield_charges
+			game.shield_charges = mini(game.max_shield_charges() + 1, game.shield_charges + 1)
+			game.reward_pulse("79eaff", "护盾 +%d" % (game.shield_charges - s_before))
+			pulse_left = 1.0
+		&"hotpot_boil", &"holo_sweep", &"corn_jackpot", &"frost_breeze":
+			pulse_left = 0.9
 	game.hype.push_topic("#练习时长两年半#" if id == &"awake" else "#" + title() + "#", game)
 	if game.graphics and game.has_signal("event_started"): game.emit_signal("event_started", id)
 	return true
@@ -139,6 +162,12 @@ func step(game, dt: float) -> void:
 	pulse_left -= portion
 	_step_zones(game, portion)
 	match active:
+		&"collect":
+			for drop in game.drops:
+				drop.pos = drop.pos.move_toward(game.player, portion * 820.0)
+		&"mute", &"encore", &"checkin", &"thaw", &"crack", &"relay", &"hotpot_boil", &"holo_sweep", &"corn_jackpot", &"frost_breeze":
+			if pulse_left <= 0.0:
+				pulse_left += _tour_pulse(game)
 		&"corn":
 			if pulse_left <= 0:
 				pulse_left += 1.1
@@ -187,6 +216,83 @@ func step(game, dt: float) -> void:
 				zones.back().healed = false
 	if left <= 0.00001: _clear_event()
 
+func _tour_pulse(game) -> float:
+	match active:
+		&"mute":
+			var removed := 0
+			for i in range(game.shots.size()-1,-1,-1):
+				var shot = game.shots[i]
+				if shot.id == game.ENEMY_PEA_ID and shot.pos.distance_to(game.player) <= 240.0:
+					game.shots.remove_at(i)
+					removed += 1
+			if removed > 0: game.hype.add_heat(mini(8,removed*2),game)
+			game._fx("ring",game.player,game.player,240,"8affee",0.42)
+			return 1.0
+		&"encore":
+			game.dash_cd = 0.0
+			for id in game.WEAPON_IDS:
+				if game.gear[id]: game.cds[id] = maxf(0.0,game.cds[id]-0.55)
+			game._fx("ring",game.player,game.player,96,"ffcb73",0.4)
+			return 2.0
+		&"checkin":
+			var p := _nearby(game,game.player,135,255)
+			_zone(active,p,p,2.45,58.0)
+			return 2.5
+		&"relay":
+			var visited := []
+			var at: Vector2 = game.player
+			for i in 5:
+				var foe = game._nearest(at,430 if i==0 else 230,false,visited)
+				if not foe: break
+				visited.append(foe)
+				game._fx("bolt",at,foe.pos,0,"baff51",0.35)
+				at = foe.pos
+				game._apply_damage(foe,-1,roundi((15+6*i)*game.power()),false,0.0,false)
+			return 1.5
+		&"hotpot_boil":
+			game._fx("ring",game.player,game.player,280,"ff6b35",0.45)
+			for foe in game.enemies:
+				if foe.undercover or foe.converted or foe.pos.distance_to(game.player)>280: continue
+				foe.burn = maxf(foe.burn,2.2)
+				foe.burn_source = -1
+			return 1.4
+		&"holo_sweep":
+			for i in range(game.shots.size()-1,-1,-1):
+				if game.shots[i].id == game.ENEMY_PEA_ID and game.shots[i].pos.distance_to(game.player) <= 280.0:
+					game.shots.remove_at(i)
+			for foe in game.enemies:
+				if not foe.undercover and not foe.converted and foe.pos.distance_to(game.player)<=280.0:
+					foe.barrier = false
+					foe.fragile = maxf(foe.fragile,1.5)
+			game._fx("ring",game.player,game.player,280,"8affee",0.45)
+			return 1.5
+		&"corn_jackpot":
+			var at := _nearby(game,game.player,30.0,150.0)
+			_drop(game,at,3)
+			_zone(&"corn",at,at,0.75,44.0)
+			return 1.2
+		&"frost_breeze":
+			game._fx("ring",game.player,game.player,280,"91edff",0.45)
+			for foe in game.enemies:
+				if not foe.undercover and foe != game.boss and foe.pos.distance_to(game.player)<=280.0:
+					foe.frozen = maxf(foe.frozen,0.9)
+			return 1.6
+	var frost := int(round((duration-left)/1.5)) % 2 == 0
+	var tint := "ff85ed" if active == &"crack" else ("91edff" if frost else "ff813e")
+	game._fx("ring",game.player,game.player,300,tint,0.5)
+	for foe in game.enemies:
+		if foe.undercover or foe.converted or foe.pos.distance_to(game.player)>300: continue
+		if active == &"crack":
+			foe.barrier = false
+			foe.aura_cd = maxf(foe.aura_cd,2.0)
+			foe.fragile = maxf(foe.fragile,2.0)
+		elif frost:
+			if foe != game.boss: foe.frozen = maxf(foe.frozen,0.8)
+		else:
+			foe.burn = maxf(foe.burn,2.0)
+			foe.burn_source = -1
+	return 2.0 if active == &"crack" else 1.5
+
 func _refill_pool() -> void:
 	pool.clear()
 	for id in EVENTS:
@@ -217,6 +323,11 @@ func _step_zones(game, dt: float) -> void:
 		var before: Vector2 = zone.p
 		zone.left = maxf(0.0, zone.left - dt)
 		match zone.kind:
+			&"checkin":
+				if game.player.distance_to(zone.p) <= zone.radius:
+					var got: int = game.income(9,false)
+					game.reward_pulse("ffde73","打卡 · 玉米 +%d"%got)
+					zone.left = 0.0
 			&"bus", &"rescue":
 				zone.p = zone.origin.lerp(zone.target, 1.0 - zone.left / zone.duration)
 				_sweep(game, zone, before)
@@ -283,32 +394,38 @@ func attack_rate() -> float:
 	if active == &"awake": return 1.75
 	if active == &"overclock": return 1.45
 	if active == &"fan_rush": return 1.35
+	if active == &"dj_drop": return 1.35
+	if active == &"summon_encore": return 1.25
 	return 1.0
 
 func crit_bonus_mult() -> float:
-	return 0.80 if active == &"golden_hour" else 0.0
+	if active == &"golden_hour": return 0.80
+	return 0.60 if active == &"crit_spotlight" else 0.0
 
 func crit_rate_bonus() -> float:
-	return 0.45 if active == &"crit_fever" else 0.0
+	if active == &"crit_fever": return 0.45
+	return 0.25 if active == &"dj_drop" else 0.0
 
 func defense_bonus() -> int:
-	return 12 if active == &"iron_wall" else 0
+	if active == &"iron_wall": return 12
+	return 8 if active == &"shield_relay" else 0
 
 func spotlight_mult() -> float:
-	return 1.50 if active == &"spotlight_boom" else 1.0
+	return 1.50 if active in [&"spotlight_boom", &"crit_spotlight"] else 1.0
 
 func convert_bonus() -> float:
-	return 0.25 if active == &"fan_rush" else 0.0
+	return 0.25 if active in [&"fan_rush", &"summon_encore"] else 0.0
 
 func enemy_speed_factor() -> float:
 	if active == &"gravity_flip": return 0.65
+	if active == &"frost_breeze": return 0.72
 	return 0.75 if active == &"tax_raid" else 1.0
 
 func tax_drop_active() -> bool:
 	return active in [&"tax_raid", &"flash_sale"]
 
 func dash_cooldown_factor() -> float:
-	return 0.5 if active in [&"shoulder", &"overclock"] else 1.0
+	return 0.5 if active in [&"shoulder", &"overclock", &"speed_runway"] else 1.0
 
 func enemy_dash_factor() -> float:
 	return dash_cooldown_factor()
@@ -320,7 +437,7 @@ func elite_factor() -> float:
 	return 2.0 if active == &"viral" else 1.0
 
 func corn_factor() -> int:
-	return 2 if active in [&"viral", &"flash_sale"] else 1
+	return 2 if active in [&"viral", &"flash_sale", &"corn_jackpot"] else 1
 
 func heat_factor() -> float:
 	return 2.0 if active in [&"viral", &"spotlight_boom"] else 1.0
@@ -329,7 +446,7 @@ func hero_size_factor() -> float:
 	return 0.65 if active == &"mini" else 1.0
 
 func move_factor() -> float:
-	return 1.18 if active in [&"mini", &"whistle"] else 1.0
+	return 1.18 if active in [&"mini", &"whistle", &"speed_runway"] else 1.0
 
 func can_dash() -> bool:
 	return active != &"whistle"

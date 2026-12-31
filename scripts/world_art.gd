@@ -7,64 +7,6 @@ const RED := Color("ff5d62")
 const MINT := Color("9ff1cc")
 const BLUE := Color("9bd9ff")
 const LILAC := Color("d4a2ff")
-const COURT_PALETTES := [
-	[Color("9c664d"), Color("f6db9a")],
-	[Color("9d4345"), Color("f1a767")],
-	[Color("653770"), Color("ac86d1")],
-	[Color("841e4e"), Color("ff94b0")],
-	[Color("343876"), Color("aba3ff")],
-]
-
-static func theme(canvas, stage: int) -> void:
-	var act := clampi(floori(stage / 5.0), 0, 4)
-	var palette: Array = COURT_PALETTES[act]
-	var extent: Vector2 = canvas.game.WORLD_SIZE
-	var lane_top := extent.y * 0.27
-	var lane_bottom := extent.y * 0.73
-	match act:
-		0:
-			# Paint only the lane boundaries so the existing court texture shows through.
-			for y in [lane_top, lane_bottom]:
-				canvas.draw_line(Vector2(100, y), Vector2(extent.x - 100, y), Color(PAPER, 0.14), 3)
-		1:
-			for x in range(160, int(extent.x), 235):
-				canvas.draw_rect(Rect2(x, lane_top - 10, 116, 20), Color(palette[0], 0.18))
-				canvas.draw_rect(Rect2(x + 116, lane_bottom - 10, 116, 20), Color(palette[1], 0.16))
-			for x in range(260, int(extent.x) - 140, 482):
-				_awning(canvas, Vector2(x, lane_top - 165), palette[0], palette[1])
-		2:
-			for x in range(150, int(extent.x) - 80, 170):
-				var midpoint := Vector2(x, lane_bottom)
-				canvas.draw_line(midpoint - Vector2(70, 6), midpoint + Vector2(60, -6), Color(palette[1], 0.2), 5, true)
-			for x in range(220, int(extent.x) - 100, 340):
-				var lamp := Vector2(x, lane_top - 90)
-				canvas.draw_arc(lamp, 25, 0, TAU, 22, Color(palette[1], 0.18), 3, true)
-				canvas.draw_arc(lamp, 13, 0, TAU, 18, Color(palette[1], 0.34), 5, true)
-		3:
-			var carpet := Rect2(95, extent.y / 2.0 - 82, extent.x - 190, 164)
-			canvas.draw_rect(carpet, Color(palette[0], 0.30))
-			canvas.draw_rect(carpet, Color(palette[1], 0.32), false, 3)
-			for x in range(190, int(extent.x) - 120, 215):
-				for y in [carpet.position.y, carpet.end.y]:
-					var at := Vector2(x, y)
-					canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(-7, 0), at + Vector2(0, -7), at + Vector2(7, 0), at + Vector2(0, 7)]), Color(palette[1], 0.58))
-		4:
-			var center := extent * 0.5
-			for i in 4:
-				canvas.draw_arc(center, 230 + i * 42, 0, TAU, 72, Color(palette[1], 0.14), 2, true)
-			for side in [-1, 1]:
-				var y := center.y + float(side) * 270
-				canvas.draw_line(Vector2(92, y), Vector2(extent.x - 92, y), Color(palette[1], 0.24), 5, true)
-				for i in 11:
-					var bulb := Vector2(300 + i * 228, y)
-					canvas.draw_circle(bulb, 8, Color(palette[1], 0.24), true, -1, true)
-					canvas.draw_circle(bulb, 3, Color(palette[1], 0.63), true, -1, true)
-
-static func _awning(canvas, p: Vector2, shade: Color, trim: Color) -> void:
-	canvas.draw_rect(Rect2(p - Vector2(61, 6), Vector2(122, 53)), Color(INK, 0.22))
-	canvas.draw_rect(Rect2(p - Vector2(70, 21), Vector2(140, 39)), Color(shade, 0.46))
-	for i in 5:
-		canvas.draw_rect(Rect2(p + Vector2(-66 + i * 28, -19), Vector2(12, 34)), Color(trim, 0.61))
 
 static func _ring(canvas, p: Vector2, radius: float, tint: Color) -> void:
 	canvas.draw_circle(p, radius, Color(tint, 0.12), true, -1, true)
@@ -80,58 +22,64 @@ static func props(canvas, props_state, t: float) -> void:
 		if prop.used:
 			canvas.draw_line(p - Vector2(13, 0), p + Vector2(13, 0), Color(INK, 0.29), 3, true)
 			continue
-		match prop.kind:
-			&"crate":
-				canvas.shadow(p + Vector2(0, 16), 26, 7)
-				canvas.rounded(Rect2(p - Vector2(23, 20), Vector2(46, 38)), 4, Color("a16646"), 4, INK)
-				canvas.draw_line(p - Vector2(16, 12), p + Vector2(16, 12), GOLD, 5, true)
-				canvas.draw_line(p + Vector2(-16, 12), p + Vector2(16, -12), GOLD, 5, true)
-			&"speaker":
-				canvas.shadow(p+Vector2(0,23),35,10)
-				canvas.rounded(Rect2(p-Vector2(26,37),Vector2(52,65)),8,Color("544675"),4,INK)
-				canvas.flat_line(p+Vector2(-17,-29),p+Vector2(17,-29),3,LILAC)
-				for y in [-15,9]:
-					var q := p+Vector2(0,y)
-					var size := 9 if y<0 else 15
-					canvas.draw_circle(q,size,INK)
-					canvas.draw_arc(q,size-2,0,TAU,32,LILAC,2,true)
-					canvas.draw_circle(q,size*0.44,MINT)
-			&"drum":
-				canvas.shadow(p+Vector2(0,17),33,10)
-				canvas.rounded(Rect2(p-Vector2(27,16),Vector2(54,39)),11,RED,4,INK)
-				for dx in [-18,0,18]:
-					canvas.flat_line(p+Vector2(dx-5,6),p+Vector2(dx,16),3,PAPER)
-					canvas.flat_line(p+Vector2(dx,16),p+Vector2(dx+5,6),3,PAPER)
-				canvas.xform(p-Vector2(0,10),0,Vector2(1,0.57))
-				canvas.draw_circle(Vector2.ZERO,29,INK)
-				canvas.draw_circle(Vector2.ZERO,25,GOLD)
-				canvas.draw_circle(Vector2.ZERO,21,PAPER)
-				canvas.reset_xform()
-				canvas.glint(p-Vector2(0,10),10,RED)
-			&"plant":
-				canvas.shadow(p+Vector2(0,20),29,8)
-				canvas.rounded(Rect2(p-Vector2(19,9),Vector2(38,34)),7,Color("d8774a"),3,INK)
-				canvas.flat_line(p+Vector2(-16,8),p+Vector2(16,8),4,GOLD)
-				for j in 5:
-					var a := -2.9+j*0.66
-					var tip := p+Vector2.from_angle(a)*(27+9*(j%2))
-					canvas.flat_line(p,tip,17,INK)
-					canvas.flat_line(p,tip,11,Color("69be68") if j%2 else Color("319879"))
-				canvas.glint(p-Vector2(1,20),11,GOLD)
-			&"cone":
-				canvas.shadow(p+Vector2(0,16),26,7)
-				canvas.rounded(Rect2(p+Vector2(-21,6),Vector2(42,14)),5,Color("ff8726"),3,INK)
-				for j in 2:
-					var d := 3*j
-					canvas.draw_colored_polygon(PackedVector2Array([p+Vector2(-18+d,12-d),p+Vector2(-5+d,-27+d),p+Vector2(5-d,-27+d),p+Vector2(18-d,12-d)]),INK if j==0 else Color("ff7126"))
-				canvas.flat_line(p+Vector2(-7,-5),p+Vector2(7,-5),6,PAPER)
-			&"truck":
-				_vehicle(canvas, p, "餐车", Color("d38455"), 1)
-			&"barrier":
-				canvas.draw_line(p + Vector2(-r, 6), p + Vector2(r, 6), GOLD, 7, true)
-				for i in 3:
-					var x := -r * 0.78 + i * r * 0.78
-					canvas.flat_line(p + Vector2(x, -10), p + Vector2(x, 15), 5, INK)
+		if canvas.farm.art.has(prop.kind):
+			canvas.farm.draw_prop(canvas,prop,t)
+		else:
+			_draw_common(canvas,prop,p,r)
+		if prop.hit_flash>0 and canvas.fx_enabled:
+			canvas.glint(p+Vector2(0,-r*0.55),12*prop.hit_flash/0.12,PAPER,t*5)
+
+static func _draw_common(canvas,prop,p:Vector2,r:float) -> void:
+	match prop.kind:
+		&"crate":
+			canvas.shadow(p + Vector2(0, 16), 26, 7)
+			canvas.rounded(Rect2(p - Vector2(23, 20), Vector2(46, 38)), 4, Color("a16646"), 4, INK)
+			canvas.draw_line(p - Vector2(16, 12), p + Vector2(16, 12), GOLD, 5, true)
+			canvas.draw_line(p + Vector2(-16, 12), p + Vector2(16, -12), GOLD, 5, true)
+		&"speaker":
+			canvas.shadow(p+Vector2(0,23),35,10)
+			canvas.rounded(Rect2(p-Vector2(26,37),Vector2(52,65)),8,Color("544675"),4,INK)
+			canvas.flat_line(p+Vector2(-17,-29),p+Vector2(17,-29),3,LILAC)
+			for y in [-15,9]:
+				var q := p+Vector2(0,y)
+				var size := 9 if y<0 else 15
+				canvas.draw_circle(q,size,INK)
+				canvas.draw_arc(q,size-2,0,TAU,32,LILAC,2,true)
+				canvas.draw_circle(q,size*0.44,MINT)
+		&"drum":
+			canvas.shadow(p+Vector2(0,17),33,10)
+			canvas.rounded(Rect2(p-Vector2(27,16),Vector2(54,39)),11,RED,4,INK)
+			for dx in [-18,0,18]:
+				canvas.flat_line(p+Vector2(dx-5,6),p+Vector2(dx,16),3,PAPER)
+				canvas.flat_line(p+Vector2(dx,16),p+Vector2(dx+5,6),3,PAPER)
+			canvas.xform(p-Vector2(0,10),0,Vector2(1,0.57))
+			canvas.draw_circle(Vector2.ZERO,29,INK)
+			canvas.draw_circle(Vector2.ZERO,25,GOLD)
+			canvas.draw_circle(Vector2.ZERO,21,PAPER)
+			canvas.reset_xform()
+			canvas.glint(p-Vector2(0,10),10,RED)
+		&"plant":
+			canvas.shadow(p+Vector2(0,20),29,8)
+			canvas.rounded(Rect2(p-Vector2(19,9),Vector2(38,34)),7,Color("d8774a"),3,INK)
+			canvas.flat_line(p+Vector2(-16,8),p+Vector2(16,8),4,GOLD)
+			for j in 5:
+				var a := -2.9+j*0.66
+				var tip := p+Vector2.from_angle(a)*(27+9*(j%2))
+				canvas.flat_line(p,tip,17,INK)
+				canvas.flat_line(p,tip,11,Color("69be68") if j%2 else Color("319879"))
+			canvas.glint(p-Vector2(1,20),11,GOLD)
+		&"cone":
+			canvas.shadow(p+Vector2(0,16),26,7)
+			canvas.rounded(Rect2(p+Vector2(-21,6),Vector2(42,14)),5,Color("ff8726"),3,INK)
+			for j in 2:
+				var d := 3*j
+				canvas.draw_colored_polygon(PackedVector2Array([p+Vector2(-18+d,12-d),p+Vector2(-5+d,-27+d),p+Vector2(5-d,-27+d),p+Vector2(18-d,12-d)]),INK if j==0 else Color("ff7126"))
+			canvas.flat_line(p+Vector2(-7,-5),p+Vector2(7,-5),6,PAPER)
+		&"barrier":
+			canvas.draw_line(p + Vector2(-r, 6), p + Vector2(r, 6), GOLD, 7, true)
+			for i in 3:
+				var x := -r * 0.78 + i * r * 0.78
+				canvas.flat_line(p + Vector2(x, -10), p + Vector2(x, 15), 5, INK)
 
 static func alert_over_blackout(canvas, props_state) -> void:
 	for prop in props_state.items:
@@ -169,6 +117,11 @@ static func event_ground(canvas, events, t: float) -> void:
 					_vehicle(canvas, at, "应援", MINT, dx if dx != 0 else 1.0)
 				else:
 					_rescue_fan(canvas, at, t, dx < 0)
+			&"checkin":
+				_ring(canvas,at,radius,GOLD)
+				canvas.draw_arc(at,radius,-PI/2,-PI/2+TAU*ratio,48,PAPER,5,true)
+				canvas.glint(at-Vector2(0,12),14,GOLD,t*2)
+				canvas.word("打卡",at+Vector2(0,16),16,PAPER,2)
 			&"airdrop":
 				_ring(canvas, at, radius, BLUE)
 				canvas.draw_arc(at, radius, -PI / 2, -PI / 2 + TAU * ratio, 48, PAPER, 4, true)

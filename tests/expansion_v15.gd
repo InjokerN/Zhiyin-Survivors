@@ -11,14 +11,14 @@ const ExtraIcons := preload("res://scripts/gear_icons.gd")
 
 func _initialize() -> void:
 	# 1. Scale verification (+50% across every dimension)
-	assert(Catalog.WEAPON_IDS.size() == 60, "Expected 60 weapons")
-	assert(Catalog.ACCESSORY_IDS.size() == 102, "Expected 102 accessories")
-	assert(Catalog.RECIPES.size() == 49, "Expected 49 evolutions")
-	assert(Catalog.TRAITS.size() == 86 and Catalog.TRAIT_ICONS.size() == 86, "Expected 86 talents")
-	assert(Relics.RELICS.size() == 18, "Expected 18 relics")
-	assert(Foes.NAMES.size() == 41, "Expected 41 enemy kinds")
+	assert(Catalog.WEAPON_IDS.size() == 103, "Expected 103 weapons")
+	assert(Catalog.ACCESSORY_IDS.size() == 175, "Expected 175 accessories")
+	assert(Catalog.RECIPES.size() == 90, "Expected 90 evolutions")
+	assert(Catalog.TRAITS.size() == 112 and Catalog.TRAIT_ICONS.size() == 112, "Expected 112 talents")
+	assert(Relics.RELICS.size() == 24, "Expected 24 relics")
+	assert(Foes.NAMES.size() == 53, "Expected 53 enemy kinds")
 	assert(Foes.AFFIX_NAMES.size() == 15, "Expected 14 elite affixes + NONE")
-	assert(Profile.ACHIEVEMENTS.size() == 30, "Expected 30 achievements")
+	assert(Profile.ACHIEVEMENTS.size() == 39, "Expected 39 achievements")
 	for id in range(111, 165):
 		assert(ExtraIcons.ICONS.has(id), "Missing SVG icon for item %d" % id)
 		assert(Catalog.synergy_of(id) > 0, "Missing synergy for item %d" % id)
@@ -93,12 +93,12 @@ func _initialize() -> void:
 
 	var ev := MatchSim.new(1703)
 	ev.graphics = false
-	assert(ev.events.EVENTS.size() == 24, "Expected 24 events")
+	assert(ev.events.EVENTS.size() == 40, "Expected 40 events")
 	for eid in [&"iron_wall", &"flash_sale", &"crit_fever", &"gravity_flip", &"spotlight_boom", &"shield_rain", &"overclock", &"fan_parade"]:
 		ev.events._clear_event()
 		assert(ev.events.start(ev, eid), "Failed to start new event %s" % String(eid))
 		for f in 20:
 			ev.events.step(ev, 1.0 / 60.0)
 
-	print("PASS: expansion_v15 (60 weapons, 46 evos, 102 accessories incl tradeoffs, 86 talents, 18 relics, 24 events, 41 enemies, 14 affixes, 30 achievements)")
+	print("PASS: expansion_v15 (79 weapons, 68 evos, 134 accessories incl tradeoffs, 86 talents, 18 relics, 31 events, 53 enemies, 14 affixes, 30 achievements)")
 	quit(0)

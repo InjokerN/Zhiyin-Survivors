@@ -77,17 +77,17 @@ func _initialize() -> void:
 		check(g.sell(a) and g.gear[a]==0 and not g.can_sell(a),"refund "+str(a))
 		if a in C.UNIQUE_ACCESSORIES:
 			check(g.money==2000-cost+cost/2,"unique money "+str(a))
-		check(g.power()==1.0 and g.speed()==255 and g.max_hp()==100 and g.price(2)==22,"restore "+str(a))
+		check(g.power()==1.0 and g.speed()==255 and g.max_hp()==100 and g.price(2)==27,"restore "+str(a))
 	for w:int in C.RECIPES:
 		var g:=setup()
 		var a:int=C.RECIPES[w][0]
 		while g.gear[w]<3:
 			if not g.buy(w): break
 		check(not g.can_evolve(w) and g.buy(a),"ingredient "+str(w))
-		if w==21: check(g.price(2)==29,"wallet curse active")
+		if w==21: check(g.price(2)==36,"wallet curse active")
 		var before:=g.money
 		check(g.evolve(w) and not g.evolve(w) and g.money==before,"fuse "+str(w))
-		if w==21: check(g.price(2)==22,"wallet curse stripped")
+		if w==21: check(g.price(2)==27,"wallet curse stripped")
 		check(g.gear[a]==0 and not g.sell(w),"consume and lock "+str(w))
 		if a in [C.Item.SPRING, C.Item.POSE_CAPE]:
 			check(not g.buy(a) and g.unavailable(a)=="已并入","merged unique lock "+str(w))
@@ -146,7 +146,7 @@ func _initialize() -> void:
 	check(g.hp==33 and g.revived and not g.buy(26),"one revival")
 	g=setup()
 	g.buy(34)
-	check(g.income(10)==12 and g.price(1)==26,"wallet")
+	check(g.income(10)==12 and g.price(1)==32,"wallet")
 	g.buy(30)
 	g.buy(31)
 	g.buy(38)

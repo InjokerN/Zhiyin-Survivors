@@ -41,7 +41,7 @@ func supplies() -> void:
 func cameos() -> void:
 	var count := 0
 	for i in 100:
-		var g := Game.new(i,i%9)
+		var g := Game.new(i,i%Game.Heroes.NAMES.size())
 		var s := g.special
 		assert(s.stages.size() in [2,3])
 		var seen := {}
@@ -55,7 +55,7 @@ func cameos() -> void:
 			count+=1
 	print("Special stages /100 runs=",count)
 	assert(count in range(226,276))
-	for hero in 9:
+	for hero in Game.Heroes.NAMES.size():
 		for stage in [0,24]:
 			var g := Game.new(1,hero)
 			g.stage = stage

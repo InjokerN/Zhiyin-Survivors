@@ -1,5 +1,7 @@
 extends "res://scripts/panels.gd"
 
+const PixelStage = preload("res://scripts/pixel_stage.gd")
+var pixel_stage: PixelStage
 var locker := Locker.new()
 
 func _locker() -> void:
@@ -80,6 +82,9 @@ func _save() -> void:
 	config.set_value("display","shake",shake_enabled)
 	config.set_value("display","numbers",numbers_enabled)
 	config.set_value("display","effects",fx_enabled)
+	config.set_value("display","pixel_mode",profile.pixel_mode)
+	config.set_value("display","pixel_size",profile.pixel_size)
+	config.set_value("display","retro_color",profile.retro_color)
 	config.save(config_path)
 
 func _start(seed_value := -1, character := 0) -> void:
@@ -118,13 +123,6 @@ func _guard_cue(phase:int) -> void:
 func _sweep() -> void:
 	sweep_time=1.05
 	notice_time=0
-
-func _sweep_art() -> void:
-	var t:=1.05-sweep_time
-	for i in 8:
-		glint(game.player+Vector2.from_angle(i*PI/4+t)*53,6+sin(t*18+i)*3,GOLD,t)
-	_effects()
-	word("第 %d 关通过！"%[game.stage+1],cam_pos+Vector2(640,282),47,GOLD,9)
 
 func _sync_appearance() -> void:
 	var mask := int(game.gear[GEAR.Item.SUNGLASSES] > 0)
@@ -199,6 +197,9 @@ func _on_shot(id:int) -> void:
 	if id==0:
 		recoil=0.17
 		sound.play("dribble" if game.golden_ball else "bounce",randf_range(0.90,1.10))
+	elif id==game.Item.ROSE_SHEARS:
+		if game.hero_id==game.Heroes.Id.ROSE: recoil=0.17
+		sound.play("swoosh",1.32)
 	elif id==1: sound.play("slap",randf_range(0.94,1.08))
 	elif id in [15,43,50,67,81]: sound.play("shutter",randf_range(0.95,1.08))
 	elif id in [10,11,42,51,64,66,78,84]: sound.play("boing",randf_range(0.92,1.12))
@@ -206,6 +207,7 @@ func _on_shot(id:int) -> void:
 	elif id in [52,80]: sound.play("kernel",randf_range(1.05,1.2))
 	elif id in [44,68,82]: sound.play("cluck",randf_range(0.95,1.1))
 	elif id in [63,79]: sound.play("slap",randf_range(0.95,1.12))
+	elif id >= 216 and id <= 251: sound.play("swoosh" if id % 2 == 0 else "boing",randf_range(0.92,1.12))
 	else: sound.play("swoosh",1.55 if id==2 else 0.86)
 
 func _collect(n:int) -> void:
@@ -312,6 +314,8 @@ func _button_at(p:Vector2) -> String:
 				if settings_audio_toggle_rect(row).has_point(p): return "settings_toggle" + str(row)
 				if settings_audio_minus_rect(row).has_point(p): return "settings_minus" + str(row)
 				if settings_audio_plus_rect(row).has_point(p): return "settings_plus" + str(row)
+			for i in STYLE_ACTIONS.size():
+				if style_rect(i).has_point(p): return STYLE_ACTIONS[i]
 			for i in 4:
 				if settings_display_rect(i).has_point(p): return "settings_disp" + str(i)
 		return ""
@@ -375,8 +379,8 @@ func _button_at(p:Vector2) -> String:
 			if ar.has_point(p) and game.can_sell(id):
 				return "sell" + str(id)
 	if mode==Mode.PAUSE:
-		for i in 3:
-			if preference_rect(i).has_point(p): return "pref"+str(i)
+		for i in 4:
+			if preference_rect(i).has_point(p): return "style_toggle" if i==3 else "pref"+str(i)
 	if mode in [Mode.PAUSE,Mode.WON,Mode.LOST] or inspect_shop:
 		if not inspect_shop and mode in [Mode.WON,Mode.LOST] and DETAILS.has_point(p): return "details"
 		if (mode==Mode.PAUSE or result_details or inspect_shop) and _trait_pages()>1:
@@ -403,6 +407,19 @@ func _activate(action:String) -> void:
 			_sync_appearance()
 			game.shop.refresh_offers(game)
 			sound.play("swoosh")
+		return
+	if action=="style_toggle" or (settings_open and settings_tab==0 and action in STYLE_ACTIONS):
+		match action:
+			"style_toggle": profile.pixel_mode = not profile.pixel_mode
+			"style_original": profile.pixel_mode = false
+			"style_pixel": profile.pixel_mode = true
+			"style_color": profile.retro_color = not profile.retro_color
+			_:
+				profile.pixel_size = STYLE_ACTIONS.find(action)-3
+				profile.pixel_mode = true
+		_save()
+		sound.play("click")
+		queue_redraw()
 		return
 	if action == "settings":
 		settings_open = not settings_open
@@ -501,7 +518,7 @@ func _activate(action:String) -> void:
 		return
 	if mode==Mode.LOCKER:
 		if action.begins_with("hero"):
-			locker.choose(int(action.right(1)),clock)
+			locker.choose(int(action.trim_prefix("hero")),clock)
 			sound.play("hero_select")
 			return
 		if action in ["danger-", "danger+"]:
@@ -705,7 +722,7 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			var old_preview := locker.preview
 			var action := locker.at(get_local_mouse_position())
-			locker.point(int(action.right(1)) if action.begins_with("hero") else -1,clock)
+			locker.point(int(action.trim_prefix("hero")) if action.begins_with("hero") else -1,clock)
 			if locker.preview != old_preview and locker.preview >= 0:
 				sound.play("hover")
 		if event is InputEventKey and event.pressed and not event.echo:
@@ -719,6 +736,18 @@ func _input(event: InputEvent) -> void:
 					if event.keycode in [KEY_S,KEY_DOWN]: step = 3
 					locker.navigate(step,clock)
 					sound.play("hero_select")
+					return
+				KEY_0:
+					_activate("hero"+str(Locker.Id.ROSE))
+					return
+				KEY_Z:
+					_activate("hero"+str(Locker.Id.ALCHEMIST))
+					return
+				KEY_X:
+					_activate("hero"+str(Locker.Id.DJ))
+					return
+				KEY_C:
+					_activate("hero"+str(Locker.Id.MARSHAL))
 					return
 				KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:
 					_activate("hero"+str(event.keycode-KEY_1))
@@ -736,6 +765,7 @@ func _input(event: InputEvent) -> void:
 			KEY_E:
 				if mode == Mode.PLAY and not settings_open and not codex_open: pose_queued = true
 			KEY_F11: _activate("full")
+			KEY_F6: _activate("style_toggle")
 			KEY_F1, KEY_F2, KEY_F3: _activate("pref"+str(event.keycode-KEY_F1))
 			KEY_M: _activate("sound")
 			KEY_ESCAPE, KEY_P:
@@ -774,31 +804,26 @@ func _process(_dt: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	draw_origin = Vector2.ZERO
+	reset_xform()
+	if mode not in [Mode.LOCKER,Mode.TITLE,Mode.SHOP] and sweep_time<=0:
+		spot_dim = move_toward(spot_dim,1.0 if game.hype.in_spotlight else 0.0,get_process_delta_time()*4.2)
+	if profile.pixel_mode:
+		if not pixel_stage:
+			pixel_stage = PixelStage.new()
+			pixel_stage.attach(self)
+		pixel_stage.present(self)
+	else:
+		if pixel_stage and pixel_stage.display.visible: pixel_stage.suspend()
+		if mode!=Mode.LOCKER: _draw_scene(sweep_time)
 	if mode==Mode.LOCKER:
-		draw_origin = Vector2.ZERO
-		reset_xform()
-		locker.draw(self,clock)
+		locker.draw(self,clock,profile.pixel_mode)
 	elif mode==Mode.TITLE:
-		draw_origin = Vector2.ZERO
-		reset_xform()
-		_stage_backdrop(292,550,true)
 		_title()
 	else:
-		draw_origin = -cam_pos
-		reset_xform()
-		farm.draw(self,game.stage,clock if mode==Mode.SHOP else game.elapsed,game.player,true)
-		if sweep_time>0:
-			_hero(game.elapsed)
-			_sweep_art()
-		elif mode==Mode.SHOP:
-			draw_origin = Vector2.ZERO
-			reset_xform()
-			_shop()
-		else:
-			_arena(game.elapsed)
-			draw_origin = Vector2.ZERO
-			reset_xform()
-			if mode == Mode.PLAY:
+		if sweep_time<=0:
+			if mode==Mode.SHOP: _shop()
+			elif mode==Mode.PLAY:
 				_hit_flash()
 				_hud()
 		draw_origin = Vector2.ZERO
@@ -835,19 +860,6 @@ func _controls() -> void:
 				flat_line(tip,tip-Vector2(0,y*6),3.5)
 
 func _title() -> void:
-	var phase := clock * TAU * 14 / 12
-	var jump := absf(cos(phase))
-	shadow(Vector2(299,548),166-jump*12,27)
-	shadow(Vector2(471,548),61,15)
-	for i in 3:
-		var y := 329 + i*52
-		flat_line(Vector2(80-i*14,y),Vector2(215,y-24),10-i*2,PAPER)
-	pose("menu",clock,Vector2(262,366),462)
-	var ball_y := 494 - 105 * absf(sin(phase))
-	pose("ball",0,Vector2(457,ball_y),159,false,0.48*cos(phase))
-	for p in [Vector2(127,212), Vector2(466,138), Vector2(118,510),Vector2(498,328)]:
-		glint(p, 15+sin(p.x + clock*4)*4, INK)
-		glint(p, 10+sin(p.x + clock*4)*4, Color("fff871"))
 	var logo_rect := Rect2(504,136+sin(clock*2)*4,680,227)
 	draw_texture_rect(LOGO,logo_rect,false)
 	primary_button(START, "开始游戏",hover == "action")

@@ -15,7 +15,9 @@ import numpy as np
 
 SR = 44100
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "audio")
-FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+FFMPEG = r"F:\SOFTWARE\ffmpeg-master-latest-win64-gpl-shared\bin\ffmpeg.exe"
+if not os.path.exists(FFMPEG):
+    FFMPEG = "ffmpeg"
 
 RNG = np.random.default_rng(20261230)
 
